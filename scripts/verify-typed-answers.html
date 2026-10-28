@@ -15,10 +15,10 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const noop = () => {}, now = '2026-10-28T10:00:00.000Z', container = document.getElementById('preview')
 const item = VocabularyItem.fromData({ id: -1, level: 'A1', nominative: 'das Haus', translations: ['дом'] })
 let data = LearningData.createEmpty().startSession(Session.start('typing-ui', 'learning', SessionSettings.fromData({ ...SessionSettings.createDefault().toData(), exerciseMode: 'typing-german', itemLimit: 1 }), [-1], now)).showActiveSessionEntry(0, now), submissions = 0, next = 0
-function Harness() {
+function Harness({ type = 'learning' }) {
  const [current, setData] = useState(data)
  const resolved = { ...item.toData(), wordState: 'learning', learningScore: 0, isFavourite: false, learningStatistics: { cardShows: 1, correctAssessments: 0, incorrectAssessments: 0 } }
- return h(InterfaceLanguageProvider, { interfaceLanguage:'en', setInterfaceLanguage:noop }, h(PronunciationProvider, { scope:'typing', rates:{normal:1,slow:.8}, speech:{ available:false, subscribe:()=>noop, speak:noop,cancel:noop } }, h(TypedAnswerCard, { item: resolved, entry: current.activeSession.toData().entries[0], sessionType:'learning', answerDetails:h('p',null,'German details'), actionMenu:null, onSubmit:(input,reveal)=>{ submissions++; data=current.submitActiveTypedAnswer(0,input,item.toData(),now,reveal);setData(data) }, onAssess:(value)=>{data=current.assessActiveSessionEntry(0,value,now);setData(data)}, onContinue:()=>next++, onChangeFavouriteStatus:noop })))
+ return h(InterfaceLanguageProvider, { interfaceLanguage:'en', setInterfaceLanguage:noop }, h(PronunciationProvider, { scope:'typing', rates:{normal:1,slow:.8}, speech:{ available:false, subscribe:()=>noop, speak:noop,cancel:noop } }, h(TypedAnswerCard, { item: resolved, entry: current.activeSession.toData().entries[0], sessionType:type, answerDetails:h('p',null,'German details'), actionMenu:null, onSubmit:(input,reveal)=>{ submissions++; data=current.submitActiveTypedAnswer(0,input,item.toData(),now,reveal);setData(data) }, onAssess:(value)=>{data=current.assessActiveSessionEntry(0,value,now);setData(data)}, onContinue:()=>next++, onChangeFavouriteStatus:noop })))
 }
 const root = createRoot(container), assert = (value,message)=>{if(!value)throw new Error(message)}
 const click = async (text)=>{const button=[...container.querySelectorAll('button')].find(button=>button.textContent===text);assert(button,`Missing ${text}`); await act(()=>button.click())}
@@ -32,6 +32,12 @@ try {
  await click('Try again');await fill('das Haus');await click('Check answer');assert(submissions===2&&container.textContent.includes('Correct'),'Retry replaces checked answer')
  await click('Next');assert(next===1,'Explicit navigation')
  await act(()=>root.render(h(Harness,{key:'refresh'})));assert(!container.querySelector('input')&&container.textContent.includes('das Haus'),'Checked answer survives remount')
- document.getElementById('result').textContent='PASS: hidden German answer, empty guard, wrong/correct feedback, manual override, retry, explicit Next, persisted checked answer. No browser Learning data changed.'
+ data=LearningData.createEmpty().startSession(Session.start('typing-knowledge-ui','knowledge-check',SessionSettings.fromData({...SessionSettings.createDefault().toData(),exerciseMode:'typing-german',itemLimit:1}),[-1],now)).showActiveSessionEntry(0,now)
+ await act(()=>root.render(h(Harness,{key:'knowledge',type:'knowledge-check'})));await click('Show answer')
+ assert(container.textContent.includes('Answer revealed')&&!container.textContent.includes('counted as incorrect')&&data.vocabularyLearningRecords[0].learningStatistics.incorrectAssessments===0,'Revealing New does not claim an incorrect assessment')
+ await click('I know it');assert([...container.querySelectorAll('button')].find(button=>button.textContent==='I know it').getAttribute('aria-pressed')==='true','Saved classification is visible on review')
+ data=data.manuallySetActiveSessionEntryWordState(0,'excluded',now);await act(()=>root.render(h(Harness,{key:'manual',type:'knowledge-check'})))
+ assert(container.textContent.includes('Manual: Excluded')&&!container.querySelector('button[aria-pressed=true]'),'Manual decision replaces the previous classification visibly')
+ document.getElementById('result').textContent='PASS: hidden answer, empty guard, feedback, override/retry/Next, remount, unassessed New reveal, visible saved classification and manual decision. No browser Learning data changed.'
 } catch(error) {document.getElementById('result').textContent=`FAIL: ${error.stack}`}
 </script></body></html>
