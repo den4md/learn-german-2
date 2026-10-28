@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PWA production checks</title>
+<body><h1>PWA production checks</h1><p>This uses an isolated production worker scope on the existing dev server.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere" id="state">Starting…</pre>
+<label><input id="busy" type="checkbox">Simulate unsaved work</label>
+<p><button id="verify">Verify offline files and navigation</button><button id="updates">Check updates</button><button id="apply">Apply waiting update</button><button id="close-frame">Close offline preview</button><button id="cleanup">Clean up test worker/cache</button></p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere" id="result"></pre><div id="preview"></div>
+<script type="module">
+import { PwaCoordinator } from '../src/app/pwa.ts'
+const base='/learn-german-2/__pwa_verify__/', pwa=new PwaCoordinator(), state=document.getElementById('state'), result=document.getElementById('result')
+pwa.canApplyUpdate=()=>!document.getElementById('busy').checked
+const render=()=>{state.textContent=JSON.stringify(pwa.snapshot(),null,2)}
+pwa.subscribe(render);const disconnect=pwa.connect(base,true);render()
+const workerSource=await(await fetch(base+'sw.js',{cache:'no-store'})).text(), config=JSON.parse(workerSource.match(/const config = (.+);/)[1])
+document.getElementById('verify').onclick=async()=>{
+ try {
+  const unavailable=await fetch(base+'uncached-network-probe.json',{cache:'no-store'});if(unavailable.status!==503)throw Error('Enable the isolated server-failure marker before offline verification')
+  for(const asset of config.assets){const response=await fetch(asset.path,{cache:'no-store'});if(!response.ok)throw Error('Cached file failed: '+asset.path);const digest=await crypto.subtle.digest('SHA-256',await response.arrayBuffer());const hex=[...new Uint8Array(digest)].map(v=>v.toString(16).padStart(2,'0')).join('');if(hex!==asset.sha256)throw Error('Integrity mismatch: '+asset.path)}
+  const frame=document.createElement('iframe');frame.title='Offline production app';frame.style='width:100%;height:650px;border:1px solid #ccc';frame.src=base+'offline-navigation-check';document.getElementById('preview').replaceChildren(frame)
+  result.textContent='PASS: every production resource and all vocabulary chunks are served with correct hashes while the verification server returns 503. The offline navigation preview is loading below.'
+ }catch(error){result.textContent='FAIL: '+error.stack}
+}
+document.getElementById('updates').onclick=()=>pwa.checkForUpdates()
+document.getElementById('apply').onclick=()=>pwa.applyUpdate()
+document.getElementById('close-frame').onclick=()=>document.getElementById('preview').replaceChildren()
+document.getElementById('cleanup').onclick=async()=>{disconnect();for(const reg of await navigator.serviceWorker.getRegistrations())if(reg.scope===location.origin+base)await reg.unregister();for(const name of await caches.keys())if(name.startsWith('learn-german-pwa:'+base+':'))await caches.delete(name);result.textContent='PASS: isolated test worker and caches removed. Learning data was not touched.'}
+</script></body></html>

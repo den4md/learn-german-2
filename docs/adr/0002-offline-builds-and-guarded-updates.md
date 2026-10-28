@@ -1,0 +1,9 @@
+# Cache complete builds and guard updates across app windows
+
+The PWA downloads the entire application and Default vocabulary set before declaring offline readiness. Each build receives a separate cache, scoped by the app's base path and a hash of final emitted asset bytes. Installation verifies every resource with SHA-256; partial or mismatched downloads reject the new worker and leave the old active cache available. Runtime requests use that coherent cached build, including navigation fallback and all lazy vocabulary chunks. External requests, including Google tokens and Drive data, are never cached.
+
+Updates wait rather than calling skipWaiting during installation. An explicit update action asks every open app window whether it has an Active session, unsaved work, open popup or pending local transaction. Safe windows briefly lock interaction. Only unanimous responses allow activation; busy or unresponsive windows block it and release the locks. Controller changes reload the prepared windows. Normal browser activation when all old windows have closed remains supported. Once activation is safe, only this app/base's obsolete caches are removed.
+
+IndexedDB Learning data is separate from static resource caches and remains untouched by installation, updates, repair and cache cleanup. Stable Vocabulary item IDs remain the required contract when publishing a new Default vocabulary set. Future incompatible Data-document changes need their own migration decision.
+
+This chooses a larger first download over partial offline coverage and avoids mixing old HTML with new lazy chunks. There is no background cloud synchronization, automatic update interruption, or app-managed rollback history. Browser storage eviction can remove offline resources; readiness is rechecked and repair is available. Platform installation UI remains browser-owned.

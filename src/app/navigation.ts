@@ -45,6 +45,8 @@ export class AppNavigation {
     return `${this.currentLocation.path}${this.currentLocation.search}${this.currentLocation.hash}`
   }
 
+  get canReload(): boolean { return !this.hasUnsavedChanges && !this.isSaving && !this.isConfirming && this.restoration === undefined }
+
   connect(onLocationChange: (location: RouteLocation) => void, confirmDiscard: (message: string) => Promise<boolean>): () => void {
     this.onLocationChange = onLocationChange
     this.confirmDiscard = confirmDiscard

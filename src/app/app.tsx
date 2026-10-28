@@ -30,13 +30,17 @@ import type { CategoryId } from '../domain/categories'
 import { LocalFirstSync } from './local-first-sync'
 import { GoogleDriveAccess } from './google-drive-access'
 import { GoogleSyncChoices, GoogleSyncPanel } from '../components/google-sync'
+import { PwaCoordinator } from './pwa'
+import { OfflineAppNotice, OfflineAppPanel } from '../components/offline-app'
 
 export function App() {
-  const { confirmAction, showError } = useAppPopup()
+  const { confirmAction, showError, isPopupOpen } = useAppPopup()
   const dataDocumentStore = useMemo(() => new LocalFirstSync(new IndexedDbDataDocumentStore()), [])
   const syncState = useSyncExternalStore(dataDocumentStore.subscribe, dataDocumentStore.snapshot)
   const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID ?? ''
   const googleAccess = useMemo(() => new GoogleDriveAccess(googleClientId), [googleClientId])
+  const pwa = useMemo(() => new PwaCoordinator(), [])
+  const pwaState = useSyncExternalStore(pwa.subscribe, pwa.snapshot)
   const initialDataDocument = useMemo(
     () => createEmptyDataDocument(documentId(crypto.randomUUID()), new Date().toISOString()),
     [],
@@ -73,6 +77,9 @@ export function App() {
     navigation.setUnsavedChanges(hasChanges, discardChangesMessage)
   }, [navigation, discardChangesMessage])
   const { navigate } = navigation
+  pwa.canApplyUpdate = () => isLoaded && learningData.activeSession === undefined && navigation.canReload && !dataDocumentStore.hasPendingLocalSaves && !dataDocumentStore.hasFailedLocalSave && !categorySavePending.current && !syncState.replacing && !isPopupOpen
+  pwa.beforeReload = () => navigation.setSaving(false)
+  useEffect(() => pwa.connect(import.meta.env.BASE_URL, import.meta.env.PROD), [pwa])
 
   useEffect(() => {
     dataDocumentStore.onReplacement = (document) => { setDataDocument(document); setSessionTransitionData(undefined); navigation.discardChanges(); navigate('/progression') }
@@ -80,8 +87,8 @@ export function App() {
   }, [dataDocumentStore, navigate, navigation])
 
   useEffect(() => {
-    navigation.setSaving(syncState.replacing)
-  }, [navigation, syncState.replacing])
+    navigation.setSaving(syncState.replacing || pwaState.applying)
+  }, [navigation, syncState.replacing, pwaState.applying])
 
   useEffect(() => {
     const check = () => { if (document.visibilityState === 'visible' && navigator.onLine) void dataDocumentStore.check() }
@@ -323,9 +330,11 @@ export function App() {
         <PopupMenuProvider>
           <PronunciationProvider scope={`${route}${location.search}`} rates={learningData.preferences.pronunciationRates}>
           <CategoryProvider categories={learningData.categories}>
-          <div inert={isSavingCategories || syncState.replacing}>
+          {pwaState.applying ? <div className="fixed inset-0 z-50 grid place-items-center bg-white p-8 text-center font-semibold text-slate-950" role="status">{labels.pwaApplying}</div> : null}
+          <div inert={isSavingCategories || syncState.replacing || pwaState.applying}>
           {route !== '/settings' ? <GoogleSyncChoices state={syncState} sync={dataDocumentStore} allowReplacement={() => navigation.allowNavigation()} /> : null}
           <AppShell onOpenCategories={() => navigate('/categories')} dailyStreakHistory={learningData.dailyStreakHistory} hasActiveSession={learningData.activeSession !== undefined} isActiveSessionView={route === '/session/active'} hasVocabularyCreateButton={route === '/vocabulary'} onContinueSession={() => navigate('/session/active')} onOpenProgression={() => navigate('/progression')} onOpenSessionSetup={startNewSession} onOpenSettings={() => navigate('/settings')} onOpenVocabulary={() => navigate('/vocabulary')} onOpenSessions={() => navigate('/sessions')}>
+          <OfflineAppNotice state={pwaState} pwa={pwa} />
           {route === '/progression' ? (
             <ProgressionView
               learningData={learningData}
@@ -368,7 +377,7 @@ export function App() {
           ) : route === '/session/new' ? (
             <SessionSetupView learningData={learningData} onBack={() => navigate('/progression')} onSessionStarted={startSession} />
           ) : route === '/settings' ? (
-            <SettingsView onChangeVisualStyle={(style) => saveLearningData(learningData.withPreferences(learningData.preferences.withVisualStyle(style)))} syncPanel={<GoogleSyncPanel state={syncState} sync={dataDocumentStore} access={googleAccess} configured={Boolean(googleClientId)} allowReplacement={() => navigation.allowNavigation()} onClearBoth={() => dataDocumentStore.clearBoth(createEmptyDataDocument(dataDocument.documentId, new Date().toISOString()))} />} onChangePronunciationRates={(rates) => saveLearningData(learningData.withPreferences(learningData.preferences.withPronunciationRates(rates)))} onClearData={clearData} preferences={learningData.preferences} onChangeSessionFinishDelay={(seconds) => saveLearningData(learningData.withPreferences(learningData.preferences.withSessionFinishDelaySeconds(seconds)))} onChangeLearningScoreThreshold={(threshold) => saveLearningData(learningData.withPreferences(learningData.preferences.withLearningScoreThreshold(threshold)))} />
+            <SettingsView offlinePanel={<OfflineAppPanel state={pwaState} pwa={pwa} />} onChangeVisualStyle={(style) => saveLearningData(learningData.withPreferences(learningData.preferences.withVisualStyle(style)))} syncPanel={<GoogleSyncPanel state={syncState} sync={dataDocumentStore} access={googleAccess} configured={Boolean(googleClientId)} allowReplacement={() => navigation.allowNavigation()} onClearBoth={() => dataDocumentStore.clearBoth(createEmptyDataDocument(dataDocument.documentId, new Date().toISOString()))} />} onChangePronunciationRates={(rates) => saveLearningData(learningData.withPreferences(learningData.preferences.withPronunciationRates(rates)))} onClearData={clearData} preferences={learningData.preferences} onChangeSessionFinishDelay={(seconds) => saveLearningData(learningData.withPreferences(learningData.preferences.withSessionFinishDelaySeconds(seconds)))} onChangeLearningScoreThreshold={(threshold) => saveLearningData(learningData.withPreferences(learningData.preferences.withLearningScoreThreshold(threshold)))} />
           ) : (
             <ActiveSessionView
               finishingCountdown={finishingCountdown}

@@ -29,18 +29,23 @@ export class LocalFirstSync implements DataDocumentStore {
   private localQueue = Promise.resolve()
   private operation = Promise.resolve()
   private timer: ReturnType<typeof setTimeout> | undefined
+  private localSaveCount = 0
+  private localSaveFailed = false
   onReplacement: ((document: DataDocument) => void) | undefined
 
   private readonly local: DataDocumentStore
   constructor(local: DataDocumentStore) { this.local = local }
   subscribe = (listener: () => void): (() => void) => { this.listeners.add(listener); return () => this.listeners.delete(listener) }
   snapshot = (): SyncState => this.state
+  get hasPendingLocalSaves(): boolean { return this.localSaveCount > 0 }
+  get hasFailedLocalSave(): boolean { return this.localSaveFailed }
 
   async load(): Promise<DataDocument | undefined> { this.current = await this.local.load(); return this.current }
 
   save(document: DataDocument): Promise<void> {
     const copy = normalizeDataDocument(document)
-    const saved = this.localQueue.then(async () => { await this.local.save(copy); this.current = copy; this.dirty = true; this.schedule() })
+    this.localSaveCount++
+    const saved = this.localQueue.then(async () => { await this.local.save(copy); this.current = copy; this.localSaveFailed = false; this.dirty = true; this.schedule() }).catch((error) => { this.localSaveFailed = true; throw error }).finally(() => { this.localSaveCount-- })
     this.localQueue = saved.catch(() => {})
     return saved
   }

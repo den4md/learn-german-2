@@ -28,7 +28,8 @@ const cloud: CloudCopyStore = {
 const sync = new LocalFirstSync(localStore)
 await sync.load(); await sync.connect(cloud)
 assert.equal(uploads, 1); assert.equal(sync.snapshot().status, 'ready')
-await sync.save(document(6)); rejectCloud = true; await sync.check()
+const localSave = sync.save(document(6)); assert.equal(sync.hasPendingLocalSaves, true); await localSave; assert.equal(sync.hasPendingLocalSaves, false)
+rejectCloud = true; await sync.check()
 assert.equal(local.learningData.preferences.learningScoreThreshold, 6)
 assert.equal(sync.snapshot().error, 'network')
 rejectCloud = false; await sync.check(); assert.equal(remote!.document.learningData.preferences.learningScoreThreshold, 6)
@@ -54,6 +55,8 @@ delayedWrite!(); await running
 await sync.check(); assert.equal(remote!.document.learningData.preferences.learningScoreThreshold, 12)
 await sync.clearBoth(empty); assert.deepEqual(local, empty); assert.deepEqual(remote!.document, empty)
 sync.disconnect(); await sync.save(document(13)); assert.equal(sync.snapshot().connected, false)
+rejectLocal = true; await assert.rejects(sync.save(document(14))); assert.equal(sync.hasFailedLocalSave, true); assert.equal(sync.hasPendingLocalSaves, false)
+rejectLocal = false; await sync.save(document(14)); assert.equal(sync.hasFailedLocalSave, false)
 assert.throws(() => parseCloudDataDocument({ ...empty, schemaVersion: 2 }), /document/)
 assert.throws(() => parseCloudDataDocument({ ...empty, learningData: {} }), /document/)
 

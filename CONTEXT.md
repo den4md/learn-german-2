@@ -291,6 +291,15 @@ _Avoid_: all-at-once session
 
 ## Interface
 
+**Offline readiness**:
+Confirmation that this app version and the entire Default vocabulary set have been downloaded and integrity-checked for local study. It is separate from installed status and the Local copy of Learning data. Interrupted downloads are incomplete, and browser eviction can invalidate readiness.
+_Avoid_: backup, cloud connection, installed app
+
+**App update**:
+A complete downloaded static build waiting to replace the current app version. Applying it requires every open app window to have no Active session, unsaved work or pending local save; prepared windows reload together. It replaces static resources without clearing Learning data or personal text.
+_Avoid_: data replacement, Session outcome, dictionary progress reset
+
+
 **Visual style**:
 The saved study-focused or playful appearance of every app view, including forms and popups. Study is the default for older data. Style changes do not change learning rules, data, or assessment meanings; it is independent of a future colour-scheme choice.
 _Avoid_: dark mode, exercise mode, gamification rules

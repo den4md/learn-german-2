@@ -45,6 +45,10 @@ Session setup also offers a Daily mix of New, Learning and Known words, initiall
 
 Settings offers Study (green ink and clear reading surfaces) and Playful (bright blue with sunny accents). The saved style covers every view and popup, travels with the Data document, and preserves assessment meanings and learning rules. Both use local system fonts and respect reduced motion. Light/dark/system colour schemes and new game mechanics remain separate future work (#25).
 
+## Installation and offline use
+
+Production builds are installable PWAs where supported. The app downloads and verifies all static resources and the entire built-in vocabulary before reporting offline readiness. Updates wait for explicit application and cannot interrupt Active sessions, unsaved editors or pending local saves in any app window. Failed updates preserve the working version; IndexedDB Learning data is separate from cache replacement. [Offline behavior and one-server verification](docs/offline-app.md) explains installation, interrupted downloads, repair and platform limits.
+
 ## Local development
 
 Use Node.js 24 and the package's pinned pnpm version. Install dependencies with `pnpm install`, start the app with `pnpm dev`, and create a production build with `pnpm build`. The build runs oxlint, TypeScript, and Vite. `pnpm lint` runs the source checks separately. Focused runtime checks live in `scripts/verify-*` and use the existing Vite module runner rather than a separate test framework.
