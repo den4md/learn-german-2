@@ -42,6 +42,7 @@ export function ProgressionView({ learningData, onStartSession, onChangeWordStat
         defaultVocabularySet ?? emptyDefaultVocabularySet,
         learningData.userAddedVocabularyItems,
         vocabularyLearningRecords,
+        learningData.categories,
       ),
     [defaultVocabularySet, learningData, vocabularyLearningRecords],
   )
@@ -148,6 +149,7 @@ export function SessionDetailsView({ sessionId, learningData, onBack, backMessag
       defaultVocabularySet,
       learningData.userAddedVocabularyItems,
       learningData.vocabularyLearningRecords,
+      learningData.categories,
     )).map((item) => [item.id, item.toData()]),
   ), [defaultVocabularySet, learningData])
 

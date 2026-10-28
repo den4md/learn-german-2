@@ -253,7 +253,7 @@ export class AppNavigation {
 
 function normalizePath(pathname: string): string {
   if (pathname === '/') return '/progression'
-  if (['/progression', '/session/new', '/session/active', '/settings', '/vocabulary', '/vocabulary/new', '/sessions'].includes(pathname)) return pathname
+  if (['/progression', '/session/new', '/session/active', '/settings', '/vocabulary', '/vocabulary/new', '/sessions', '/categories'].includes(pathname)) return pathname
   if (/^\/sessions\/[^/]+$/.test(pathname)) return pathname
   if (/^\/vocabulary\/-?\d+\/edit$/.test(pathname)) return pathname
   return '/progression'

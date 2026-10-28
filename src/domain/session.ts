@@ -1,4 +1,6 @@
 import type { SessionId, VocabularyItemId } from './identifiers'
+import { normalizeCategoryIds } from './categories'
+import type { CategoryFilter } from './categories'
 import type { CefrLevel, LearningStatisticsData, WordState, WordType } from './vocabulary'
 import {
   allCefrLevels,
@@ -46,7 +48,7 @@ export interface OrderingSourceData {
   direction: OrderingDirection
 }
 
-export interface SessionSettingsData {
+export interface SessionSettingsData extends CategoryFilter {
   cefrLevels: CefrLevel[]
   wordTypes: WordType[]
   favouriteStatusFilter: FavouriteStatusFilter
@@ -500,6 +502,8 @@ function assertSelfAssessmentMatchesSessionType(
 function copySessionSettingsData(data: SessionSettingsData): SessionSettingsData {
   return {
     ...data,
+    categoryIds: normalizeCategoryIds(data.categoryIds),
+    uncategorized: data.uncategorized === true,
     cefrLevels: [...data.cefrLevels],
     wordTypes: [...data.wordTypes],
     orderingSources: data.orderingSources.map((source) => ({ ...source })),

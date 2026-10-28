@@ -1,4 +1,6 @@
 import type { VocabularyItemId } from './identifiers'
+import { defaultCategories, effectiveCategoryIds, normalizeCategoryIds } from './categories'
+import type { CategoryData, CategoryId } from './categories'
 import type { SelfAssessment, SessionType } from './session'
 import { isRecallSelfAssessment } from './session'
 import {
@@ -29,6 +31,7 @@ export interface VocabularyItemBaseData {
   id: VocabularyItemId
   level: CefrLevel
   translations: string[]
+  categoryIds?: CategoryId[]
 }
 
 export interface NounVocabularyItemData extends VocabularyItemBaseData {
@@ -75,6 +78,8 @@ export interface VocabularyLearningRecordData {
   lastUpdatedAt?: string
   germanText?: VocabularyItemTextData
   translations?: string[]
+  addedCategoryIds?: CategoryId[]
+  excludedCategoryIds?: CategoryId[]
 }
 
 export interface DefaultVocabularySetIndexRangeData {
@@ -185,6 +190,25 @@ export class VocabularyLearningRecord {
       ...this.data,
       translations: translations === undefined ? undefined : [...translations],
     })
+  }
+
+  withCategoryAssignments(baseIds: CategoryId[] | undefined, ids: CategoryId[], add: boolean, categories: readonly CategoryData[]): VocabularyLearningRecord {
+    const effective = new Set(effectiveCategoryIds(baseIds, this.data.addedCategoryIds, this.data.excludedCategoryIds, categories))
+    const additions = new Set(this.data.addedCategoryIds)
+    const exclusions = new Set(this.data.excludedCategoryIds)
+    let changed = false
+    for (const id of new Set(ids)) {
+      if (effective.has(id) === add) continue
+      changed = true
+      if (add) {
+        exclusions.delete(id)
+        if (!baseIds?.includes(id)) additions.add(id)
+      } else {
+        additions.delete(id)
+        if (baseIds?.includes(id)) exclusions.add(id)
+      }
+    }
+    return changed ? new VocabularyLearningRecord({ ...this.data, addedCategoryIds: [...additions], excludedCategoryIds: [...exclusions] }) : this
   }
 
   withWordState(wordState: WordState, changedAt = new Date().toISOString()): VocabularyLearningRecord {
@@ -301,6 +325,7 @@ export class ResolvedVocabularyItem {
   static fromVocabularyItem(
     vocabularyItem: VocabularyItem,
     vocabularyLearningRecord?: VocabularyLearningRecord,
+    categories: readonly CategoryData[] = defaultCategories,
   ): ResolvedVocabularyItem {
     const itemData = vocabularyItem.toData()
     const recordData = vocabularyLearningRecord?.toData()
@@ -308,6 +333,7 @@ export class ResolvedVocabularyItem {
 
     return new ResolvedVocabularyItem({
       ...resolvedItemData,
+      categoryIds: effectiveCategoryIds(itemData.categoryIds, recordData?.addedCategoryIds, recordData?.excludedCategoryIds, categories),
       translations: recordData?.translations ?? resolvedItemData.translations,
       wordState: recordData?.wordState ?? wordStates.new,
       learningScore: recordData?.learningScore ?? 0,
@@ -336,6 +362,7 @@ export class ResolvedVocabularyItem {
   toData(): ResolvedVocabularyItemData {
     return {
       ...this.data,
+      categoryIds: [...(this.data.categoryIds ?? [])],
       translations: [...this.data.translations],
       learningStatistics: { ...this.data.learningStatistics },
     }
@@ -399,6 +426,7 @@ export function resolveVocabularyItems(
   defaultVocabularySet: DefaultVocabularySet,
   userAddedVocabularyItems: VocabularyItem[],
   vocabularyLearningRecords: VocabularyLearningRecord[],
+  categories: readonly CategoryData[] = defaultCategories,
 ): ResolvedVocabularyItem[] {
   const recordsByVocabularyItemId = new Map(
     vocabularyLearningRecords.map((record) => [record.vocabularyItemId, record]),
@@ -406,7 +434,7 @@ export function resolveVocabularyItems(
   const vocabularyItems = [...defaultVocabularySet.loadedItems, ...userAddedVocabularyItems]
 
   return vocabularyItems.map((item) =>
-    ResolvedVocabularyItem.fromVocabularyItem(item, recordsByVocabularyItemId.get(item.id)),
+    ResolvedVocabularyItem.fromVocabularyItem(item, recordsByVocabularyItemId.get(item.id), categories),
   )
 }
 
@@ -423,7 +451,7 @@ function applyGermanText(
 }
 
 function copyVocabularyItemData(data: VocabularyItemData): VocabularyItemData {
-  return { ...data, translations: [...data.translations] }
+  return { ...data, translations: [...data.translations], categoryIds: normalizeCategoryIds(data.categoryIds) }
 }
 
 function copyVocabularyLearningRecordData(
@@ -434,6 +462,8 @@ function copyVocabularyLearningRecordData(
     learningStatistics: { ...data.learningStatistics },
     germanText: data.germanText === undefined ? undefined : { ...data.germanText },
     translations: data.translations === undefined ? undefined : [...data.translations],
+    addedCategoryIds: normalizeCategoryIds(data.addedCategoryIds),
+    excludedCategoryIds: normalizeCategoryIds(data.excludedCategoryIds),
   }
 }
 

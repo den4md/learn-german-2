@@ -6,6 +6,7 @@ import { getWordType, resolveVocabularyItems } from '../domain/vocabulary'
 import type { DefaultVocabularySet } from '../domain/vocabulary'
 
 import { compareVocabularyItems } from '../domain/vocabulary-sorting'
+import { matchesCategoryFilter } from '../domain/categories'
 
 export function selectSessionVocabularyItemIds(
   learningData: LearningData,
@@ -22,9 +23,11 @@ export function selectSessionVocabularyItemIds(
     defaultVocabularySet,
     learningData.userAddedVocabularyItems,
     learningData.vocabularyLearningRecords,
+    learningData.categories,
   )
 
   const matchingVocabularyItems = vocabularyItems
+    .filter((item) => matchesCategoryFilter(item.toData().categoryIds, settings))
     .filter((vocabularyItem) => vocabularyItem.wordState === requiredWordState)
     .filter((vocabularyItem) => settings.cefrLevels.length === 0 || settings.cefrLevels.includes(vocabularyItem.toData().level))
     .filter((vocabularyItem) => settings.wordTypes.length === 0 || settings.wordTypes.includes(getWordType(vocabularyItem.toData())))

@@ -8,8 +8,11 @@ import { VocabularyItem, VocabularyLearningRecord } from './vocabulary'
 import type { LearningStatisticsData, VocabularyItemData, VocabularyItemTextData, VocabularyLearningRecordData, WordState } from './vocabulary'
 import type { VocabularyItemId } from './identifiers'
 import { recallSelfAssessments } from './constants'
+import { categoryId, normalizeCategoryCatalog, resolveCategories, withCategoryNames } from './categories'
+import type { CategoryCatalogData, CategoryData, CategoryId, CategoryNames } from './categories'
 
 export interface LearningDataData {
+  categoryCatalog?: CategoryCatalogData
   preferences: PreferencesData
   userAddedVocabularyItems: VocabularyItemData[]
   vocabularyLearningRecords: VocabularyLearningRecordData[]
@@ -36,8 +39,20 @@ export class LearningData {
   }
 
   static fromData(data: LearningDataData): LearningData {
+    const categoryCatalog = normalizeCategoryCatalog(data.categoryCatalog)
+    // Unknown memberships may belong to a newer document; do not reuse their IDs.
+    const referencedIds = [
+      ...(data.userAddedVocabularyItems ?? []).flatMap((item) => item.categoryIds ?? []),
+      ...(data.vocabularyLearningRecords ?? []).flatMap((record) => [...(record.addedCategoryIds ?? []), ...(record.excludedCategoryIds ?? [])]),
+      ...(data.activeSession?.settings.categoryIds ?? []),
+      ...(data.sessions ?? []).flatMap((session) => session.settings.categoryIds ?? []),
+    ]
+    for (const id of referencedIds) {
+      if (Number.isSafeInteger(id) && id < 0) categoryCatalog.nextUserCategoryId = Math.min(categoryCatalog.nextUserCategoryId, id - 1)
+    }
     const learningData = new LearningData({
       ...data,
+      categoryCatalog,
       preferences: Preferences.fromData(data.preferences).toData(),
       userAddedVocabularyItems: (data.userAddedVocabularyItems ?? []).map((item) =>
         VocabularyItem.fromData(item).toData(),
@@ -86,6 +101,48 @@ export class LearningData {
 
   get preferences(): Preferences {
     return Preferences.fromData(this.data.preferences)
+  }
+
+  get categories(): CategoryData[] {
+    return resolveCategories(this.data.categoryCatalog)
+  }
+
+  withCategoryNames(names: CategoryNames, id?: CategoryId): LearningData {
+    return new LearningData({ ...this.data, categoryCatalog: withCategoryNames(this.data.categoryCatalog, names, id) })
+  }
+
+  createCategoryAndAssign(names: CategoryNames, items: VocabularyItemData[]): LearningData {
+    const id = categoryId(normalizeCategoryCatalog(this.data.categoryCatalog).nextUserCategoryId)
+    return this.withCategoryNames(names).withCategoryAssignments(items, [id], true)
+  }
+
+  withoutCategory(id: CategoryId): LearningData {
+    const catalog = normalizeCategoryCatalog(this.data.categoryCatalog)
+    return new LearningData({
+      ...this.data,
+      categoryCatalog: { ...catalog, userCategories: catalog.userCategories.filter((item) => item.id !== id), builtinNameOverrides: catalog.builtinNameOverrides.filter((item) => item.id !== id), deletedCategoryIds: [...new Set([...catalog.deletedCategoryIds, id])] },
+      userAddedVocabularyItems: this.data.userAddedVocabularyItems.map((item) => ({ ...item, categoryIds: item.categoryIds?.filter((value) => value !== id) })),
+      vocabularyLearningRecords: this.data.vocabularyLearningRecords.map((record) => ({ ...record, addedCategoryIds: record.addedCategoryIds?.filter((value) => value !== id), excludedCategoryIds: record.excludedCategoryIds?.filter((value) => value !== id) })),
+    })
+  }
+
+  withCategoryAssignments(items: VocabularyItemData[], ids: CategoryId[], add: boolean): LearningData {
+    const categories = this.categories
+    if (ids.some((id) => !categories.some((item) => item.id === id))) throw new Error('Category unavailable.')
+    const records = new Map(this.data.vocabularyLearningRecords.map((record) => [record.vocabularyItemId, record]))
+    for (const item of items) {
+      const recordData = records.get(item.id)
+      const record = recordData === undefined ? VocabularyLearningRecord.createNew(item.id) : VocabularyLearningRecord.fromData(recordData)
+      const nextRecord = record.withCategoryAssignments(item.categoryIds, ids, add, categories)
+      if (nextRecord !== record) records.set(item.id, nextRecord.toData())
+    }
+    return new LearningData({ ...this.data, vocabularyLearningRecords: [...records.values()] })
+  }
+
+  withVocabularyItemCategories(item: VocabularyItemData, ids: CategoryId[]): LearningData {
+    const selected = new Set(ids)
+    return this.withCategoryAssignments([item], this.categories.filter((category) => !selected.has(category.id)).map((category) => category.id), false)
+      .withCategoryAssignments([item], ids, true)
   }
 
   withPreferences(preferences: Preferences): LearningData {
@@ -306,6 +363,7 @@ export class LearningData {
   toData(): LearningDataData {
     return {
       ...this.data,
+      categoryCatalog: normalizeCategoryCatalog(this.data.categoryCatalog),
       preferences: Preferences.fromData(this.data.preferences).toData(),
       userAddedVocabularyItems: this.data.userAddedVocabularyItems.map((item) =>
         VocabularyItem.fromData(item).toData(),

@@ -17,9 +17,10 @@ interface AppShellProps extends PropsWithChildren {
   onOpenSettings(): void
   onOpenSessions(): void
   onOpenVocabulary(): void
+  onOpenCategories(): void
 }
 
-export function AppShell({ children, dailyStreakHistory, hasActiveSession, isActiveSessionView, hasVocabularyCreateButton, onContinueSession, onOpenProgression, onOpenSessionSetup, onOpenSettings, onOpenVocabulary, onOpenSessions }: AppShellProps) {
+export function AppShell({ children, dailyStreakHistory, hasActiveSession, isActiveSessionView, hasVocabularyCreateButton, onContinueSession, onOpenProgression, onOpenSessionSetup, onOpenSettings, onOpenVocabulary, onOpenSessions, onOpenCategories }: AppShellProps) {
   const { t } = useInterfaceLanguage()
   return (
     <div className={`flex min-h-screen flex-col bg-slate-50 text-slate-950 ${isActiveSessionView ? 'overflow-clip' : ''}`}>
@@ -45,6 +46,7 @@ export function AppShell({ children, dailyStreakHistory, hasActiveSession, isAct
               <MenuButton onClick={() => { onSelect(); onOpenProgression() }}>{t('progressionTitle')}</MenuButton>
               <MenuButton onClick={() => { onSelect(); onOpenSessions() }}>{t('sessions')}</MenuButton>
               <MenuButton onClick={() => { onSelect(); onOpenVocabulary() }}>{t('navigationVocabulary')}</MenuButton>
+              <MenuButton onClick={() => { onSelect(); onOpenCategories() }}>{t('categories')}</MenuButton>
               <MenuButton onClick={() => { onSelect(); onOpenSettings() }}>{t('settings')}</MenuButton>
             </nav>}
           </PopupMenu>

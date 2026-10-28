@@ -10,11 +10,13 @@ import { useDefaultVocabularySet } from '../default-vocabulary-set/use-default-v
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
 import { GermanTextFields } from './vocabulary-view'
 import { PronunciationButton, usePronunciation } from '../components/pronunciation'
+import { CategoryChoices, CategoryTags } from '../components/categories'
+import type { CategoryId } from '../domain/categories'
 
 interface VocabularyCreateViewProps {
   learningData: LearningData
   onBack(): void
-  onAddVocabularyItem(item: VocabularyItemData, wordState: WordState, isFavourite: boolean): Promise<void>
+  onAddVocabularyItem(item: VocabularyItemData, wordState: WordState, isFavourite: boolean, categoryIds: CategoryId[]): Promise<void>
   onEditVocabularyItem(id: VocabularyItemId): void
   onUnsavedChangesChange(hasChanges: boolean): void
 }
@@ -29,6 +31,7 @@ export function VocabularyCreateView({ learningData, onBack, onAddVocabularyItem
   const nextTranslationId = useRef(1)
   const [wordState, setWordState] = useState<WordState>(wordStates.new)
   const [isFavourite, setIsFavourite] = useState(false)
+  const [categoryIds, setCategoryIds] = useState<CategoryId[]>([])
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState<'requiredVocabularyFields' | 'couldNotSaveWord'>()
   const formRef = useRef<HTMLFormElement>(null)
@@ -39,7 +42,7 @@ export function VocabularyCreateView({ learningData, onBack, onAddVocabularyItem
   const hasChanges = wordType !== wordTypes.noun || level !== allCefrLevels[0]
     || JSON.stringify(germanDrafts) !== JSON.stringify(createGermanDrafts())
     || translations.length !== 1 || translations[0].text !== ''
-    || wordState !== wordStates.new || isFavourite
+    || wordState !== wordStates.new || isFavourite || categoryIds.length > 0
 
   useEffect(() => {
     onUnsavedChangesChange(hasChanges)
@@ -50,6 +53,7 @@ export function VocabularyCreateView({ learningData, onBack, onAddVocabularyItem
     defaultVocabularySet ?? DefaultVocabularySet.fromItems([]),
     learningData.userAddedVocabularyItems,
     learningData.vocabularyLearningRecords,
+    learningData.categories,
   ).map((candidate) => candidate.toData()), [defaultVocabularySet, learningData])
   const duplicates = headword === '' ? [] : vocabularyItems.filter((candidate) =>
     getHeadword(candidate).trim().normalize('NFC').toLocaleLowerCase('de') === headword.normalize('NFC').toLocaleLowerCase('de'),
@@ -74,7 +78,7 @@ export function VocabularyCreateView({ learningData, onBack, onAddVocabularyItem
     setError(undefined)
     setIsSaving(true)
     try {
-      await onAddVocabularyItem({ ...trimmedItem, translations: nonEmptyTranslations }, wordState, isFavourite)
+      await onAddVocabularyItem({ ...trimmedItem, translations: nonEmptyTranslations }, wordState, isFavourite, categoryIds)
     } catch {
       setError('couldNotSaveWord')
       setIsSaving(false)
@@ -101,7 +105,7 @@ export function VocabularyCreateView({ learningData, onBack, onAddVocabularyItem
             <p className="font-semibold text-amber-950">{t('duplicateWordWarning')}</p>
             <p className="mt-1 text-sm leading-6 text-amber-900">{t('duplicateWordDescription')}</p>
             <ul className="mt-3 divide-y divide-amber-200">
-              {duplicates.map((duplicate) => <li className="flex flex-wrap items-center justify-between gap-3 py-3" key={duplicate.id}><div className="min-w-0"><p className="break-words font-semibold text-slate-950">{getHeadword(duplicate)} <span className="text-sm font-normal text-slate-600">{duplicate.level}, {t(wordTypeMessageKeys[getWordType(duplicate)])}</span></p><p className="mt-1 break-words text-sm text-slate-700">{duplicate.translations.join(', ')}</p></div><button className={buttonClassName} onClick={() => onEditVocabularyItem(duplicate.id)} type="button">{t('editExistingWord')}</button></li>)}
+              {duplicates.map((duplicate) => <li className="flex flex-wrap items-center justify-between gap-3 py-3" key={duplicate.id}><div className="min-w-0"><p className="break-words font-semibold text-slate-950">{getHeadword(duplicate)} <span className="text-sm font-normal text-slate-600">{duplicate.level}, {t(wordTypeMessageKeys[getWordType(duplicate)])}</span></p><p className="mt-1 break-words text-sm text-slate-700">{duplicate.translations.join(', ')}</p><CategoryTags ids={duplicate.categoryIds} /></div><button className={buttonClassName} onClick={() => onEditVocabularyItem(duplicate.id)} type="button">{t('editExistingWord')}</button></li>)}
             </ul>
           </div> : null}
           {defaultVocabularySet === undefined && !hasLoadError ? <p className="mt-4 text-sm text-slate-600" role="status">{t('loadingVocabulary')}</p> : null}
@@ -120,6 +124,10 @@ export function VocabularyCreateView({ learningData, onBack, onAddVocabularyItem
             </div>)}
           </div>
           <button className={`mt-4 ${buttonClassName}`} onClick={() => { const id = nextTranslationId.current++; setTranslations((current) => [...current, { id, text: '' }]) }} type="button">{t('addTranslation')}</button>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <fieldset><legend className="mb-5 text-xl font-bold tracking-tight text-slate-950">{t('categories')}</legend><CategoryChoices categories={learningData.categories} selectedIds={categoryIds} onChange={setCategoryIds} /></fieldset>
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">

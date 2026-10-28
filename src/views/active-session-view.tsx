@@ -48,7 +48,7 @@ export function ActiveSessionView({ finishingCountdown, onSelectFinishingPositio
   const { confirmAction, isPopupOpen } = useAppPopup()
   const { defaultVocabularySet, hasLoadError } = useDefaultVocabularySet()
   const activeSession = learningData.activeSession
-  const resolvedVocabularyItems = useMemo(() => defaultVocabularySet === undefined ? [] : resolveVocabularyItems(defaultVocabularySet, learningData.userAddedVocabularyItems, learningData.vocabularyLearningRecords), [defaultVocabularySet, learningData])
+  const resolvedVocabularyItems = useMemo(() => defaultVocabularySet === undefined ? [] : resolveVocabularyItems(defaultVocabularySet, learningData.userAddedVocabularyItems, learningData.vocabularyLearningRecords, learningData.categories), [defaultVocabularySet, learningData])
   const vocabularyItemsById = useMemo(() => new Map(resolvedVocabularyItems.map((item) => [item.id, item.toData()])), [resolvedVocabularyItems])
   const activeEntryIndex = activeSession === undefined ? 0 : sessionCardIndex(activeSession, locationSearch)
   const activeEntry = activeSession?.entries[activeEntryIndex]

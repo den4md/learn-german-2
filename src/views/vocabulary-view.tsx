@@ -15,6 +15,10 @@ import { ResultPagination, resultPageSize } from '../components/result-paginatio
 import { CollapsibleControls, FavouriteFilter, SortingOptions } from '../components/browse-controls'
 import { compareVocabularyItems } from '../domain/vocabulary-sorting'
 import { useAppPopup } from '../components/app-popup'
+import { matchesCategoryFilter, normalizeCategoryIds } from '../domain/categories'
+import type { CategoryFilter, CategoryId } from '../domain/categories'
+import { CategoryChoices, CategoryFilterControls, categoryButtonClass } from '../components/categories'
+import { CategoryAssignmentActions } from '../components/category-assignment-actions'
 
 interface VocabularyViewProps {
   learningData: LearningData
@@ -24,6 +28,7 @@ interface VocabularyViewProps {
   onEditVocabularyItem(vocabularyItemId: VocabularyItemId): void
   onNavigate(route: string, replace: boolean): void
   onCreateVocabularyItem(returnPath: string): void
+  onSaveCategories(data: LearningData): Promise<void>
 }
 
 export function VocabularyView({
@@ -34,6 +39,7 @@ export function VocabularyView({
   onEditVocabularyItem,
   onNavigate,
   onCreateVocabularyItem,
+  onSaveCategories,
 }: VocabularyViewProps) {
   const { t } = useInterfaceLanguage()
   const { defaultVocabularySet, hasLoadError } = useDefaultVocabularySet()
@@ -41,6 +47,9 @@ export function VocabularyView({
   const [query, setQuery] = useState(routeState.query)
   const searchTimeout = useRef<number | undefined>(undefined)
   const [resultPageSnapshot, setResultPageSnapshot] = useState<ResultPageSnapshot | undefined>()
+  const [selection, setSelection] = useState<Set<VocabularyItemId>>(() => new Set())
+  const [selectedPage, setSelectedPage] = useState<number>()
+  const showSelected = selectedPage !== undefined
 
   useEffect(() => {
     setQuery(routeState.query)
@@ -56,13 +65,18 @@ export function VocabularyView({
           defaultVocabularySet ?? DefaultVocabularySet.fromItems([]),
           learningData.userAddedVocabularyItems,
           learningData.vocabularyLearningRecords,
+          learningData.categories,
         ).map((item) => item.toData()),
     [defaultVocabularySet, learningData],
   )
   const filterState = { ...routeState, query: query.trim() }
-  const filteredVocabularyItems = applyVocabularyResultFilters(vocabularyItems, filterState)
+  const normalResults = applyVocabularyResultFilters(vocabularyItems, filterState)
+  const filteredVocabularyItems = showSelected ? applyVocabularyResultFilters(vocabularyItems.filter((item) => selection.has(item.id)), { ...createEmptyVocabularyResultState(), orderingSources: routeState.orderingSources }) : normalResults
+  const matchingIds = new Set(normalResults.map((item) => item.id))
+  const hiddenSelectedCount = [...selection].filter((id) => !matchingIds.has(id)).length
+  const sourceItems = useMemo(() => selection.size === 0 ? [] : [...(defaultVocabularySet?.loadedItems ?? []), ...learningData.userAddedVocabularyItems].filter((item) => selection.has(item.id)).map((item) => item.toData()), [defaultVocabularySet, learningData, selection])
   const calculatedPageCount = Math.max(1, Math.ceil(filteredVocabularyItems.length / resultPageSize))
-  const calculatedCurrentPage = Math.min(filterState.page, calculatedPageCount)
+  const calculatedCurrentPage = Math.min(selectedPage ?? filterState.page, calculatedPageCount)
   const calculatedVisibleVocabularyItems = filteredVocabularyItems.slice(
     (calculatedCurrentPage - 1) * resultPageSize,
     calculatedCurrentPage * resultPageSize,
@@ -73,17 +87,18 @@ export function VocabularyView({
     + Number(routeState.wordTypes.length > 0 && routeState.wordTypes.length < allWordTypes.length)
     + Number(routeState.wordStates.length > 0 && routeState.wordStates.length < Object.values(wordStates).length)
     + Number(routeState.favourites.length === 1)
+    + Number(!!routeState.categoryIds?.length || !!routeState.uncategorized)
   useEffect(() => {
     if (resultPageSnapshot !== undefined && resultPageSnapshot.routeSearch !== routeSearch) setResultPageSnapshot(undefined)
   }, [resultPageSnapshot, routeSearch])
-  const hasSnapshot = resultPageSnapshot?.routeSearch === routeSearch
+  const hasSnapshot = !showSelected && resultPageSnapshot?.routeSearch === routeSearch
   const resultCount = hasSnapshot ? resultPageSnapshot.resultCount : filteredVocabularyItems.length
   const pageCount = hasSnapshot ? resultPageSnapshot.pageCount : calculatedPageCount
   const currentPage = hasSnapshot ? resultPageSnapshot.currentPage : calculatedCurrentPage
   const visibleVocabularyItems = hasSnapshot ? resultPageSnapshot.visibleVocabularyItems : calculatedVisibleVocabularyItems
   const canonicalSearch = vocabularySearchFromResultState({
     ...routeState,
-    page: defaultVocabularySet === undefined && !hasSnapshot ? routeState.page : currentPage,
+    page: showSelected || defaultVocabularySet === undefined && !hasSnapshot ? routeState.page : currentPage,
   })
 
   useEffect(() => {
@@ -96,6 +111,17 @@ export function VocabularyView({
     onNavigate(`/vocabulary${vocabularySearchFromResultState(nextState)}`, replace)
   }
 
+  const changePage = (page: number) => {
+    if (showSelected) setSelectedPage(page)
+    else navigateResultState({ ...routeState, query: query.trim(), page })
+  }
+  const toggleSelection = (id: VocabularyItemId) => setSelection((current) => {
+    const next = new Set(current)
+    if (next.has(id)) next.delete(id); else next.add(id)
+    return next
+  })
+  const selectItems = (items: ResolvedVocabularyItemData[]) => setSelection((current) => new Set([...current, ...items.map((item) => item.id)]))
+
   const changeQuery = (nextQuery: string) => {
     setQuery(nextQuery)
     if (searchTimeout.current !== undefined) window.clearTimeout(searchTimeout.current)
@@ -105,7 +131,7 @@ export function VocabularyView({
   }
 
   const changeResultState = (change: Partial<VocabularyResultState>) => {
-    navigateResultState({ ...routeState, ...change, itemId: undefined, query: query.trim(), page: 1 })
+    navigateResultState({ ...routeState, ...change, itemId: showSelected ? routeState.itemId : undefined, query: query.trim(), page: showSelected ? routeState.page : 1 })
   }
 
   const updateSnapshotAfterItemChange = (nextItem: ResolvedVocabularyItemData) => {
@@ -133,16 +159,18 @@ export function VocabularyView({
               className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-normal text-slate-950 outline-none placeholder:text-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
               onChange={(event) => changeQuery(event.target.value)}
               placeholder={t('searchVocabularyPlaceholder')}
+              disabled={showSelected}
               type="search"
               value={query}
             />
           </label>
           <CollapsibleControls title={t('filters')} badge={activeFilterGroupCount > 0 ? <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">{t('activeFilterGroups')}: {activeFilterGroupCount}</span> : undefined}>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-2" inert={showSelected}>
               <CheckboxGroup label={t('cefrLevels')} selectedValues={routeState.cefrLevels} values={allCefrLevels} onToggle={(level) => changeResultState({ cefrLevels: toggleValue(routeState.cefrLevels, level) })} />
               <CheckboxGroup label={t('wordTypes')} labels={{ [wordTypes.noun]: t('noun'), [wordTypes.adjective]: t('adjective'), [wordTypes.verb]: t('verb') }} selectedValues={routeState.wordTypes} values={allWordTypes} onToggle={(wordType) => changeResultState({ wordTypes: toggleValue(routeState.wordTypes, wordType) })} />
               <CheckboxGroup label={t('wordState')} labels={Object.fromEntries(Object.values(wordStates).map((state) => [state, t(wordStateMessageKeys[state])]))} selectedValues={routeState.wordStates} values={Object.values(wordStates)} onToggle={(state) => changeResultState({ wordStates: toggleValue(routeState.wordStates, state) })} />
               <FavouriteFilter selectedValues={routeState.favourites} onToggle={(value) => changeResultState({ favourites: toggleValue(routeState.favourites, value) })} />
+              <CategoryFilterControls categories={learningData.categories} value={routeState} onChange={changeResultState} />
             </div>
           </CollapsibleControls>
           <CollapsibleControls title={t('sorting')} badge={activeSortingCount > 0 ? <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">{t('activeSortings')}: {activeSortingCount}</span> : undefined}>
@@ -165,16 +193,26 @@ export function VocabularyView({
       {(defaultVocabularySet !== undefined && !hasLoadError) || learningData.userAddedVocabularyItems.length > 0 ? (
         <section aria-labelledby="vocabulary-results-title" className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-5 sm:px-8">
-            <h3 className="text-xl font-bold tracking-tight text-slate-950" id="vocabulary-results-title">{t('vocabularyResults')}</h3>
+            <h3 className="text-xl font-bold tracking-tight text-slate-950" id="vocabulary-results-title">{t(showSelected ? 'showSelectedWords' : 'vocabularyResults')}</h3>
             <span className="rounded-full bg-slate-100 px-2.5 py-1 text-sm font-medium text-slate-600">{resultCount}</span>
           </div>
-          <ResultPagination currentPage={currentPage} pageCount={pageCount} onChangePage={(page) => navigateResultState({ ...routeState, query: query.trim(), page })} />
+          <div className="space-y-4 border-t border-slate-100 px-6 py-4 sm:px-8">
+            <div className="flex flex-wrap gap-3"><button className={categoryButtonClass} onClick={() => selectItems(visibleVocabularyItems)} type="button">{t('selectPage')}</button><button className={categoryButtonClass} disabled={defaultVocabularySet === undefined} onClick={() => selectItems(normalResults)} type="button">{t('selectAllMatches')} ({normalResults.length})</button></div>
+            {selection.size > 0 || showSelected ? <>
+              <p className="text-sm font-semibold text-slate-700">{t('selectedWords').replace('{count}', String(selection.size))} · {t('hiddenSelectedWords').replace('{count}', String(hiddenSelectedCount))}</p>
+              <div className="flex flex-wrap gap-3"><button className={categoryButtonClass} onClick={() => { setSelection(new Set()); setResultPageSnapshot(undefined) }} type="button">{t('clearSelection')}</button><button aria-pressed={showSelected} className={categoryButtonClass} onClick={() => { setResultPageSnapshot(undefined); setSelectedPage(showSelected ? undefined : 1) }} type="button">{t(showSelected ? 'returnToResults' : 'showSelectedWords')}</button></div>
+              {defaultVocabularySet !== undefined && selection.size > 0 ? <CategoryAssignmentActions learningData={learningData} items={sourceItems} onSave={onSaveCategories} onSaved={() => setResultPageSnapshot(undefined)} /> : null}
+            </> : null}
+          </div>
+          <ResultPagination currentPage={currentPage} pageCount={pageCount} onChangePage={changePage} />
           {visibleVocabularyItems.length === 0 ? (
             <p className="border-t border-slate-100 px-6 py-8 text-slate-600 sm:px-8">{t('noVocabularyMatches')}</p>
           ) : (
             <ol className="divide-y divide-slate-100 border-t border-slate-100">
               {visibleVocabularyItems.map((item) => (
-                <VocabularyManagementRow
+                <VocabularyItemRow
+                  selected={selection.has(item.id)}
+                  onToggleSelected={() => toggleSelection(item.id)}
                   item={item}
                   learningScoreThreshold={learningData.preferences.learningScoreThreshold}
                   key={item.id}
@@ -185,7 +223,7 @@ export function VocabularyView({
               ))}
             </ol>
           )}
-          <ResultPagination currentPage={currentPage} pageCount={pageCount} onChangePage={(page) => navigateResultState({ ...routeState, query: query.trim(), page })} />
+          <ResultPagination currentPage={currentPage} pageCount={pageCount} onChangePage={changePage} />
         </section>
   ) : null}
       <button aria-label={t('addWord')} className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.5rem,env(safe-area-inset-right))] z-10 flex size-14 items-center justify-center rounded-full bg-blue-700 text-white shadow-lg shadow-slate-950/20 hover:bg-blue-800 active:translate-y-px focus:outline-none focus:ring-4 focus:ring-blue-200" onClick={() => { if (searchTimeout.current !== undefined) window.clearTimeout(searchTimeout.current); onCreateVocabularyItem(`/vocabulary${vocabularySearchFromResultState({ ...routeState, query: query.trim() })}`) }} title={t('addWord')} type="button"><svg aria-hidden="true" className="size-7" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button>
@@ -198,7 +236,7 @@ interface VocabularySortingSource {
   source: OrderingSource
 }
 
-interface VocabularyResultState {
+export interface VocabularyResultState extends CategoryFilter {
   itemId?: VocabularyItemId
   cefrLevels: CefrLevel[]
   favourites: boolean[]
@@ -221,7 +259,7 @@ function createEmptyVocabularyResultState(): VocabularyResultState {
   return { cefrLevels: [], favourites: [], orderingSources: [], page: 1, query: '', wordStates: [], wordTypes: [] }
 }
 
-function vocabularyResultStateFromSearch(search: string): VocabularyResultState {
+export function vocabularyResultStateFromSearch(search: string): VocabularyResultState {
   const parameters = new URLSearchParams(search)
   const itemIdValue = parameters.get('item')
   const cefrLevelValues = parameters.getAll('level')
@@ -238,6 +276,8 @@ function vocabularyResultStateFromSearch(search: string): VocabularyResultState 
   })
 
   return {
+    categoryIds: normalizeCategoryIds(parameters.getAll('category').filter((value) => /^-?\d+$/.test(value)).map(Number)),
+    uncategorized: parameters.get('uncategorized') === 'true',
     itemId: itemIdValue !== null && /^-?\d+$/.test(itemIdValue) && Number.isSafeInteger(Number(itemIdValue)) ? Number(itemIdValue) as VocabularyItemId : undefined,
     cefrLevels: allCefrLevels.filter((level) => cefrLevelValues.includes(level)),
     favourites,
@@ -249,8 +289,10 @@ function vocabularyResultStateFromSearch(search: string): VocabularyResultState 
   }
 }
 
-function vocabularySearchFromResultState(resultState: VocabularyResultState): string {
+export function vocabularySearchFromResultState(resultState: VocabularyResultState): string {
   const parameters = new URLSearchParams()
+  normalizeCategoryIds(resultState.categoryIds).forEach((id) => parameters.append('category', String(id)))
+  if (resultState.uncategorized) parameters.set('uncategorized', 'true')
   if (resultState.itemId !== undefined) parameters.set('item', String(resultState.itemId))
   if (resultState.query !== '') parameters.set('q', resultState.query)
   allCefrLevels.filter((level) => resultState.cefrLevels.includes(level)).forEach((level) => parameters.append('level', level))
@@ -265,7 +307,7 @@ function vocabularySearchFromResultState(resultState: VocabularyResultState): st
   return query === '' ? '' : `?${query}`
 }
 
-function applyVocabularyResultFilters(items: ResolvedVocabularyItemData[], resultState: VocabularyResultState): ResolvedVocabularyItemData[] {
+export function applyVocabularyResultFilters(items: ResolvedVocabularyItemData[], resultState: VocabularyResultState): ResolvedVocabularyItemData[] {
   const filteredItems = items.filter((item) => matchesVocabularyResultFilters(item, resultState))
   if (resultState.orderingSources.every((source) => source.direction === orderingDirections.none)) return filteredItems
   return [...filteredItems].sort((left, right) => compareVocabularyItems(left, right, resultState.orderingSources))
@@ -273,7 +315,7 @@ function applyVocabularyResultFilters(items: ResolvedVocabularyItemData[], resul
 }
 
 function matchesVocabularyResultFilters(item: ResolvedVocabularyItemData, resultState: VocabularyResultState): boolean {
-  return (resultState.itemId === undefined || item.id === resultState.itemId) &&
+  return matchesCategoryFilter(item.categoryIds, resultState) && (resultState.itemId === undefined || item.id === resultState.itemId) &&
     (resultState.cefrLevels.length === 0 || resultState.cefrLevels.includes(item.level)) &&
     (resultState.wordTypes.length === 0 || resultState.wordTypes.includes(getWordType(item))) &&
     (resultState.wordStates.length === 0 || resultState.wordStates.includes(item.wordState)) &&
@@ -320,6 +362,8 @@ interface VocabularyEditViewProps {
     translations: string[] | undefined,
     wordState: WordState,
     isFavourite: boolean,
+    categoryIds: CategoryId[],
+    categorySource: VocabularyItemData,
   ): Promise<void>
 }
 
@@ -353,7 +397,7 @@ export function VocabularyEditView({ vocabularyItemId, learningData, onBack, onS
   const learningRecord = learningData.vocabularyLearningRecords.find(
     (record) => record.vocabularyItemId === vocabularyItemId,
   )
-  const resolvedVocabularyItem = ResolvedVocabularyItem.fromVocabularyItem(sourceVocabularyItem, learningRecord).toData()
+  const resolvedVocabularyItem = ResolvedVocabularyItem.fromVocabularyItem(sourceVocabularyItem, learningRecord, learningData.categories).toData()
 
   return (
     <VocabularyEditForm
@@ -369,24 +413,11 @@ export function VocabularyEditView({ vocabularyItemId, learningData, onBack, onS
       learningStatistics={resolvedVocabularyItem.learningStatistics}
       vocabularyItem={toVocabularyItemData(resolvedVocabularyItem)}
       wordState={resolvedVocabularyItem.wordState}
+      categories={learningData.categories}
+      categoryIds={resolvedVocabularyItem.categoryIds ?? []}
+      categorySource={sourceVocabularyItem.toData()}
     />
   )
-}
-
-function VocabularyManagementRow({
-  item,
-  learningScoreThreshold,
-  onChangeFavouriteStatus,
-  onChangeWordState,
-  onEditVocabularyItem,
-}: {
-  item: ResolvedVocabularyItemData
-  learningScoreThreshold: number
-  onChangeFavouriteStatus(vocabularyItemId: VocabularyItemId, isFavourite: boolean): void
-  onChangeWordState(vocabularyItemId: VocabularyItemId, wordState: WordState): void
-  onEditVocabularyItem(vocabularyItemId: VocabularyItemId): void
-}) {
-  return <VocabularyItemRow item={item} learningScoreThreshold={learningScoreThreshold} onChangeFavouriteStatus={onChangeFavouriteStatus} onChangeWordState={onChangeWordState} onEditVocabularyItem={onEditVocabularyItem} />
 }
 
 function VocabularyEditForm({
@@ -401,7 +432,13 @@ function VocabularyEditForm({
   onUnsavedChangesChange,
   vocabularyItem,
   wordState,
+  categories,
+  categoryIds,
+  categorySource,
 }: {
+  categories: LearningData['categories']
+  categoryIds: CategoryId[]
+  categorySource: VocabularyItemData
   defaultVocabularyItem: VocabularyItemData | undefined
   isFavourite: boolean
   isWordStateLocked: boolean
@@ -409,7 +446,7 @@ function VocabularyEditForm({
   learningScoreThreshold: number
   learningStatistics: ResolvedVocabularyItemData['learningStatistics']
   onBack(): void
-  onSave(vocabularyItemId: VocabularyItemId, germanText: VocabularyItemTextData | undefined, translations: string[] | undefined, wordState: WordState, isFavourite: boolean): Promise<void>
+  onSave(vocabularyItemId: VocabularyItemId, germanText: VocabularyItemTextData | undefined, translations: string[] | undefined, wordState: WordState, isFavourite: boolean, categoryIds: CategoryId[], categorySource: VocabularyItemData): Promise<void>
   onUnsavedChangesChange(hasChanges: boolean): void
   vocabularyItem: VocabularyItemData
   wordState: WordState
@@ -418,6 +455,7 @@ function VocabularyEditForm({
   const [item, setItem] = useState(vocabularyItem)
   const [selectedWordState, setSelectedWordState] = useState(wordState)
   const [selectedFavouriteStatus, setSelectedFavouriteStatus] = useState(isFavourite)
+  const [selectedCategoryIds, setSelectedCategoryIds] = useState(categoryIds)
   const [isSaving, setIsSaving] = useState(false)
   const saveButton = useRef<HTMLButtonElement>(null)
   const { showError } = useAppPopup()
@@ -428,6 +466,7 @@ function VocabularyEditForm({
   const hasChanges = !sameGermanText(toVocabularyItemTextData(item), toVocabularyItemTextData(vocabularyItem))
     || !sameStrings(item.translations, vocabularyItem.translations)
     || selectedWordState !== wordState || selectedFavouriteStatus !== isFavourite
+    || selectedCategoryIds.length !== categoryIds.length || selectedCategoryIds.some((id) => !categoryIds.includes(id))
 
   useEffect(() => {
     onUnsavedChangesChange(hasChanges)
@@ -443,7 +482,7 @@ function VocabularyEditForm({
       : item.translations
     setIsSaving(true)
     try {
-      await onSave(item.id, defaultGermanText !== undefined && sameGermanText(germanText, defaultGermanText) ? undefined : germanText, translations, selectedWordState, selectedFavouriteStatus)
+      await onSave(item.id, defaultGermanText !== undefined && sameGermanText(germanText, defaultGermanText) ? undefined : germanText, translations, selectedWordState, selectedFavouriteStatus, selectedCategoryIds, categorySource)
       onUnsavedChangesChange(false)
       onBack()
     } catch {
@@ -467,6 +506,10 @@ function VocabularyEditForm({
           <Metadata label={t('correctAssessments')} value={String(learningStatistics.correctAssessments)} />
           <Metadata label={t('incorrectAssessments')} value={String(learningStatistics.incorrectAssessments)} />
         </dl>
+      </section>
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <fieldset><legend className="mb-5 text-xl font-bold tracking-tight text-slate-950">{t('categories')}</legend><CategoryChoices categories={categories} selectedIds={selectedCategoryIds} onChange={setSelectedCategoryIds} /></fieldset>
       </section>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">

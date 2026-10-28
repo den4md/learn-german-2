@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { documentId, vocabularyItemId } from '../domain/identifiers'
 import type { VocabularyItemId } from '../domain/identifiers'
 import { createEmptyDataDocument } from '../domain/data-document'
@@ -24,6 +24,9 @@ import { AppNavigation } from './navigation'
 import { sessionCardIndex, sessionCardRoute } from './session-card-navigation'
 import { SessionFinishingCountdown } from './session-finishing-countdown'
 import { PronunciationProvider } from '../components/pronunciation'
+import { CategoryProvider } from '../components/categories'
+import { CategoriesView } from '../views/categories-view'
+import type { CategoryId } from '../domain/categories'
 
 export function App() {
   const { confirmAction, showError } = useAppPopup()
@@ -34,6 +37,8 @@ export function App() {
   )
   const [dataDocument, setDataDocument] = useState(initialDataDocument)
   const [isLoaded, setIsLoaded] = useState(false)
+  const [isSavingCategories, setIsSavingCategories] = useState(false)
+  const categorySavePending = useRef(false)
   const navigation = useMemo(() => new AppNavigation(window, import.meta.env.BASE_URL), [])
   const [location, setLocation] = useState(navigation.location)
   const [sessionTransitionData, setSessionTransitionData] = useState<LearningData>()
@@ -195,12 +200,15 @@ export function App() {
     translations: Parameters<LearningData['withVocabularyItemTranslations']>[1],
     wordState: Parameters<LearningData['withManualWordState']>[1],
     isFavourite: boolean,
+    categoryIds: CategoryId[],
+    categorySource: VocabularyItemData,
   ) => {
     const nextLearningData = learningData
       .withVocabularyItemGermanText(vocabularyItemId, germanText)
       .withVocabularyItemTranslations(vocabularyItemId, translations)
       .withManualWordState(vocabularyItemId, wordState)
       .withVocabularyItemFavouriteStatus(vocabularyItemId, isFavourite)
+      .withVocabularyItemCategories(categorySource, categoryIds)
     const nextDataDocument = { ...dataDocument, updatedAt: new Date().toISOString(), learningData: nextLearningData.toData() }
     navigation.setSaving(true)
     try {
@@ -216,13 +224,31 @@ export function App() {
     navigation.openVocabularyItemEdit(vocabularyItemId)
   }
 
-  const addVocabularyItem = async (item: VocabularyItemData, wordState: WordState, isFavourite: boolean) => {
+  const saveCategories = async (nextLearningData: LearningData) => {
+    if (categorySavePending.current) throw new Error('A category operation is already being saved.')
+    categorySavePending.current = true
+    setIsSavingCategories(true)
+    navigation.setSaving(true)
+    try {
+      const nextDataDocument = { ...dataDocument, updatedAt: new Date().toISOString(), learningData: nextLearningData.toData() }
+      await dataDocumentStore.save(nextDataDocument)
+      setDataDocument(nextDataDocument)
+    } finally {
+      categorySavePending.current = false
+      setIsSavingCategories(false)
+      navigation.setSaving(false)
+    }
+  }
+
+  const addVocabularyItem = async (item: VocabularyItemData, wordState: WordState, isFavourite: boolean, categoryIds: CategoryId[]) => {
     const usedIds = [...learningData.userAddedVocabularyItems.map((candidate) => candidate.id), ...learningData.vocabularyLearningRecords.map((record) => record.vocabularyItemId)]
     const id = vocabularyItemId(usedIds.reduce<number>((lowest, usedId) => Math.min(lowest, usedId), 0) - 1)
+    const sourceItem = { ...item, id }
     const nextLearningData = learningData
-      .withUserAddedVocabularyItem(VocabularyItem.fromData({ ...item, id }))
+      .withUserAddedVocabularyItem(VocabularyItem.fromData(sourceItem))
       .withManualWordState(id, wordState)
       .withVocabularyItemFavouriteStatus(id, isFavourite)
+      .withVocabularyItemCategories(sourceItem, categoryIds)
     const nextDataDocument = { ...dataDocument, updatedAt: new Date().toISOString(), learningData: nextLearningData.toData() }
     navigation.setSaving(true)
     try {
@@ -262,7 +288,9 @@ export function App() {
       {isLoaded ? (
         <PopupMenuProvider>
           <PronunciationProvider scope={`${route}${location.search}`} rates={learningData.preferences.pronunciationRates}>
-          <AppShell dailyStreakHistory={learningData.dailyStreakHistory} hasActiveSession={learningData.activeSession !== undefined} isActiveSessionView={route === '/session/active'} hasVocabularyCreateButton={route === '/vocabulary'} onContinueSession={() => navigate('/session/active')} onOpenProgression={() => navigate('/progression')} onOpenSessionSetup={startNewSession} onOpenSettings={() => navigate('/settings')} onOpenVocabulary={() => navigate('/vocabulary')} onOpenSessions={() => navigate('/sessions')}>
+          <CategoryProvider categories={learningData.categories}>
+          <div inert={isSavingCategories}>
+          <AppShell onOpenCategories={() => navigate('/categories')} dailyStreakHistory={learningData.dailyStreakHistory} hasActiveSession={learningData.activeSession !== undefined} isActiveSessionView={route === '/session/active'} hasVocabularyCreateButton={route === '/vocabulary'} onContinueSession={() => navigate('/session/active')} onOpenProgression={() => navigate('/progression')} onOpenSessionSetup={startNewSession} onOpenSettings={() => navigate('/settings')} onOpenVocabulary={() => navigate('/vocabulary')} onOpenSessions={() => navigate('/sessions')}>
           {route === '/progression' ? (
             <ProgressionView
               learningData={learningData}
@@ -288,7 +316,10 @@ export function App() {
               onEditVocabularyItem={openVocabularyItemEdit}
               onNavigate={navigate}
               onCreateVocabularyItem={(returnPath) => { navigate('/vocabulary/new', false, returnPath); window.scrollTo({ top: 0, behavior: 'instant' }) }}
+              onSaveCategories={saveCategories}
             />
+          ) : route === '/categories' ? (
+            <CategoriesView learningData={learningData} onSave={saveCategories} onOpenWords={(id) => navigate(`/vocabulary?category=${id}`)} />
           ) : route === '/vocabulary/new' ? (
             <VocabularyCreateView learningData={learningData} onBack={() => navigate(location.vocabularyEditReturnPath ?? '/vocabulary')} onAddVocabularyItem={addVocabularyItem} onEditVocabularyItem={openVocabularyItemEdit} onUnsavedChangesChange={setUnsavedVocabularyChanges} />
           ) : route.startsWith('/vocabulary/') ? (
@@ -329,6 +360,8 @@ export function App() {
             />
           )}
           </AppShell>
+          </div>
+          </CategoryProvider>
           </PronunciationProvider>
         </PopupMenuProvider>
       ) : (

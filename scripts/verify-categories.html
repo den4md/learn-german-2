@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Category UI checks</title>
+<body class="bg-slate-50 p-4">
+<h1>Category UI checks</h1>
+<pre class="my-4 whitespace-pre-wrap" id="result">Running…</pre>
+<main id="preview"></main>
+<script type="module">
+  import { act, createElement as h, useState } from 'react'
+  import { createRoot } from 'react-dom/client'
+  import { VocabularyView } from '../src/views/vocabulary-view'
+  import { CategoriesView } from '../src/views/categories-view'
+  import { ActiveSessionView } from '../src/views/active-session-view'
+  import { SessionSetupView } from '../src/views/session-setup-view'
+  import { CategoryNameForm, CategoryProvider } from '../src/components/categories'
+  import { InterfaceLanguageProvider } from '../src/i18n/interface-language-context'
+  import { PronunciationProvider } from '../src/components/pronunciation'
+  import { AppPopupProvider } from '../src/components/app-popup'
+  import { PopupMenuProvider } from '../src/components/popup-menu'
+  import { LearningData } from '../src/domain/learning-data'
+  import { VocabularyItem } from '../src/domain/vocabulary'
+  import { Session, SessionSettings } from '../src/domain/session'
+  import { SessionFinishingCountdown } from '../src/app/session-finishing-countdown'
+  import { App } from '../src/app/app'
+  import { IndexedDbDataDocumentStore } from '../src/storage/indexed-db-data-document-store'
+  import '../src/styles.css'
+
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true
+  const container = document.getElementById('preview')
+  const root = createRoot(container)
+  const noop = () => {}
+  let data = LearningData.createEmpty().withCategoryNames({ de: 'Lebensmittel', en: 'Food', ru: 'Еда' }).withCategoryNames({ de: 'Zahlen' }).withCategoryNames({ de: 'Büro' })
+  const [food, numbers, office] = data.categories.map(({ id }) => id)
+  for (let index = 1; index <= 105; index++) data = data.withUserAddedVocabularyItem(VocabularyItem.fromData({ id: -index, level: 'A1', positive: `category-fixture-${String(index).padStart(3, '0')}`, translations: ['проверка'], categoryIds: [food, numbers, office] }))
+  let saves = 0, rejectNext = false, mode = 'vocabulary', search = '?q=category-fixture&page=3', changeMode, setHarnessSearch, currentData = data
+  function Harness() {
+    const [learningData, setData] = useState(data)
+    const [currentMode, setMode] = useState(mode)
+    const [locationSearch, setSearch] = useState(search)
+    changeMode = setMode
+    setHarnessSearch = setSearch
+    currentData = learningData
+    const onSave = async (next) => {
+      saves++
+      if (rejectNext) { rejectNext = false; throw new Error('Simulated failed transaction') }
+      setData(LearningData.fromData(JSON.parse(JSON.stringify(next.toData()))))
+    }
+    return h(InterfaceLanguageProvider, { interfaceLanguage: 'en', setInterfaceLanguage: noop }, h(AppPopupProvider, null, h(PopupMenuProvider, null,
+      h(PronunciationProvider, { scope: currentMode, rates: { normal: 1, slow: 0.8 }, speech: { available: false, subscribe: () => noop, speak: noop, cancel: noop } },
+        h(CategoryProvider, { categories: learningData.categories },
+          currentMode === 'vocabulary' ? h(VocabularyView, { learningData, locationSearch, onSaveCategories: onSave, onNavigate: (route) => { search = route.slice(route.indexOf('?')) === route ? '' : route.includes('?') ? route.slice(route.indexOf('?')) : ''; setSearch(search) }, onChangeWordState: () => true, onChangeFavouriteStatus: noop, onEditVocabularyItem: noop, onCreateVocabularyItem: noop })
+          : currentMode === 'categories' ? h(CategoriesView, { learningData, onSave, onOpenWords: noop })
+          : currentMode === 'setup' ? h(SessionSetupView, { learningData, onBack: noop, onSessionStarted: noop })
+          : currentMode === 'names' ? h(CategoryNameForm, { categories: learningData.categories, onSave: async (names) => { await onSave(learningData.withCategoryNames(names)); setMode('categories') }, onCancel: noop })
+          : currentMode === 'card' ? h(ActiveSessionView, { learningData: learningData.startSession(Session.start('fixture-card', 'knowledge-check', SessionSettings.fromData({ ...SessionSettings.createDefault().toData(), itemLimit: 1 }), [-1], '2026-10-28T12:00:00Z')).showActiveSessionEntry(0, '2026-10-28T12:00:00Z'), finishingCountdown: new SessionFinishingCountdown(5000), locationSearch: '?session=fixture-card&card=1', isSessionComplete: false, onSelectFinishingPosition: noop, onNavigateCard: noop, onAssessmentTransitionChange: noop, onShowEntry: noop, onShowCandidate: noop, onRevealEntry: noop, onAssessEntry: noop, onChangeFavouriteStatus: noop, onCompleteSession: noop, onEndSession: noop, onEditVocabularyItem: noop, onManuallySetWordState: noop, onOpenProgression: noop, onOpenSessionSetup: noop, onOpenSettings: noop, onOpenVocabulary: noop, onSelectNextCandidatePage: noop }) : null)))))
+  }
+  const assert = (value, message) => { if (!value) throw new Error(message) }
+  const text = () => container.textContent
+  const buttons = (name) => [...container.querySelectorAll('button')].filter((button) => button.textContent.trim() === name)
+  const click = async (name) => { const button = buttons(name)[0]; assert(button, `Missing button: ${name}`); await act(() => button.click()) }
+  const check = async (label, checked = true, scope = container) => {
+    const element = [...scope.querySelectorAll('label')].find((item) => item.textContent.trim() === label)
+    assert(element, `Missing label: ${label}`)
+    const input = element.querySelector('input')
+    if (input.checked !== checked) await act(() => input.click())
+  }
+  const fill = async (input, value) => {
+    await act(() => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, value); input.dispatchEvent(new Event('input', { bubbles: true })) })
+  }
+  const wait = async (condition) => {
+    for (let count = 0; count < 100 && !condition(); count++) await act(() => new Promise((resolve) => setTimeout(resolve, 30)))
+    assert(condition(), 'Timed out waiting for UI: ' + text().slice(0, 400))
+  }
+  try {
+    await act(() => root.render(h(Harness)))
+    await wait(() => container.querySelectorAll('ol > li').length === 5)
+    await wait(() => buttons('Select all matches (105)')[0]?.disabled === false)
+    assert(text().includes('category-fixture-101'), 'Start on prior page 3')
+    await click('Select all matches (105)')
+    assert(text().includes('Selected: 105'), 'Select all pages')
+    await click('Show selected')
+    await click('Next')
+    assert(text().includes('category-fixture-051'), 'Selected results paginate')
+    await click('Return to results')
+    assert(text().includes('category-fixture-101'), 'Returning restores prior page')
+    await act(() => setHarnessSearch('?item=-101&q=category-fixture-101'))
+    await click('Show selected')
+    await act(() => [...container.querySelectorAll('summary')].find((item) => item.textContent.trim() === 'Sorting').click())
+    const germanSorting = [...container.querySelectorAll('fieldset')].find((item) => item.querySelector('legend')?.textContent === 'German translation')
+    await check('Z → A', true, germanSorting)
+    assert(new URLSearchParams(search).get('item') === '-101' && new URLSearchParams(search).get('q') === 'category-fixture-101', 'Sorting selected words preserves the original item and query filters')
+    assert(container.querySelector('ol > li').textContent.includes('category-fixture-105'), 'Selected words use current sorting')
+    await click('Return to results')
+    assert(container.querySelectorAll('ol > li').length === 1 && text().includes('category-fixture-101'), 'Return restores the original item filter')
+    const searchInput = container.querySelector('input[type="search"]')
+    await fill(searchInput, 'category-fixture-001')
+    await wait(() => text().includes('Hidden by filters: 104'))
+    await click('Show selected')
+    assert(container.querySelectorAll('ol > li').length === 50, 'Show selected ignores query')
+    await click('Return to results')
+    const assignmentPanel = () => [...container.querySelectorAll('fieldset')].find((item) => [...item.querySelectorAll('button')].some((button) => button.textContent === 'Remove categories'))
+    const panel = assignmentPanel()
+    await check('Food', true, panel)
+    const original = JSON.stringify(currentData.toData())
+    const beforeFailure = saves
+    rejectNext = true
+    await click('Remove categories')
+    assert(saves === beforeFailure + 1 && JSON.stringify(currentData.toData()) === original, 'Failed transaction keeps original document')
+    assert(text().includes('Selected: 105') && text().includes('could not be saved'), 'Failure preserves selection and explains retry')
+    await click('Remove categories')
+    assert(saves === beforeFailure + 2, 'One save per bulk operation')
+    assert(currentData.vocabularyLearningRecords.length === 105, 'All selected words changed, not just visible page')
+    assert(text().includes('Selected: 105'), 'Success keeps selection')
+    await click('Create category')
+    await fill(container.querySelector('input[lang="de"]'), 'Freizeit')
+    await click('Cancel')
+    assert(currentData.categories.length === 3 && text().includes('Selected: 105'), 'Cancel creates no orphan and retains selection')
+    await click('Create category')
+    await fill(container.querySelector('input[lang="de"]'), 'Freizeit')
+    const beforeCreation = saves
+    await click('Create and assign to 105 words')
+    assert(saves === beforeCreation + 1 && currentData.categories.length === 4, 'Create and assign is one save')
+    assert(currentData.vocabularyLearningRecords.every((record) => record.toData().addedCategoryIds.includes(-4)), 'New category assigned to all selected IDs')
+    await act(() => setHarnessSearch('?category=-4&page=3'))
+    await check('Freizeit', true, assignmentPanel())
+    await click('Remove categories')
+    assert(!container.querySelector('ol > li') && text().includes('Hidden by filters: 105'), 'Results refresh after removal, hidden selection remains')
+    assert(!search.includes('page='), 'Empty results clamp the URL page')
+    await click('Show selected')
+    assert(container.querySelectorAll('ol > li').length === 50, 'Hidden selection remains available')
+    await click('Return to results')
+    await act(() => setHarnessSearch('?category=9999'))
+    assert(text().includes('Unavailable category (9999)') && !container.querySelector('ol > li'), 'Unavailable category stays restrictive')
+    await act(() => changeMode('categories'))
+    assert(text().includes('Lebensmittel') || text().includes('Food'), 'Category manager shows current catalog')
+    await act(() => changeMode('vocabulary'))
+    assert(!text().includes('Selected:'), 'Leaving Vocabulary clears selection')
+    await act(() => changeMode('names'))
+    await click('Save changes')
+    assert(text().includes('Enter a German name.'), 'Required name validates inline')
+    await fill(container.querySelector('input[lang="de"]'), ' food ')
+    await click('Save changes')
+    assert(text().includes('already displayed'), 'Fallback duplicate rejected, including English')
+    assert(container.querySelector('input[lang="de"]').value === ' food ', 'Validation preserves input')
+    await fill(container.querySelector('input[lang="de"]'), 'Sport')
+    if (!container.querySelector('input[lang="ru"]')) await click('English and Russian names')
+    await fill(container.querySelector('input[lang="ru"]'), 'Спорт')
+    await click('Save changes')
+    assert(currentData.categories.length === 5, 'Valid names save')
+    await act(() => changeMode('setup'))
+    assert([...container.querySelectorAll('legend')].some((item) => item.textContent === 'Categories'), 'Session setup includes categories')
+    await act(() => changeMode('card'))
+    await wait(() => text().includes('category-fixture-001'))
+    assert(!text().includes('Zahlen') && !text().includes('Büro'), 'Flashcards do not show category tags')
+    await act(() => changeMode('vocabulary'))
+    await act(() => setHarnessSearch('?q=category-fixture-001'))
+    await wait(() => container.querySelectorAll('ol > li').length === 1)
+    await click('Select this page')
+    // Mount the actual App against an in-memory store, keeping the browser document untouched.
+    let memory = { schemaVersion: 1, documentId: 'category-app-fixture', updatedAt: '2026-10-28T12:00:00Z', learningData: currentData.toData() }
+    const store = IndexedDbDataDocumentStore.prototype
+    const originalLoad = store.load, originalSave = store.save
+    const fixtureUrl = location.href
+    let appSaves = 0, rejectSave, holdSave = true
+    store.load = async () => memory
+    store.save = async (document) => {
+      appSaves++
+      if (holdSave) await new Promise((resolve, reject) => { rejectSave = reject })
+      memory = JSON.parse(JSON.stringify(document))
+    }
+    try {
+      history.replaceState({}, '', new URL('../categories', fixtureUrl))
+      await act(() => root.render(h(AppPopupProvider, null, h(App, { key: 'first' }))))
+      await wait(() => text().includes('Search category names'))
+      await click('Create category')
+      await fill(container.querySelector('input[lang="de"]'), 'App-Kategorie')
+      const beforeAppSave = JSON.stringify(memory)
+      await click('Save changes')
+      assert(appSaves === 1 && container.querySelector('[inert]'), 'Actual App locks interaction during one transaction')
+      await act(() => container.querySelector('form').requestSubmit())
+      assert(appSaves === 1 && JSON.stringify(memory) === beforeAppSave, 'Concurrent submit is ignored and no early success published')
+      await act(async () => { rejectSave(new Error('Simulated save failure')); await Promise.resolve() })
+      assert(container.querySelector('input[lang="de"]').value === 'App-Kategorie' && text().includes('could not be saved'), 'Actual App keeps failed name draft')
+      holdSave = false
+      await click('Save changes')
+      assert(appSaves === 2 && memory.learningData.categoryCatalog.userCategories.some((item) => item.names.de === 'App-Kategorie'), 'Actual App retry persists the whole document once')
+      await act(() => root.render(h(AppPopupProvider, null, h(App, { key: 'reload' }))))
+      await wait(() => text().includes('Search category names') && text().includes('App-Kategorie'))
+      assert(appSaves === 2, 'Reload reads saved catalog without resaving')
+    } finally {
+      await act(() => root.render(null))
+      store.load = originalLoad
+      store.save = originalSave
+      history.replaceState({}, '', fixtureUrl)
+    }
+    await act(() => root.render(h(Harness)))
+    document.getElementById('result').textContent = 'PASS: 105-word selection across pages/queries, hidden counts, restore page, one-save bulk and create+assign, failed save retry, cancel without orphan, immediate results/clamp, unavailable URL, leaving resets selection, inline name validation, session filters and no card tags. Actual App: pending-save lock, duplicate submit guard, failure/retry and saved catalog reload. No browser Learning data was modified.'
+  } catch (error) { document.getElementById('result').textContent = `FAIL: ${error.stack}` }
+</script>
+</body>
+</html>

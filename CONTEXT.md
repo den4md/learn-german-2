@@ -9,7 +9,7 @@ The person using the app in one browser. A user may have no app account or profi
 _Avoid_: visitor, account holder
 
 **Learning data**:
-The user's Preferences, Vocabulary learning records, User-added vocabulary items, an optional Active session, completed Sessions, and Daily streak history. It does not include the Default vocabulary set, notes, uploaded files, or profile data.
+The user's Preferences, Vocabulary learning records, User-added vocabulary items, personal Category catalog, an optional Active session, completed Sessions, and Daily streak history. It does not include the Default vocabulary set, built-in Category definitions, notes, uploaded files, or profile data.
 _Avoid_: account data
 
 **Preferences**:
@@ -42,6 +42,26 @@ _Avoid_: sync merge, reconciliation
 
 ## Vocabulary
 
+**Category**:
+A flat topic shared by any number of Vocabulary items. Its German name is required; optional English and Russian names fall back to German in the Interface language. Built-in Category IDs are stable positive integers starting at one; user-created IDs are negative, decrease monotonically, and are never reused. Zero is not a Category ID. The initial built-in catalog is empty; corpus tagging belongs to the Default-vocabulary-set update.
+_Avoid_: folder, Word type, language-specific category
+
+**Category catalog**:
+The app's built-in Category definitions combined with the user's categories, per-language built-in name replacements, and remembered deletions in Learning data. A built-in deletion survives app updates. An app update may introduce duplicate displayed names; both categories and their assignments remain available until the user resolves the conflict by renaming.
+_Avoid_: category preferences, category snapshots
+
+**Category assignment**:
+An effective Category membership computed from a Vocabulary item's base assignments plus the additions and exclusions in its Vocabulary learning record, restricted to available categories. Assigning or removing a category changes no Word state, Learning score, Learning statistics, or Last updated. An action on unchanged membership does not create a personal replacement. Categories shown in ended-session history are current, and neither flashcard side displays them.
+_Avoid_: progress, Session category snapshot
+
+**Category filter**:
+A Vocabulary or Session-settings criterion matching any selected Category ID or the independent Uncategorized choice, combined with other criteria using AND. Only no choices means unrestricted; selecting all current categories retains that literal set. Unavailable selected IDs remain restrictive and removable. Existing Limited selections and the current Unlimited Candidate page are fixed; subsequent pages use current assignments.
+_Avoid_: Category ID zero, all-categories wildcard
+
+**Vocabulary selection**:
+A temporary set of concrete Vocabulary item IDs retained in the Vocabulary view across searches, filters, sorting, pagination, and successful category operations. Selecting all matches captures that moment's IDs across pages. Show selected ignores search and filters but keeps sorting; returning restores the prior results page. Leaving or reloading clears the set. A bulk category operation, including creating and assigning a category, saves one Data document atomically and keeps the selection on failure or success.
+_Avoid_: saved filter, predicate selection
+
 **Default vocabulary set**:
 The curated set of German vocabulary items shipped with the app.
 _Avoid_: hard-coded words, master list
@@ -51,7 +71,7 @@ The stable integer identifier assigned by the app to a Vocabulary item. A Defaul
 _Avoid_: source ID, MongoDB ID
 
 **Vocabulary learning record**:
-The user's sparse record for one Vocabulary item. It references either a Default vocabulary item or a User-added vocabulary item, and stores the item's Word state, Learning score, Learning statistics, Favourite status, Last updated time, and optional complete replacements for German text or Russian translations. Its absence for a Default vocabulary item means New, score and statistics of zero, and not favourite.
+The user's sparse record for one Vocabulary item. It references either a Default vocabulary item or a User-added vocabulary item, and stores the item's Word state, Learning score, Learning statistics, Favourite status, Last updated time, personal Category additions and exclusions, and optional complete replacements for German text or Russian translations. Its absence for a Default vocabulary item means New, score and statistics of zero, not favourite, and inherited Category assignments.
 _Avoid_: personal vocabulary override, user-specific word, word object
 
 **Favourite status**:
@@ -63,7 +83,7 @@ The filter that selects all vocabulary items, favourites only, or non-favourites
 _Avoid_: favourite ordering
 
 **Vocabulary filter**:
-A temporary criterion used only to browse Vocabulary items. A user may filter by search text, CEFR level, Word type, Word state, or Favourite status. Multiple selected values in one criterion match any selected value, while different criteria narrow the same result set. Selecting no values or all values leaves that criterion unrestricted. A Vocabulary filter is neither a Preference nor a Session setting.
+A temporary criterion used only to browse Vocabulary items. A user may filter by search text, CEFR level, Word type, Word state, Favourite status, or Categories. Multiple selected values in one criterion match any selected value, while different criteria narrow the same result set. Selecting no values or all values leaves the fixed-choice criteria unrestricted; the Category filter retains its literal choices. A Vocabulary filter is neither a Preference nor a Session setting.
 _Avoid_: session filter, saved filter
 
 **Vocabulary sorting**:
@@ -71,11 +91,11 @@ A temporary, prioritised order for Vocabulary results. It uses CEFR level, Word 
 _Avoid_: Vocabulary ordering, Session sorting, sort preset
 
 **Last updated**:
-The most recent time a Vocabulary item's Word state changed or the user recorded or replaced a Self-assessment for it. Changing Favourite status, German text, or Russian translations, or merely showing a card, does not change this time. Items without a recorded time count as oldest when sorting.
+The most recent time a Vocabulary item's Word state changed or the user recorded or replaced a Self-assessment for it. Changing Favourite status, German text, Russian translations, or Category assignments, or merely showing a card, does not change this time. Items without a recorded time count as oldest when sorting.
 _Avoid_: last edit, last shown
 
 **Vocabulary item**:
-One German word or expression in a vocabulary set. It contains grammatical and translation data appropriate to its Word type, but no user's learning state or progress.
+One German word or expression in a vocabulary set. It contains grammatical and translation data appropriate to its Word type and optional base Category assignments, but no user's learning state or progress.
 _Avoid_: card, question
 
 **CEFR level**:
@@ -159,7 +179,7 @@ The browsing view for ended Sessions and the optional Active session, with filte
 _Avoid_: session dashboard, completed-sessions view
 
 **Session-details view**:
-The historical view of one ended Session, showing its presented Session entries, recorded decisions, and available before-and-after Word state, Learning score, and Learning statistics. These results are read-only, while German text, Russian translations, Favourite status, and word actions refer to the current Vocabulary item.
+The historical view of one ended Session, showing its presented Session entries, recorded decisions, and available before-and-after Word state, Learning score, and Learning statistics. These results are read-only, while German text, Russian translations, Favourite status, Categories, and word actions refer to the current Vocabulary item.
 _Avoid_: Session editor, progress snapshot
 
 **Session filter**:
@@ -217,7 +237,7 @@ A Session that presents Known Vocabulary items for continued recall.
 _Avoid_: review mode
 
 **Session settings**:
-The user's choices for one Session: CEFR-level, Word-type, and Favourite-status filters; Sorting criteria; Item limit; and the card side shown first. Selecting no values or all values in a checkbox filter leaves that criterion unrestricted; all available German-side grammar fields are displayed.
+The user's choices for one Session: CEFR-level, Word-type, Favourite-status, and Category filters; Sorting criteria; Item limit; and the card side shown first. Selecting no values or all values in a fixed-choice checkbox filter leaves that criterion unrestricted; the Category filter retains its literal choices. All available German-side grammar fields are displayed.
 _Avoid_: global preferences, session type
 
 **Item limit**:
@@ -241,7 +261,7 @@ A snapshot of up to ten Vocabulary items selected for an Unlimited session befor
 _Avoid_: buffer, queue, batch
 
 **Selected word**:
-A Vocabulary item already chosen for the Active session, including unshown Limited entries and the current Unlimited Candidate page. Its Word state is locked against changes outside that Session until the Session ends, while German text, Russian translations, and Favourite status remain editable.
+A Vocabulary item already chosen for the Active session, including unshown Limited entries and the current Unlimited Candidate page. Its Word state is locked against changes outside that Session until the Session ends, while German text, Russian translations, Favourite status, and Category assignments remain editable.
 _Avoid_: queued external state change, eligible word
 
 **Unlimited session**:
