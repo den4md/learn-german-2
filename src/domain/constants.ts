@@ -73,6 +73,7 @@ export const sessionTypes = {
   knowledgeCheck: 'knowledge-check',
   learning: 'learning',
   repetition: 'repetition',
+  balancedDaily: 'balanced-daily',
 } as const
 
 export type SessionType = (typeof sessionTypes)[keyof typeof sessionTypes]

@@ -8,13 +8,16 @@ import type { DefaultVocabularySet } from '../domain/vocabulary'
 
 import { compareVocabularyItems } from '../domain/vocabulary-sorting'
 import { matchesCategoryFilter } from '../domain/categories'
+import { defaultBalancedMix, selectBalancedVocabulary } from '../domain/balanced-selection'
 
 export function selectSessionVocabularyItemIds(
   learningData: LearningData,
   defaultVocabularySet: DefaultVocabularySet,
   sessionType: SessionType,
   settings: SessionSettingsData,
+  options: { excludedVocabularyItemIds?: readonly VocabularyItemId[]; random?: () => number } = {},
 ): VocabularyItemId[] {
+  const excludedIds = new Set(options.excludedVocabularyItemIds ?? [])
   const requiredWordState = sessionType === sessionTypes.knowledgeCheck
     ? wordStates.new
     : sessionType === sessionTypes.learning
@@ -30,13 +33,16 @@ export function selectSessionVocabularyItemIds(
   const matchingVocabularyItems = vocabularyItems
     .filter((item) => matchesVocabularyOrigin(item.id, settings.vocabularyOrigins))
     .filter((item) => matchesCategoryFilter(item.toData().categoryIds, settings))
-    .filter((vocabularyItem) => vocabularyItem.wordState === requiredWordState)
+    .filter((item) => sessionType === sessionTypes.balancedDaily ? item.wordState !== wordStates.excluded : item.wordState === requiredWordState)
+    .filter((item) => !excludedIds.has(item.id))
     .filter((vocabularyItem) => settings.cefrLevels.length === 0 || settings.cefrLevels.includes(vocabularyItem.toData().level))
     .filter((vocabularyItem) => settings.wordTypes.length === 0 || settings.wordTypes.includes(getWordType(vocabularyItem.toData())))
     .filter((vocabularyItem) =>
       settings.favouriteStatusFilter === favouriteStatusFilters.all ||
       vocabularyItem.isFavourite === (settings.favouriteStatusFilter === favouriteStatusFilters.favourites),
     )
+
+  if (sessionType === sessionTypes.balancedDaily) return selectBalancedVocabulary(matchingVocabularyItems.map((item) => item.toData()), settings.balancedMix ?? defaultBalancedMix, settings.itemLimit ?? 10, options.random)
 
   if (settings.orderingSources.every((source) => source.direction === orderingDirections.none)) {
     return shuffle(matchingVocabularyItems.map((vocabularyItem) => vocabularyItem.id))

@@ -253,8 +253,12 @@ _Avoid_: practice mode
 A Session that presents Known Vocabulary items for continued recall.
 _Avoid_: review mode
 
+**Daily mix session**:
+A Session selecting New, Learning and Known items together, defaulting to relative shares of 20/60/20. Zero disables a group; shortages redistribute among the other enabled groups. Learning selection weights are 1 / (1 + Learning score), with uniform selection in the other groups and no duplicates. Each entry uses its original Word state for classification or recall, including in typing exercises; outcomes still apply at Session end. Daily describes the balanced purpose, not a calendar quota or automatic scheduling.
+_Avoid_: daily limit, spaced-repetition schedule, Sorting criterion
+
 **Session settings**:
-The user's choices for one Session: CEFR-level, Word-type, Favourite-status, Category, and Vocabulary-origin filters; Sorting criteria; Item limit; Exercise mode; and the card side shown first for Flashcards. Selecting no values or all values in a fixed-choice checkbox filter leaves that criterion unrestricted; the Category filter retains its literal choices. All available German-side grammar fields are displayed.
+The user's choices for one Session: CEFR-level, Word-type, Favourite-status, Category, and Vocabulary-origin filters; Sorting criteria; Item limit; optional Daily mix shares; Exercise mode; and the card side shown first for Flashcards. Selecting no values or all values in a fixed-choice checkbox filter leaves that criterion unrestricted; the Category filter retains its literal choices. All available German-side grammar fields are displayed.
 _Avoid_: global preferences, session type
 
 **Item limit**:

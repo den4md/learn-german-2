@@ -12,6 +12,8 @@ import { selectSessionVocabularyItemIds } from '../app/select-session-vocabulary
 
 import { CollapsibleControls, FavouriteFilter, SortingOptions, VocabularyOriginFilter } from '../components/browse-controls'
 import { CategoryFilterControls } from '../components/categories'
+import { BalancedMixControls } from '../components/balanced-mix-controls'
+import { defaultBalancedMix, validBalancedMix } from '../domain/balanced-selection'
 
 interface SessionSetupViewProps {
   learningData: LearningData
@@ -75,7 +77,8 @@ export function SessionSetupView({ learningData, onBack, onSessionStarted }: Ses
       return
     }
 
-    const sessionSettings = SessionSettings.fromData(settings)
+    if (sessionType === sessionTypes.balancedDaily && !validBalancedMix(settings.balancedMix ?? defaultBalancedMix)) return
+    const sessionSettings = SessionSettings.fromData({ ...settings, balancedMix: sessionType === sessionTypes.balancedDaily ? settings.balancedMix ?? defaultBalancedMix : undefined })
     const vocabularyItemIds = selectSessionVocabularyItemIds(
       learningData,
       defaultVocabularySet,
@@ -109,12 +112,15 @@ export function SessionSetupView({ learningData, onBack, onSessionStarted }: Ses
       <div className="mt-8 space-y-8">
         <fieldset>
           <legend className="text-lg font-bold text-slate-950">{t('sessionType')}</legend>
-          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <SessionTypeOption checked={sessionType === sessionTypes.knowledgeCheck} description={t('knowledgeCheckSessionDescription')} label={t('knowledgeCheckSession')} value={sessionTypes.knowledgeCheck} onChange={setSessionType} />
             <SessionTypeOption checked={sessionType === sessionTypes.learning} description={t('learningSessionDescription')} label={t('learningSession')} value={sessionTypes.learning} onChange={setSessionType} />
             <SessionTypeOption checked={sessionType === sessionTypes.repetition} description={t('repetitionSessionDescription')} label={t('repetitionSession')} value={sessionTypes.repetition} onChange={setSessionType} />
+            <SessionTypeOption checked={sessionType === sessionTypes.balancedDaily} description={t('balancedDailyDescription')} label={t('balancedDailySession')} value={sessionTypes.balancedDaily} onChange={setSessionType} />
           </div>
         </fieldset>
+
+        {sessionType === sessionTypes.balancedDaily ? <BalancedMixControls value={settings.balancedMix ?? defaultBalancedMix} onChange={(balancedMix) => setSettings({ ...settings, balancedMix })} /> : null}
 
         <fieldset><legend className="text-lg font-bold text-slate-950">{t('exerciseMode')}</legend><div className="mt-3 flex flex-wrap gap-3">{Object.values(exerciseModes).map((mode) => <RadioOption checked={(settings.exerciseMode ?? exerciseModes.flashcards) === mode} label={t(mode === exerciseModes.flashcards ? 'flashcardsMode' : 'typingGermanMode')} key={mode} name="exercise-mode" value={mode} onChange={(exerciseMode) => setSettings({ ...settings, exerciseMode })} />)}</div></fieldset>
 
@@ -128,7 +134,7 @@ export function SessionSetupView({ learningData, onBack, onSessionStarted }: Ses
           <CategoryFilterControls categories={learningData.categories} value={settings} onChange={(value) => setSettings({ ...settings, ...value })} />
         </CollapsibleControls>
 
-        <CollapsibleControls defaultExpanded title={t('sorting')}>
+        {sessionType !== sessionTypes.balancedDaily ? <CollapsibleControls defaultExpanded title={t('sorting')}>
           <p className="text-sm leading-6 text-slate-600">{t('sortingDescription')}</p>
           <label className="flex w-fit cursor-pointer items-center gap-2 text-sm font-semibold text-slate-700">
             <input checked={isShuffled(settings.orderingSources)} className="accent-blue-700" type="checkbox" onChange={toggleShuffled} />
@@ -142,7 +148,7 @@ export function SessionSetupView({ learningData, onBack, onSessionStarted }: Ses
                 onMoveLater={index === settings.orderingSources.length - 1 ? undefined : () => moveOrderingSource(index, index + 1, setSettings)} />
             ))}
           </div>
-        </CollapsibleControls>
+        </CollapsibleControls> : null}
 
         <fieldset className="border-t border-slate-200 pt-8">
           <legend className="text-lg font-bold text-slate-950">{t('cardAndLimit')}</legend>
@@ -169,7 +175,7 @@ export function SessionSetupView({ learningData, onBack, onSessionStarted }: Ses
        {startFailure === 'no-matching-items' ? <p className="mt-8 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-800">{t('noMatchingItems')}</p> : null}
        {startFailure === 'active-session' ? <p className="mt-8 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-800">{t('activeSessionAlreadyExists')}</p> : null}
       {hasLoadError ? <p className="mt-8 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-800">{t('couldNotLoadVocabulary')}</p> : null}
-      <button className="mt-8 rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white active:translate-y-px focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:cursor-wait disabled:bg-blue-300" disabled={defaultVocabularySet === undefined} type="button" onClick={startSession}>
+      <button className="mt-8 rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white active:translate-y-px focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:cursor-wait disabled:bg-blue-300" disabled={defaultVocabularySet === undefined || sessionType === sessionTypes.balancedDaily && !validBalancedMix(settings.balancedMix ?? defaultBalancedMix)} type="button" onClick={startSession}>
         {hasLoadError ? t('couldNotLoadVocabulary') : defaultVocabularySet === undefined ? t('loadingVocabulary') : t('startSession')}
       </button>
     </section>

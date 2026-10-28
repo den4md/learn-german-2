@@ -37,6 +37,10 @@ Optional Google Drive sync is implemented. [Setup and privacy notes](docs/google
 
 For the current implementation effort, selectable grammar fields and additional vocabulary-generation validation are explicitly retired requirements. The existing generated vocabulary and converter are retained unchanged; this effort does not regenerate or revalidate their content. Duplicate-headword warning and allowed-save behavior are retained.
 
+## Daily mix
+
+Session setup also offers a Daily mix of New, Learning and Known words, initially 20/60/20. Relative-share sliders normalize automatically, zero excludes a group, and depleted groups redistribute only to other enabled groups. Lower-score Learning words are more likely to be selected. Each card follows its original state’s classification or recall rules, in either exercise mode; state and score outcomes still apply at Session end. Limited selection is fixed; Unlimited pages exclude all presented IDs before sampling. This is a balanced Session, without a calendar quota or automatic schedule.
+
 ## Appearance
 
 Settings offers Study (green ink and clear reading surfaces) and Playful (bright blue with sunny accents). The saved style covers every view and popup, travels with the Data document, and preserves assessment meanings and learning rules. Both use local system fonts and respect reduced motion. Light/dark/system colour schemes and new game mechanics remain separate future work (#25).

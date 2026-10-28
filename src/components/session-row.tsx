@@ -17,6 +17,7 @@ export function SessionRow({ onOpenDetails, onContinue, session }: { onOpenDetai
     : [
         { label: t('correctAssessments'), value: completedEntries.filter((entry) => entry.selfAssessment === recallSelfAssessments.correct).length },
         { label: t('incorrectAssessments'), value: completedEntries.filter((entry) => entry.selfAssessment === recallSelfAssessments.incorrect).length },
+        ...(session.type === sessionTypes.balancedDaily ? [{ label: t('classifiedWords'), value: completedEntries.filter((entry) => entry.manualWordState !== undefined || entry.selfAssessment !== undefined && entry.selfAssessment !== recallSelfAssessments.correct && entry.selfAssessment !== recallSelfAssessments.incorrect).length }] : []),
       ]
 
   return (
@@ -44,6 +45,7 @@ export function SessionRow({ onOpenDetails, onContinue, session }: { onOpenDetai
 }
 
 export const sessionTypeMessageKeys = {
+  [sessionTypes.balancedDaily]: 'balancedDailySession',
   [sessionTypes.knowledgeCheck]: 'knowledgeCheckSession',
   [sessionTypes.learning]: 'learningSession',
   [sessionTypes.repetition]: 'repetitionSession',

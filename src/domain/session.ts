@@ -4,6 +4,8 @@ import type { CategoryFilter } from './categories'
 import type { CefrLevel, LearningStatisticsData, WordState, WordType } from './vocabulary'
 import { normalizeVocabularyOrigins } from './vocabulary-origin'
 import type { TypedAnswerData } from './typed-answer'
+import { validBalancedMix } from './balanced-selection'
+import type { BalancedMix } from './balanced-selection'
 import {
   allCefrLevels,
   allNounGermanSideHeaderFields,
@@ -54,6 +56,7 @@ export interface OrderingSourceData {
 }
 
 export interface SessionSettingsData extends CategoryFilter {
+  balancedMix?: BalancedMix
   exerciseMode?: ExerciseMode
   vocabularyOrigins?: VocabularyOrigin[]
   cefrLevels: CefrLevel[]
@@ -115,6 +118,7 @@ export class SessionSettings {
   private readonly data: SessionSettingsData
 
   private constructor(data: SessionSettingsData) {
+    if (data.balancedMix && !validBalancedMix(data.balancedMix)) throw new Error('Choose at least one positive Daily mix share.')
     if (data.itemLimit !== undefined && (!Number.isSafeInteger(data.itemLimit) || data.itemLimit <= 0)) {
       throw new Error('The Item limit must be a positive whole number.')
     }
@@ -411,7 +415,7 @@ export class Session {
     if (entry.revealedAt === undefined) {
       throw new Error('Reveal the other card side before recording a Self-assessment.')
     }
-    assertSelfAssessmentMatchesSessionType(this.data.type, selfAssessment)
+    assertSelfAssessmentMatchesSessionType(sessionAssessmentType(this.data.type, entry.baseline?.wordState), selfAssessment)
     const entries = this.data.entries.map((candidate, entryIndex) =>
       entryIndex === index ? entry.withSelfAssessment(selfAssessment, assessedAt).toData() : candidate,
     )
@@ -525,6 +529,7 @@ function copySessionSettingsData(data: SessionSettingsData): SessionSettingsData
   const exerciseMode = data.exerciseMode === exerciseModes.typingGerman ? exerciseModes.typingGerman : exerciseModes.flashcards
   return {
     ...data,
+    balancedMix: data.balancedMix === undefined ? undefined : { ...data.balancedMix },
     exerciseMode,
     firstCardSide: exerciseMode === exerciseModes.typingGerman ? cardSides.russian : data.firstCardSide,
     vocabularyOrigins: normalizeVocabularyOrigins(data.vocabularyOrigins),
@@ -536,4 +541,12 @@ function copySessionSettingsData(data: SessionSettingsData): SessionSettingsData
     nounGermanSideHeaderFields: [...data.nounGermanSideHeaderFields],
     verbGermanSideHeaderFields: [...data.verbGermanSideHeaderFields],
   }
+}
+
+export function sessionAssessmentType(type: SessionType, originalState?: WordState): SessionType {
+  if (type !== sessionTypes.balancedDaily) return type
+  if (originalState === wordStates.new) return sessionTypes.knowledgeCheck
+  if (originalState === wordStates.learning) return sessionTypes.learning
+  if (originalState === wordStates.known) return sessionTypes.repetition
+  throw new Error('A Daily mix answer needs the entry’s original Word state.')
 }

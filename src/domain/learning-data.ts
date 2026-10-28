@@ -2,7 +2,7 @@ import { Preferences } from './preferences'
 import type { PreferencesData } from './preferences'
 import { DailyStreakHistory, toUtcDate } from './learning-progress'
 import type { DailyStreakHistoryData } from './learning-progress'
-import { Session } from './session'
+import { Session, sessionAssessmentType } from './session'
 import type { SelfAssessment, SessionData, SessionEntryTransitionData } from './session'
 import { VocabularyItem, VocabularyLearningRecord } from './vocabulary'
 import type { LearningStatisticsData, VocabularyItemData, VocabularyItemTextData, VocabularyLearningRecordData, WordState } from './vocabulary'
@@ -275,7 +275,7 @@ export class LearningData {
     if (session.entryAt(entryIndex).vocabularyItemId !== item.id) throw new Error('The answer belongs to another Vocabulary item.')
     const answer = checkTypedGermanAnswer(input, getGermanHeadword(item), checkedAt, reveal)
     const next = new LearningData({ ...this.data, activeSession: session.recordTypedAnswer(entryIndex, answer).toData() })
-    return session.type === sessionTypes.knowledgeCheck ? next : next.assessActiveSessionEntry(entryIndex, answer.verdict === 'correct' ? recallSelfAssessments.correct : recallSelfAssessments.incorrect, checkedAt)
+    return sessionAssessmentType(session.type, session.entryAt(entryIndex).baseline?.wordState) === sessionTypes.knowledgeCheck ? next : next.assessActiveSessionEntry(entryIndex, answer.verdict === 'correct' ? recallSelfAssessments.correct : recallSelfAssessments.incorrect, checkedAt)
   }
 
   endActiveSession(endedAt: string): LearningData {
@@ -414,7 +414,7 @@ export class LearningData {
       const afterRecord = entry.manualWordState !== undefined
         ? beforeRecord.withWordState(entry.manualWordState, entry.selfAssessedAt)
         : entry.selfAssessment !== undefined
-          ? beforeRecord.withSessionOutcome(session.type, entry.selfAssessment, this.preferences.learningScoreThreshold)
+          ? beforeRecord.withSessionOutcome(sessionAssessmentType(session.type, entry.baseline?.wordState), entry.selfAssessment, this.preferences.learningScoreThreshold)
           : beforeRecord
       entry.transition = createSessionEntryTransition(beforeRecord, afterRecord, entry.baseline?.learningStatistics)
       entry.baseline = undefined
