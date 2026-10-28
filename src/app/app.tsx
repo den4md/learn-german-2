@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { documentId, vocabularyItemId } from '../domain/identifiers'
 import type { VocabularyItemId } from '../domain/identifiers'
 import { createEmptyDataDocument } from '../domain/data-document'
@@ -56,6 +56,12 @@ export function App() {
   const isReviewingSessionCard = location.path === '/session/active' && activeSession !== undefined && sessionCardIndex(activeSession, location.search) < activeSession.entries.length
   const discardChangesMessage = messages[learningData.preferences.interfaceLanguage].discardVocabularyChanges
   const labels = messages[learningData.preferences.interfaceLanguage]
+  const visualStyle = learningData.preferences.visualStyle
+  useLayoutEffect(() => {
+    const previous = document.documentElement.dataset.visualStyle
+    document.documentElement.dataset.visualStyle = visualStyle
+    return () => { if (previous === undefined) delete document.documentElement.dataset.visualStyle; else document.documentElement.dataset.visualStyle = previous }
+  }, [visualStyle])
   const confirmDiscardChanges = useCallback((description: string) => confirmAction({
     title: labels.discardChangesTitle,
     description,
@@ -362,7 +368,7 @@ export function App() {
           ) : route === '/session/new' ? (
             <SessionSetupView learningData={learningData} onBack={() => navigate('/progression')} onSessionStarted={startSession} />
           ) : route === '/settings' ? (
-            <SettingsView syncPanel={<GoogleSyncPanel state={syncState} sync={dataDocumentStore} access={googleAccess} configured={Boolean(googleClientId)} allowReplacement={() => navigation.allowNavigation()} onClearBoth={() => dataDocumentStore.clearBoth(createEmptyDataDocument(dataDocument.documentId, new Date().toISOString()))} />} onChangePronunciationRates={(rates) => saveLearningData(learningData.withPreferences(learningData.preferences.withPronunciationRates(rates)))} onClearData={clearData} preferences={learningData.preferences} onChangeSessionFinishDelay={(seconds) => saveLearningData(learningData.withPreferences(learningData.preferences.withSessionFinishDelaySeconds(seconds)))} onChangeLearningScoreThreshold={(threshold) => saveLearningData(learningData.withPreferences(learningData.preferences.withLearningScoreThreshold(threshold)))} />
+            <SettingsView onChangeVisualStyle={(style) => saveLearningData(learningData.withPreferences(learningData.preferences.withVisualStyle(style)))} syncPanel={<GoogleSyncPanel state={syncState} sync={dataDocumentStore} access={googleAccess} configured={Boolean(googleClientId)} allowReplacement={() => navigation.allowNavigation()} onClearBoth={() => dataDocumentStore.clearBoth(createEmptyDataDocument(dataDocument.documentId, new Date().toISOString()))} />} onChangePronunciationRates={(rates) => saveLearningData(learningData.withPreferences(learningData.preferences.withPronunciationRates(rates)))} onClearData={clearData} preferences={learningData.preferences} onChangeSessionFinishDelay={(seconds) => saveLearningData(learningData.withPreferences(learningData.preferences.withSessionFinishDelaySeconds(seconds)))} onChangeLearningScoreThreshold={(threshold) => saveLearningData(learningData.withPreferences(learningData.preferences.withLearningScoreThreshold(threshold)))} />
           ) : (
             <ActiveSessionView
               finishingCountdown={finishingCountdown}

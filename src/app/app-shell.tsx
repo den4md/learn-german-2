@@ -23,18 +23,18 @@ interface AppShellProps extends PropsWithChildren {
 export function AppShell({ children, dailyStreakHistory, hasActiveSession, isActiveSessionView, hasVocabularyCreateButton, onContinueSession, onOpenProgression, onOpenSessionSetup, onOpenSettings, onOpenVocabulary, onOpenSessions, onOpenCategories }: AppShellProps) {
   const { t } = useInterfaceLanguage()
   return (
-    <div className={`flex min-h-screen flex-col bg-slate-50 text-slate-950 ${isActiveSessionView ? 'overflow-clip' : ''}`}>
+    <div className={`app-shell flex min-h-screen flex-col bg-slate-50 text-slate-950 ${isActiveSessionView ? 'overflow-clip' : ''}`}>
       <a
         className="sr-only rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white focus:absolute focus:left-4 focus:top-4 focus:not-sr-only focus:z-10 focus:outline-none focus:ring-4 focus:ring-blue-200"
         href="#main-content"
       >
         {t('skipToMainContent')}
       </a>
-      {isActiveSessionView ? null : <header className="border-b border-slate-200 bg-white">
+      {isActiveSessionView ? null : <header className="app-header border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 sm:px-10">
           <div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"><button className="rounded-lg text-left focus:outline-none focus:ring-4 focus:ring-blue-100" onClick={onOpenProgression} type="button">{t('title')}</button></h1>
+              <h1 className="app-wordmark text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"><button className="rounded-lg text-left focus:outline-none focus:ring-4 focus:ring-blue-100" onClick={onOpenProgression} type="button">{t('title')}</button></h1>
               <DailyStreak dailyStreakHistory={dailyStreakHistory} />
             </div>
             <p className="mt-1 text-sm font-medium text-blue-700">Made by <a className="underline decoration-blue-300 underline-offset-2 focus:outline-none focus:ring-4 focus:ring-blue-100" href="https://github.com/den4md">@den4md</a> and Codex</p>

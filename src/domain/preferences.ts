@@ -10,8 +10,11 @@ export const defaultLearningScoreThreshold = 4
 export const pronunciationRateValues = Array.from({ length: 16 }, (_, index) => (index + 5) / 10)
 export interface PronunciationRates { normal: number; slow: number }
 export const defaultPronunciationRates: PronunciationRates = { normal: 1, slow: 0.8 }
+export const visualStyles = ['study', 'playful'] as const
+export type VisualStyle = typeof visualStyles[number]
 
 export interface PreferencesData {
+  visualStyle?: VisualStyle
   interfaceLanguage: InterfaceLanguage
   sessionFinishDelaySeconds?: SessionFinishDelaySeconds
   learningScoreThreshold?: number
@@ -37,6 +40,13 @@ export class Preferences {
 
   get interfaceLanguage(): InterfaceLanguage {
     return this.data.interfaceLanguage
+  }
+
+  get visualStyle(): VisualStyle { return visualStyles.includes(this.data.visualStyle as VisualStyle) ? this.data.visualStyle! : 'study' }
+
+  withVisualStyle(visualStyle: VisualStyle): Preferences {
+    if (!visualStyles.includes(visualStyle)) throw new Error('Choose a supported visual style.')
+    return new Preferences({ ...this.data, visualStyle })
   }
 
   withInterfaceLanguage(interfaceLanguage: InterfaceLanguage): Preferences {
