@@ -1,6 +1,6 @@
 # Learn German
 
-This glossary describes a public browser-based language-learning app with local Learning data. Optional Google Drive sync is planned; cloud terms below describe that future capability.
+This glossary describes a public browser-based language-learning app with local Learning data. Optional Google Drive sync stores an explicitly connected Cloud copy.
 
 ## User and data
 
@@ -21,11 +21,11 @@ The browser-specific copy of learning data. It belongs to one website origin and
 _Avoid_: cache, backup
 
 **Cloud copy**:
-The planned optional copy of Learning data in the app's hidden Google Drive application-data folder.
+The optional copy of Learning data in the app's hidden Google Drive application-data folder.
 _Avoid_: Google account, Drive backup
 
 **Sync connection**:
-The planned browser permission to read and write the Cloud copy. It is not an app account or a user profile.
+The browser permission to read and write the Cloud copy. It is not an app account or a user profile.
 _Avoid_: login, account connection
 
 **Data document**:
@@ -33,11 +33,11 @@ The single JSON record that contains one copy of learning data and identifies th
 _Avoid_: database, file set
 
 **Real progress**:
-Learning data that differs from the default empty state. In planned cloud sync, it determines whether connecting a Cloud copy needs an explicit replacement choice.
+Learning data that differs from the default empty state. On connecting, differing copies require an explicit replacement choice before either is overwritten.
 _Avoid_: non-empty data
 
 **Data replacement**:
-A planned explicit user choice to copy the Local copy to the Cloud copy or the Cloud copy to the Local copy. It never merges the two copies.
+An explicit user choice to copy the Local copy to the Cloud copy or the Cloud copy to the Local copy. It never merges the two copies.
 _Avoid_: sync merge, reconciliation
 
 ## Vocabulary

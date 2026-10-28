@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { documentId, vocabularyItemId } from '../domain/identifiers'
 import type { VocabularyItemId } from '../domain/identifiers'
 import { createEmptyDataDocument } from '../domain/data-document'
@@ -27,10 +27,16 @@ import { PronunciationProvider } from '../components/pronunciation'
 import { CategoryProvider } from '../components/categories'
 import { CategoriesView } from '../views/categories-view'
 import type { CategoryId } from '../domain/categories'
+import { LocalFirstSync } from './local-first-sync'
+import { GoogleDriveAccess } from './google-drive-access'
+import { GoogleSyncChoices, GoogleSyncPanel } from '../components/google-sync'
 
 export function App() {
   const { confirmAction, showError } = useAppPopup()
-  const dataDocumentStore = useMemo(() => new IndexedDbDataDocumentStore(), [])
+  const dataDocumentStore = useMemo(() => new LocalFirstSync(new IndexedDbDataDocumentStore()), [])
+  const syncState = useSyncExternalStore(dataDocumentStore.subscribe, dataDocumentStore.snapshot)
+  const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID ?? ''
+  const googleAccess = useMemo(() => new GoogleDriveAccess(googleClientId), [googleClientId])
   const initialDataDocument = useMemo(
     () => createEmptyDataDocument(documentId(crypto.randomUUID()), new Date().toISOString()),
     [],
@@ -61,6 +67,22 @@ export function App() {
     navigation.setUnsavedChanges(hasChanges, discardChangesMessage)
   }, [navigation, discardChangesMessage])
   const { navigate } = navigation
+
+  useEffect(() => {
+    dataDocumentStore.onReplacement = (document) => { setDataDocument(document); setSessionTransitionData(undefined); navigation.discardChanges(); navigate('/progression') }
+    return () => { dataDocumentStore.onReplacement = undefined }
+  }, [dataDocumentStore, navigate, navigation])
+
+  useEffect(() => {
+    navigation.setSaving(syncState.replacing)
+  }, [navigation, syncState.replacing])
+
+  useEffect(() => {
+    const check = () => { if (document.visibilityState === 'visible' && navigator.onLine) void dataDocumentStore.check() }
+    const timer = window.setInterval(check, 30000)
+    window.addEventListener('focus', check); window.addEventListener('online', check)
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', check); window.removeEventListener('online', check); googleAccess.disconnect(); dataDocumentStore.disconnect() }
+  }, [dataDocumentStore, googleAccess])
 
   useEffect(() => {
     if (isReviewingSessionCard) finishingCountdown.reset()
@@ -267,6 +289,8 @@ export function App() {
   }
 
   const clearData = () => {
+    googleAccess.disconnect()
+    dataDocumentStore.disconnect()
     const nextDataDocument = createEmptyDataDocument(dataDocument.documentId, new Date().toISOString())
     setDataDocument(nextDataDocument)
     void dataDocumentStore.save(nextDataDocument).catch((error: unknown) => console.error('Could not clear the local Data document.', error))
@@ -293,7 +317,8 @@ export function App() {
         <PopupMenuProvider>
           <PronunciationProvider scope={`${route}${location.search}`} rates={learningData.preferences.pronunciationRates}>
           <CategoryProvider categories={learningData.categories}>
-          <div inert={isSavingCategories}>
+          <div inert={isSavingCategories || syncState.replacing}>
+          {route !== '/settings' ? <GoogleSyncChoices state={syncState} sync={dataDocumentStore} allowReplacement={() => navigation.allowNavigation()} /> : null}
           <AppShell onOpenCategories={() => navigate('/categories')} dailyStreakHistory={learningData.dailyStreakHistory} hasActiveSession={learningData.activeSession !== undefined} isActiveSessionView={route === '/session/active'} hasVocabularyCreateButton={route === '/vocabulary'} onContinueSession={() => navigate('/session/active')} onOpenProgression={() => navigate('/progression')} onOpenSessionSetup={startNewSession} onOpenSettings={() => navigate('/settings')} onOpenVocabulary={() => navigate('/vocabulary')} onOpenSessions={() => navigate('/sessions')}>
           {route === '/progression' ? (
             <ProgressionView
@@ -337,7 +362,7 @@ export function App() {
           ) : route === '/session/new' ? (
             <SessionSetupView learningData={learningData} onBack={() => navigate('/progression')} onSessionStarted={startSession} />
           ) : route === '/settings' ? (
-            <SettingsView onChangePronunciationRates={(rates) => saveLearningData(learningData.withPreferences(learningData.preferences.withPronunciationRates(rates)))} onClearData={clearData} preferences={learningData.preferences} onChangeSessionFinishDelay={(seconds) => saveLearningData(learningData.withPreferences(learningData.preferences.withSessionFinishDelaySeconds(seconds)))} onChangeLearningScoreThreshold={(threshold) => saveLearningData(learningData.withPreferences(learningData.preferences.withLearningScoreThreshold(threshold)))} />
+            <SettingsView syncPanel={<GoogleSyncPanel state={syncState} sync={dataDocumentStore} access={googleAccess} configured={Boolean(googleClientId)} allowReplacement={() => navigation.allowNavigation()} onClearBoth={() => dataDocumentStore.clearBoth(createEmptyDataDocument(dataDocument.documentId, new Date().toISOString()))} />} onChangePronunciationRates={(rates) => saveLearningData(learningData.withPreferences(learningData.preferences.withPronunciationRates(rates)))} onClearData={clearData} preferences={learningData.preferences} onChangeSessionFinishDelay={(seconds) => saveLearningData(learningData.withPreferences(learningData.preferences.withSessionFinishDelaySeconds(seconds)))} onChangeLearningScoreThreshold={(threshold) => saveLearningData(learningData.withPreferences(learningData.preferences.withLearningScoreThreshold(threshold)))} />
           ) : (
             <ActiveSessionView
               finishingCountdown={finishingCountdown}

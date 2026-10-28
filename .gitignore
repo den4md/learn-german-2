@@ -12,3 +12,7 @@ scripts/generate-default-vocabulary-set.mjs
 
 # IDE files
 .idea/
+
+# Local environment configuration
+.env.local
+.env.*.local

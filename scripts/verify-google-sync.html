@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Google sync UI checks</title>
+<body class="bg-slate-50 p-4"><h1>Google sync UI checks</h1><pre class="whitespace-pre-wrap wrap-anywhere" id="result">Running…</pre><main id="preview"></main>
+<script type="module">
+import { act, createElement as h, useSyncExternalStore } from 'react'
+import { createRoot } from 'react-dom/client'
+import { GoogleSyncPanel } from '../src/components/google-sync'
+import { LocalFirstSync } from '../src/app/local-first-sync'
+import { InterfaceLanguageProvider } from '../src/i18n/interface-language-context'
+import { AppPopupProvider } from '../src/components/app-popup'
+import { createEmptyDataDocument } from '../src/domain/data-document'
+import { LearningData } from '../src/domain/learning-data'
+import '../src/styles.css'
+globalThis.IS_REACT_ACT_ENVIRONMENT=true
+const noop=()=>{}, container=document.getElementById('preview'), now='2026-10-28T12:00:00.000Z'
+const make=(threshold)=>({...createEmptyDataDocument('sync-ui',now),learningData:LearningData.createEmpty().withPreferences(LearningData.createEmpty().preferences.withLearningScoreThreshold(threshold)).toData()})
+let local=make(5), remote={document:make(6),revision:'other'}, writes=0
+const sync=new LocalFirstSync({load:async()=>local,save:async(value)=>{local=value}})
+const cloud={read:async()=>remote,write:async(value)=>{writes++;remote={document:value,revision:String(writes)};return remote}}
+const access={prepare:async()=>{},authorize:async()=>{throw Error('Real OAuth is not used in this fixture')},disconnect:noop}
+function Harness(){const state=useSyncExternalStore(sync.subscribe,sync.snapshot);return h(InterfaceLanguageProvider,{interfaceLanguage:'en',setInterfaceLanguage:noop},h(AppPopupProvider,null,h(GoogleSyncPanel,{state,sync,access,configured:true,allowReplacement:async()=>true,onClearBoth:()=>sync.clearBoth(createEmptyDataDocument('sync-ui',now))})))}
+const assert=(value,message)=>{if(!value)throw Error(message)}, buttons=(scope=document)=>[...scope.querySelectorAll('button')]
+const click=async(text,scope=document)=>{const target=buttons(scope).find(button=>button.textContent===text);assert(target,`Missing ${text}`);await act(()=>target.click())}
+try {
+await sync.load();await sync.connect(cloud);const root=createRoot(container);await act(()=>root.render(h(Harness)))
+assert(container.textContent.includes('Choose which copy to keep')&&writes===0,'Connection never silently picks differing documents')
+await click('Keep local → Google');assert(document.querySelector('[role=dialog]'),'Overwrite requires app confirmation')
+await click('Cancel',document.querySelector('[role=dialog]'));assert(writes===0,'Cancelled replacement is read-only')
+await click('Keep local → Google');await click('Keep local → Google',document.querySelector('[role=dialog]'));assert(writes===1&&remote.document.learningData.preferences.learningScoreThreshold===5,'Explicit upload copies local data')
+remote={document:make(7),revision:'parallel'};await act(()=>sync.check());assert(container.textContent.includes('The Google copy changed elsewhere'),'Parallel change notification')
+await click('Load from Google');await click('Load from Google',document.querySelector('[role=dialog]'));assert(local.learningData.preferences.learningScoreThreshold===7,'Explicit download replaces local copy')
+await click('Disconnect');assert(!sync.snapshot().connected&&container.textContent.includes('Disconnected'),'Disconnect leaves local data')
+document.getElementById('result').textContent='PASS: differing-copy choice, overwrite confirmation/cancel, explicit upload/download, parallel change notice and disconnect. Google was not contacted; no browser Learning data changed.'
+}catch(error){document.getElementById('result').textContent=`FAIL: ${error.stack}`}
+</script></body></html>

@@ -33,7 +33,7 @@ Clearing data removes the local Learning data and Preferences after confirmation
 
 ## Planned and retired scope
 
-Google Drive sync is **planned and not implemented**. The [local-first ADR](docs/adr/0001-local-first-google-drive-sync.md) records the intended optional application-data copy and explicit replacement choice when copies differ. Cloud accounts, merging, and cloud data controls are not delivered features.
+Optional Google Drive sync is implemented. [Setup and privacy notes](docs/google-drive-sync.md) describe the OAuth client configuration and the data sent. The app saves locally first, uses only the hidden app-data folder and keeps access tokens in memory. Copies are replaced in full with explicit direction controls; there is no merging or app account. Real Google authorization still requires the deployment owner’s OAuth client.
 
 For the current implementation effort, selectable grammar fields and additional vocabulary-generation validation are explicitly retired requirements. The existing generated vocabulary and converter are retained unchanged; this effort does not regenerate or revalidate their content. Duplicate-headword warning and allowed-save behavior are retained.
 
@@ -45,8 +45,8 @@ Pronunciation checks are in `scripts/verify-pronunciation.ts`. With the dev serv
 
 ## Project decisions
 
-- [Domain glossary](CONTEXT.md) defines Learning data, Word states, Sessions, and User-added vocabulary items, and identifies planned cloud concepts.
-- [ADR 0001](docs/adr/0001-local-first-google-drive-sync.md) records the planned local-first sync architecture and its consequences.
+- [Domain glossary](CONTEXT.md) defines Learning data, Word states, Sessions, and User-added vocabulary items, and defines optional cloud concepts.
+- [ADR 0001](docs/adr/0001-local-first-google-drive-sync.md) records the local-first sync architecture and its consequences.
 - [Wayfinder map: Learn German 2 V1](https://github.com/den4md/learn-german-2/issues/1) records product decisions. Its closure did not establish implementation completeness. [Wayfinder map: Session corrections, history, and app popups](https://github.com/den4md/learn-german-2/issues/61) tracks implementation evidence and the final acceptance audit.
 
 ## License
