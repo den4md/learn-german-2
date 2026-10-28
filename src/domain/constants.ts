@@ -92,6 +92,9 @@ export const cardSides = {
 
 export type CardSide = (typeof cardSides)[keyof typeof cardSides]
 
+export const exerciseModes = { flashcards: 'flashcards', typingGerman: 'typing-german' } as const
+export type ExerciseMode = (typeof exerciseModes)[keyof typeof exerciseModes]
+
 export const favouriteStatusFilters = {
   all: 'all',
   favourites: 'favourites',

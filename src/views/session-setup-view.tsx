@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { allCefrLevels, allWordTypes, cardSides, favouriteStatusFilters, orderingDirections, sessionTypes, wordTypes } from '../domain/constants'
+import { allCefrLevels, allWordTypes, cardSides, exerciseModes, favouriteStatusFilters, orderingDirections, sessionTypes, wordTypes } from '../domain/constants'
 import type { Dispatch, SetStateAction } from 'react'
 import type { CefrLevel, OrderingDirection, OrderingSource, SessionType, WordType } from '../domain/constants'
 import { sessionId } from '../domain/identifiers'
@@ -116,6 +116,8 @@ export function SessionSetupView({ learningData, onBack, onSessionStarted }: Ses
           </div>
         </fieldset>
 
+        <fieldset><legend className="text-lg font-bold text-slate-950">{t('exerciseMode')}</legend><div className="mt-3 flex flex-wrap gap-3">{Object.values(exerciseModes).map((mode) => <RadioOption checked={(settings.exerciseMode ?? exerciseModes.flashcards) === mode} label={t(mode === exerciseModes.flashcards ? 'flashcardsMode' : 'typingGermanMode')} key={mode} name="exercise-mode" value={mode} onChange={(exerciseMode) => setSettings({ ...settings, exerciseMode })} />)}</div></fieldset>
+
         <CollapsibleControls defaultExpanded title={t('filters')}>
           <div className="grid gap-6 md:grid-cols-2">
             <CheckboxGroup label={t('cefrLevels')} values={allCefrLevels} selectedValues={settings.cefrLevels} onToggle={toggleCefrLevel} />
@@ -152,12 +154,13 @@ export function SessionSetupView({ learningData, onBack, onSessionStarted }: Ses
                 <option value="unlimited">{t('unlimited')}</option>
               </select>
             </label>
-            <fieldset>
+            <fieldset disabled={settings.exerciseMode === exerciseModes.typingGerman}>
               <legend className="text-sm font-semibold text-slate-700">{t('firstCardSide')}</legend>
               <div className="mt-3 flex gap-4">
-                <RadioOption checked={settings.firstCardSide === cardSides.german} label={t('germanFirst')} value={cardSides.german} name="first-card-side" onChange={(value) => setSettings((currentSettings) => ({ ...currentSettings, firstCardSide: value }))} />
-                <RadioOption checked={settings.firstCardSide === cardSides.russian} label={t('russianFirst')} value={cardSides.russian} name="first-card-side" onChange={(value) => setSettings((currentSettings) => ({ ...currentSettings, firstCardSide: value }))} />
+                <RadioOption checked={settings.exerciseMode !== exerciseModes.typingGerman && settings.firstCardSide === cardSides.german} label={t('germanFirst')} value={cardSides.german} name="first-card-side" onChange={(value) => setSettings((currentSettings) => ({ ...currentSettings, firstCardSide: value }))} />
+                <RadioOption checked={settings.exerciseMode === exerciseModes.typingGerman || settings.firstCardSide === cardSides.russian} label={t('russianFirst')} value={cardSides.russian} name="first-card-side" onChange={(value) => setSettings((currentSettings) => ({ ...currentSettings, firstCardSide: value }))} />
               </div>
+              {settings.exerciseMode === exerciseModes.typingGerman ? <p className="mt-2 text-sm text-slate-600">{t('typingRussianPrompt')}</p> : null}
             </fieldset>
           </div>
         </fieldset>

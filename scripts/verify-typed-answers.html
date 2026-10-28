@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Typing UI checks</title>
+<body class="p-4 bg-slate-50"><h1>Typing UI checks</h1><pre class="whitespace-pre-wrap wrap-anywhere" id="result">Running…</pre><main id="preview"></main>
+<script type="module">
+import { act, createElement as h, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { TypedAnswerCard } from '../src/components/typed-answer-card'
+import { InterfaceLanguageProvider } from '../src/i18n/interface-language-context'
+import { PronunciationProvider } from '../src/components/pronunciation'
+import { LearningData } from '../src/domain/learning-data'
+import { Session, SessionSettings } from '../src/domain/session'
+import { VocabularyItem, resolveVocabularyItems } from '../src/domain/vocabulary'
+import '../src/styles.css'
+globalThis.IS_REACT_ACT_ENVIRONMENT = true
+const noop = () => {}, now = '2026-10-28T10:00:00.000Z', container = document.getElementById('preview')
+const item = VocabularyItem.fromData({ id: -1, level: 'A1', nominative: 'das Haus', translations: ['дом'] })
+let data = LearningData.createEmpty().startSession(Session.start('typing-ui', 'learning', SessionSettings.fromData({ ...SessionSettings.createDefault().toData(), exerciseMode: 'typing-german', itemLimit: 1 }), [-1], now)).showActiveSessionEntry(0, now), submissions = 0, next = 0
+function Harness() {
+ const [current, setData] = useState(data)
+ const resolved = { ...item.toData(), wordState: 'learning', learningScore: 0, isFavourite: false, learningStatistics: { cardShows: 1, correctAssessments: 0, incorrectAssessments: 0 } }
+ return h(InterfaceLanguageProvider, { interfaceLanguage:'en', setInterfaceLanguage:noop }, h(PronunciationProvider, { scope:'typing', rates:{normal:1,slow:.8}, speech:{ available:false, subscribe:()=>noop, speak:noop,cancel:noop } }, h(TypedAnswerCard, { item: resolved, entry: current.activeSession.toData().entries[0], sessionType:'learning', answerDetails:h('p',null,'German details'), actionMenu:null, onSubmit:(input,reveal)=>{ submissions++; data=current.submitActiveTypedAnswer(0,input,item.toData(),now,reveal);setData(data) }, onAssess:(value)=>{data=current.assessActiveSessionEntry(0,value,now);setData(data)}, onContinue:()=>next++, onChangeFavouriteStatus:noop })))
+}
+const root = createRoot(container), assert = (value,message)=>{if(!value)throw new Error(message)}
+const click = async (text)=>{const button=[...container.querySelectorAll('button')].find(button=>button.textContent===text);assert(button,`Missing ${text}`); await act(()=>button.click())}
+const fill = async (value)=>{const input=container.querySelector('input');await act(()=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,value);input.dispatchEvent(new Event('input',{bubbles:true}))})}
+try {
+ await act(()=>root.render(h(Harness)))
+ assert(container.textContent.includes('дом')&&!container.textContent.includes('das Haus'), 'Answer hidden before check')
+ await click('Check answer');assert(submissions===0 && container.querySelector('[role=alert]'), 'Empty answer not assessed')
+ await fill('das haus'); await click('Check answer');assert(submissions===1&&container.textContent.includes('Check the spelling')&&next===0, 'Incorrect feedback stays visible')
+ await click('Count as correct');assert(data.vocabularyLearningRecords[0].learningStatistics.correctAssessments===1&&data.vocabularyLearningRecords[0].learningStatistics.incorrectAssessments===0,'Override replaces statistics')
+ await click('Try again');await fill('das Haus');await click('Check answer');assert(submissions===2&&container.textContent.includes('Correct'),'Retry replaces checked answer')
+ await click('Next');assert(next===1,'Explicit navigation')
+ await act(()=>root.render(h(Harness,{key:'refresh'})));assert(!container.querySelector('input')&&container.textContent.includes('das Haus'),'Checked answer survives remount')
+ document.getElementById('result').textContent='PASS: hidden German answer, empty guard, wrong/correct feedback, manual override, retry, explicit Next, persisted checked answer. No browser Learning data changed.'
+} catch(error) {document.getElementById('result').textContent=`FAIL: ${error.stack}`}
+</script></body></html>

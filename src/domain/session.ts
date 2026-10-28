@@ -3,6 +3,7 @@ import { normalizeCategoryIds } from './categories'
 import type { CategoryFilter } from './categories'
 import type { CefrLevel, LearningStatisticsData, WordState, WordType } from './vocabulary'
 import { normalizeVocabularyOrigins } from './vocabulary-origin'
+import type { TypedAnswerData } from './typed-answer'
 import {
   allCefrLevels,
   allNounGermanSideHeaderFields,
@@ -16,6 +17,7 @@ import {
   sessionEndReasons,
   sessionTypes,
   wordStates,
+  exerciseModes,
 } from './constants'
 import type {
   CardSide,
@@ -29,6 +31,7 @@ import type {
   SessionEndReason,
   VerbGermanSideHeaderField,
   VocabularyOrigin,
+  ExerciseMode,
 } from './constants'
 
 export type {
@@ -51,6 +54,7 @@ export interface OrderingSourceData {
 }
 
 export interface SessionSettingsData extends CategoryFilter {
+  exerciseMode?: ExerciseMode
   vocabularyOrigins?: VocabularyOrigin[]
   cefrLevels: CefrLevel[]
   wordTypes: WordType[]
@@ -63,6 +67,7 @@ export interface SessionSettingsData extends CategoryFilter {
 }
 
 export interface SessionEntryData {
+  typedAnswer?: TypedAnswerData
   vocabularyItemId: VocabularyItemId
   shownAt?: string
   revealedAt?: string
@@ -156,7 +161,7 @@ export class SessionEntry {
   }
 
   static fromData(data: SessionEntryData): SessionEntry {
-    return new SessionEntry({ ...data, baseline: copySessionEntryBaseline(data.baseline), transition: copySessionEntryTransition(data.transition) })
+    return new SessionEntry({ ...data, typedAnswer: data.typedAnswer === undefined ? undefined : { ...data.typedAnswer }, baseline: copySessionEntryBaseline(data.baseline), transition: copySessionEntryTransition(data.transition) })
   }
 
   get vocabularyItemId(): VocabularyItemId {
@@ -218,7 +223,7 @@ export class SessionEntry {
   }
 
   toData(): SessionEntryData {
-    return { ...this.data, baseline: copySessionEntryBaseline(this.data.baseline), transition: copySessionEntryTransition(this.data.transition) }
+    return { ...this.data, typedAnswer: this.data.typedAnswer === undefined ? undefined : { ...this.data.typedAnswer }, baseline: copySessionEntryBaseline(this.data.baseline), transition: copySessionEntryTransition(this.data.transition) }
   }
 }
 
@@ -387,6 +392,19 @@ export class Session {
     })
   }
 
+  recordTypedAnswer(index: number, answer: TypedAnswerData): Session {
+    this.assertActive()
+    if (this.data.settings.exerciseMode !== exerciseModes.typingGerman) throw new Error('This Session does not use typed German answers.')
+    const entry = this.entryAt(index)
+    if (entry.shownAt === undefined) throw new Error('Show the Session entry before checking an answer.')
+    return new Session({
+      ...this.data,
+      entries: this.data.entries.map((item, position) => position === index ? { ...entry.withRevealedAt(answer.checkedAt).toData(), typedAnswer: { ...answer } } : item),
+      currentEntryIndex: index,
+      lastActionAt: answer.checkedAt,
+    })
+  }
+
   assessEntry(index: number, selfAssessment: SelfAssessment, assessedAt: string): Session {
     this.assertActive()
     const entry = this.entryAt(index)
@@ -504,8 +522,11 @@ function assertSelfAssessmentMatchesSessionType(
 }
 
 function copySessionSettingsData(data: SessionSettingsData): SessionSettingsData {
+  const exerciseMode = data.exerciseMode === exerciseModes.typingGerman ? exerciseModes.typingGerman : exerciseModes.flashcards
   return {
     ...data,
+    exerciseMode,
+    firstCardSide: exerciseMode === exerciseModes.typingGerman ? cardSides.russian : data.firstCardSide,
     vocabularyOrigins: normalizeVocabularyOrigins(data.vocabularyOrigins),
     categoryIds: normalizeCategoryIds(data.categoryIds),
     uncategorized: data.uncategorized === true,

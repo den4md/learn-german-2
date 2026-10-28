@@ -143,10 +143,14 @@ export function App() {
     saveLearningData(learningData.revealActiveSessionEntry(entryIndex, new Date().toISOString()))
   }
 
-  const assessActiveSessionEntry = (entryIndex: number, selfAssessment: Parameters<LearningData['assessActiveSessionEntry']>[1]) => {
+  const assessActiveSessionEntry = (entryIndex: number, selfAssessment: Parameters<LearningData['assessActiveSessionEntry']>[1], advance = true) => {
     const nextLearningData = learningData.assessActiveSessionEntry(entryIndex, selfAssessment, new Date().toISOString())
     saveLearningData(nextLearningData)
-    navigate(sessionCardRoute(nextLearningData.activeSession!, nextLearningData.activeSession!.toData().currentEntryIndex))
+    if (advance) navigate(sessionCardRoute(nextLearningData.activeSession!, nextLearningData.activeSession!.toData().currentEntryIndex))
+  }
+
+  const submitTypedAnswer = (entryIndex: number, input: string, item: VocabularyItemData, reveal: boolean) => {
+    saveLearningData(learningData.submitActiveTypedAnswer(entryIndex, input, item, new Date().toISOString(), reveal))
   }
 
   const selectNextActiveSessionCandidatePage = (vocabularyItemIds: VocabularyItemId[]) => {
@@ -344,6 +348,7 @@ export function App() {
               learningData={learningData.activeSession === undefined ? sessionTransitionData ?? learningData : learningData}
               onAssessmentTransitionChange={setSessionTransitionData}
               onAssessEntry={assessActiveSessionEntry}
+              onSubmitTypedAnswer={submitTypedAnswer}
               onChangeFavouriteStatus={changeVocabularyItemFavouriteStatus}
               onCompleteSession={completeActiveSession}
               onEndSession={endActiveSession}

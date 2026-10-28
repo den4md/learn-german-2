@@ -7,7 +7,9 @@ import type { SelfAssessment, SessionData, SessionEntryTransitionData } from './
 import { VocabularyItem, VocabularyLearningRecord } from './vocabulary'
 import type { LearningStatisticsData, VocabularyItemData, VocabularyItemTextData, VocabularyLearningRecordData, WordState } from './vocabulary'
 import type { VocabularyItemId } from './identifiers'
-import { recallSelfAssessments } from './constants'
+import { recallSelfAssessments, sessionTypes } from './constants'
+import { checkTypedGermanAnswer } from './typed-answer'
+import { getGermanHeadword } from './vocabulary'
 import { categoryId, normalizeCategoryCatalog, resolveCategories, withCategoryNames } from './categories'
 import type { CategoryCatalogData, CategoryData, CategoryId, CategoryNames } from './categories'
 
@@ -266,6 +268,14 @@ export class LearningData {
     })
 
     return learningData.updateDailyStreak(assessedAt)
+  }
+
+  submitActiveTypedAnswer(entryIndex: number, input: string, item: VocabularyItemData, checkedAt: string, reveal = false): LearningData {
+    const session = this.requireActiveSession()
+    if (session.entryAt(entryIndex).vocabularyItemId !== item.id) throw new Error('The answer belongs to another Vocabulary item.')
+    const answer = checkTypedGermanAnswer(input, getGermanHeadword(item), checkedAt, reveal)
+    const next = new LearningData({ ...this.data, activeSession: session.recordTypedAnswer(entryIndex, answer).toData() })
+    return session.type === sessionTypes.knowledgeCheck ? next : next.assessActiveSessionEntry(entryIndex, answer.verdict === 'correct' ? recallSelfAssessments.correct : recallSelfAssessments.incorrect, checkedAt)
   }
 
   endActiveSession(endedAt: string): LearningData {

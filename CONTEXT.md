@@ -152,6 +152,15 @@ _Avoid_: deleted, removed
 
 ## Sessions and assessment
 
+**Exercise mode**:
+How a Session presents an item: Flashcards or typing the German answer from Russian translations. It is independent of the Session type and its eligible Word states. Older Sessions use Flashcards.
+_Avoid_: Session type, learning state
+
+**Typed German answer**:
+The latest checked input, expected German headword and check result recorded in a Session entry. Matching preserves case, articles, umlauts and ß, while normalizing Unicode and whitespace; an explicitly optional leading (sich) accepts either form. Learning and Repetition checks record recall assessments, with a user correction available; Knowledge-check still requires explicit classification. A draft is temporary; checked answers survive reload and remain in history. The check does not calculate a Session outcome.
+_Avoid_: automatic state transition, calculated score
+
+
 **Self-assessment**:
 The user's judgement after revealing a vocabulary item's other card side. In a Knowledge-check session, the user may say that they know the item, recognise it but want to learn it, do not know it, or exclude it. In Learning and Repetition sessions, they assess recall as correct or incorrect. A manual Word-state change is also a completed self-assessment, but does not record a correct or incorrect assessment.
 _Avoid_: automatic answer check, grade
@@ -245,7 +254,7 @@ A Session that presents Known Vocabulary items for continued recall.
 _Avoid_: review mode
 
 **Session settings**:
-The user's choices for one Session: CEFR-level, Word-type, Favourite-status, Category, and Vocabulary-origin filters; Sorting criteria; Item limit; and the card side shown first. Selecting no values or all values in a fixed-choice checkbox filter leaves that criterion unrestricted; the Category filter retains its literal choices. All available German-side grammar fields are displayed.
+The user's choices for one Session: CEFR-level, Word-type, Favourite-status, Category, and Vocabulary-origin filters; Sorting criteria; Item limit; Exercise mode; and the card side shown first for Flashcards. Selecting no values or all values in a fixed-choice checkbox filter leaves that criterion unrestricted; the Category filter retains its literal choices. All available German-side grammar fields are displayed.
 _Avoid_: global preferences, session type
 
 **Item limit**:

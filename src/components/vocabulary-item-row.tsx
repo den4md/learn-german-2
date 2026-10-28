@@ -70,6 +70,7 @@ export function VocabularyItemRow({ item, learningScoreThreshold, showWordState 
     <div>
       <p className="mt-1 text-sm text-slate-600">{item.translations.join(', ')}</p>
       <CategoryTags ids={item.categoryIds} />
+      {sessionEntry?.typedAnswer ? <div className="mt-3 rounded-lg bg-slate-50 p-3 text-sm text-slate-700"><p>{t('typingYourAnswer')}: <span lang="de">{sessionEntry.typedAnswer.input || t('typingNoInput')}</span></p><p>{t('typingExpectedAtCheck')}: <span lang="de">{sessionEntry.typedAnswer.expected}</span></p></div> : null}
       <p className="mt-2 text-sm font-medium text-blue-700">{showWordState ? `${wordState} · ` : ''}{item.level} · {t(wordTypeMessageKeys[wordType])}</p>
       <dl className={`mt-3 grid ${sessionEntry === undefined ? 'grid-cols-4' : 'grid-cols-2 sm:grid-cols-4'} gap-x-3 gap-y-1 text-sm text-slate-600 [&>div]:row-span-2 [&>div]:grid [&>div]:min-w-0 [&>div]:grid-rows-subgrid [&_dt]:wrap-anywhere`}><div><dt>{t('score')}</dt><dd className={`${sessionEntry === undefined ? 'whitespace-nowrap' : ''} font-semibold text-slate-950`}>{score === notRecorded ? score : `${score} / ${learningScoreThreshold}`}</dd></div><div><dt>{t('shows')}</dt><dd className="font-semibold text-slate-950">{statistics[0]}</dd></div><div><dt>{t('correctAssessments')}</dt><dd className="font-semibold text-slate-950">{statistics[1]}</dd></div><div><dt>{t('incorrectAssessments')}</dt><dd className="font-semibold text-slate-950">{statistics[2]}</dd></div></dl>
     </div>
