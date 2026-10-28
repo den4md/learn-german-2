@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulary origin checks</title>
+<body class="bg-slate-50 p-4">
+<h1>Vocabulary origin checks</h1>
+<pre class="my-4 whitespace-pre-wrap" id="result">Running…</pre>
+<main id="preview"></main>
+<script type="module">
+  import { act, createElement as h, useState } from 'react'
+  import { createRoot } from 'react-dom/client'
+  import { VocabularyView } from '../src/views/vocabulary-view'
+  import { SessionSetupView } from '../src/views/session-setup-view'
+  import { ActiveSessionView } from '../src/views/active-session-view'
+  import { CategoryProvider } from '../src/components/categories'
+  import { InterfaceLanguageProvider } from '../src/i18n/interface-language-context'
+  import { PronunciationProvider } from '../src/components/pronunciation'
+  import { AppPopupProvider } from '../src/components/app-popup'
+  import { PopupMenuProvider } from '../src/components/popup-menu'
+  import { LearningData } from '../src/domain/learning-data'
+  import { VocabularyItem } from '../src/domain/vocabulary'
+  import { Session, SessionSettings } from '../src/domain/session'
+  import { SessionFinishingCountdown } from '../src/app/session-finishing-countdown'
+  import '../src/styles.css'
+
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true
+  const container = document.getElementById('preview')
+  const root = createRoot(container)
+  const noop = () => {}
+  const countdown = new SessionFinishingCountdown(5000)
+  const now = '2026-10-28T18:00:00Z'
+  const words = ['die Origin-fixture-Arbeit', 'das Origin-fixture-Brot', 'der Origin-fixture-Zug'].map((nominative, index) => ({ id: -(index + 1), level: 'A1', nominative, gender: 'Neutral', plural: '-', translations: ['проверка'] }))
+  let data = LearningData.createEmpty().withCategoryNames({ de: 'Category-fixture' })
+  for (const word of words) data = data.withUserAddedVocabularyItem(VocabularyItem.fromData(word))
+  data = data.withCategoryAssignments(words.slice(0, 2), [-1], true)
+  let search = '?q=Origin-fixture&order=vocabulary-item:ascending', saves = 0, startedSession, setMode, setSearch, setCardData
+  function Harness() {
+    const [learningData, updateData] = useState(data)
+    const [mode, changeMode] = useState('vocabulary')
+    const [locationSearch, changeSearch] = useState(search)
+    const [cardData, changeCardData] = useState()
+    setMode = changeMode
+    setSearch = changeSearch
+    setCardData = changeCardData
+    const onNavigate = (route) => { search = new URL(route, location.origin).search; changeSearch(search) }
+    const onSave = async (next) => { saves++; data = LearningData.fromData(JSON.parse(JSON.stringify(next.toData()))); updateData(data) }
+    return h(InterfaceLanguageProvider, { interfaceLanguage: 'en', setInterfaceLanguage: noop }, h(AppPopupProvider, null, h(PopupMenuProvider, null,
+      h(PronunciationProvider, { scope: mode, rates: { normal: 1, slow: 0.8 }, speech: { available: false, subscribe: () => noop, speak: noop, cancel: noop } },
+        h(CategoryProvider, { categories: learningData.categories },
+          mode === 'vocabulary' ? h(VocabularyView, { learningData, locationSearch, onSaveCategories: onSave, onNavigate, onChangeWordState: () => true, onChangeFavouriteStatus: noop, onEditVocabularyItem: noop, onCreateVocabularyItem: noop })
+          : mode === 'setup' ? h(SessionSetupView, { learningData, onBack: noop, onSessionStarted: (session) => { startedSession = session } })
+          : h(ActiveSessionView, { learningData: cardData, finishingCountdown: countdown, locationSearch: '?session=origin-card&card=1', isSessionComplete: false, onSelectFinishingPosition: noop, onNavigateCard: noop, onAssessmentTransitionChange: noop, onShowEntry: noop, onShowCandidate: noop, onRevealEntry: (index) => changeCardData((value) => value.revealActiveSessionEntry(index, now)), onAssessEntry: noop, onChangeFavouriteStatus: noop, onCompleteSession: noop, onEndSession: noop, onEditVocabularyItem: noop, onManuallySetWordState: noop, onOpenProgression: noop, onOpenSessionSetup: noop, onOpenSettings: noop, onOpenVocabulary: noop, onSelectNextCandidatePage: noop }))))))
+  }
+  const assert = (value, message) => { if (!value) throw new Error(message) }
+  const text = () => container.textContent
+  const rows = () => [...container.querySelectorAll('ol > li')]
+  const button = (name) => [...container.querySelectorAll('button')].find((item) => item.textContent.trim() === name)
+  const click = async (name) => { assert(button(name), `Missing button: ${name}`); await act(() => button(name).click()) }
+  const wait = async (condition) => { for (let i = 0; i < 100 && !condition(); i++) await act(() => new Promise((resolve) => setTimeout(resolve, 30))); assert(condition(), 'UI timeout: ' + text().slice(0, 300)) }
+  const originFilter = () => [...container.querySelectorAll('fieldset')].find((item) => item.querySelector('legend')?.textContent === 'Word origin' && item.querySelector('input[type="checkbox"]'))
+  const originSorting = () => [...container.querySelectorAll('fieldset')].find((item) => item.querySelector('legend')?.textContent === 'Word origin' && item.querySelector('input[type="radio"]'))
+  const check = async (scope, name, checked = true) => { const input = [...scope.querySelectorAll('label')].find((item) => item.textContent.trim() === name)?.querySelector('input'); assert(input, `Missing input: ${name}`); if (input.checked !== checked) await act(() => input.click()) }
+  const expand = async (name) => { const summary = [...container.querySelectorAll('summary')].find((item) => item.firstElementChild.textContent.startsWith(name)); if (!summary.parentElement.open) await act(() => summary.click()) }
+  const fill = async (input, value) => { await act(() => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, value); input.dispatchEvent(new Event('input', { bubbles: true })) }) }
+  const badges = () => container.querySelectorAll('[role="img"][aria-label="Added by me"]')
+  try {
+    await act(() => root.render(h(Harness)))
+    await wait(() => rows().length === 3 && button('Select all matches (3)')?.disabled === false)
+    assert(rows().every((row, index) => row.textContent.includes(words[index].nominative)), 'Articles do not determine German sort order')
+    assert(badges().length === 3, 'Each personal word has a named icon')
+    await click('Select this page')
+    await expand('Filters')
+    await check(originFilter(), 'Built-in')
+    assert(rows().length === 0 && text().includes('Hidden by filters: 3'), 'Origin intersects query and preserves hidden selection')
+    await check(originFilter(), 'Added by me')
+    assert(rows().length === 3, 'Both origins include both kinds')
+    await check(originFilter(), 'Built-in', false)
+    assert(new URLSearchParams(search).get('origin') === 'user-added', 'User origin is encoded in the URL')
+    await check(originFilter(), 'Added by me', false)
+    assert(rows().length === 3, 'No origin choices means all')
+    await fill(container.querySelector('input[type="search"]'), '')
+    await wait(() => rows().length === 50)
+    await check(originFilter(), 'Added by me')
+    assert(rows().length === 3, 'Personal-only filtering works without text search')
+    await expand('Sorting')
+    await check(originSorting(), 'Added by me first')
+    const moveEarlier = () => originSorting().querySelector('button[aria-label="Move sorting earlier: Word origin"]')
+    while (!moveEarlier().disabled) await act(() => moveEarlier().click())
+    await check(originFilter(), 'Added by me', false)
+    assert(rows().slice(0, 3).every((row, index) => row.textContent.includes(words[index].nominative)), 'Personal-first has priority over German alphabetical sorting')
+    await check(originSorting(), 'Built-in first')
+    assert(badges().length === 0, 'Built-in-first has no personal markers in its first page')
+    await check(originSorting(), 'Added by me first')
+    await check(originFilter(), 'Added by me')
+    const categoryFilter = [...container.querySelectorAll('fieldset')].find((item) => item.querySelector('legend')?.textContent === 'Categories' && [...item.querySelectorAll('label')].some((label) => label.textContent === 'Uncategorized'))
+    await check(categoryFilter, 'Category-fixture')
+    assert(rows().length === 2 && text().includes('Hidden by filters: 1'), 'Origin and category filters intersect')
+    await click('Clear selection')
+    await click('Select all matches (2)')
+    await click('Create category')
+    await fill(container.querySelector('input[lang="de"]'), 'Origin batch')
+    await click('Create and assign to 2 words')
+    assert(saves === 1 && data.vocabularyLearningRecords.filter((record) => record.toData().addedCategoryIds.includes(-2)).length === 2, 'Bulk actions use precisely the filtered personal words')
+    await act(() => root.render(h(Harness, { key: 'reload' })))
+    await wait(() => rows().length === 2)
+    assert(!text().includes('Selected:') && search.includes('origin=user-added') && search.includes('category=-1'), 'Filter URL survives remount while selection resets')
+    await act(() => setMode('setup'))
+    await check(originFilter(), 'Added by me')
+    await click('Start new Session')
+    assert(startedSession && startedSession.toData().settings.vocabularyOrigins[0] === 'user-added' && startedSession.entries.length === 3 && startedSession.entries.every((entry) => entry.vocabularyItemId < 0), 'Session setup passes the origin filter to selection')
+    await act(() => { setCardData(data.startSession(Session.start('origin-card', 'knowledge-check', SessionSettings.fromData({ ...SessionSettings.createDefault().toData(), itemLimit: 1 }), [-1], now)).showActiveSessionEntry(0, now)); setMode('card') })
+    await wait(() => text().includes(words[0].nominative))
+    assert(badges().length === 1, 'The German card side has the personal icon')
+    await click('Reveal answer')
+    assert(badges().length === 1 && text().includes('проверка'), 'The Russian card side keeps the personal icon')
+    await act(() => { setSearch('?origin=user-added&order=vocabulary-item:ascending'); setMode('vocabulary') })
+    await wait(() => rows().length === 3)
+    document.getElementById('result').textContent = 'PASS: article-free German ordering, source filter combinations and URL, source sorting priority/both directions, hidden selection, category intersections, correct bulk scope, reload, Session setup and personal icons on both card sides. Browser Learning data was not modified.'
+  } catch (error) { document.getElementById('result').textContent = `FAIL: ${error.stack}` }
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { allCefrLevels, allWordTypes, nounGenders, orderingDirections, orderingSources, verbConjugationTypes, verbHelperVerbs, wordStates, wordTypes } from '../domain/constants'
-import type { CefrLevel, OrderingDirection, OrderingSource, WordState, WordType } from '../domain/constants'
+import type { CefrLevel, OrderingDirection, OrderingSource, VocabularyOrigin, WordState, WordType } from '../domain/constants'
 import type { VocabularyItemId } from '../domain/identifiers'
 import type { LearningData } from '../domain/learning-data'
 import { DefaultVocabularySet, ResolvedVocabularyItem, VocabularyItem, getWordType, resolveVocabularyItems } from '../domain/vocabulary'
@@ -10,9 +10,11 @@ import { useInterfaceLanguage } from '../i18n/interface-language-context'
 import { VocabularyItemRow } from '../components/vocabulary-item-row'
 import { PronunciationButton, usePronunciation } from '../components/pronunciation'
 import { getGermanHeadword } from '../domain/vocabulary'
+import { matchesVocabularyOrigin, normalizeVocabularyOrigins } from '../domain/vocabulary-origin'
 import { ResultPagination, resultPageSize } from '../components/result-pagination'
 
-import { CollapsibleControls, FavouriteFilter, SortingOptions } from '../components/browse-controls'
+import { CollapsibleControls, FavouriteFilter, SortingOptions, VocabularyOriginFilter } from '../components/browse-controls'
+import { VocabularyOriginBadge } from '../components/vocabulary-origin-badge'
 import { compareVocabularyItems } from '../domain/vocabulary-sorting'
 import { useAppPopup } from '../components/app-popup'
 import { matchesCategoryFilter, normalizeCategoryIds } from '../domain/categories'
@@ -87,6 +89,7 @@ export function VocabularyView({
     + Number(routeState.wordTypes.length > 0 && routeState.wordTypes.length < allWordTypes.length)
     + Number(routeState.wordStates.length > 0 && routeState.wordStates.length < Object.values(wordStates).length)
     + Number(routeState.favourites.length === 1)
+    + Number(routeState.vocabularyOrigins.length === 1)
     + Number(!!routeState.categoryIds?.length || !!routeState.uncategorized)
   useEffect(() => {
     if (resultPageSnapshot !== undefined && resultPageSnapshot.routeSearch !== routeSearch) setResultPageSnapshot(undefined)
@@ -170,6 +173,7 @@ export function VocabularyView({
               <CheckboxGroup label={t('wordTypes')} labels={{ [wordTypes.noun]: t('noun'), [wordTypes.adjective]: t('adjective'), [wordTypes.verb]: t('verb') }} selectedValues={routeState.wordTypes} values={allWordTypes} onToggle={(wordType) => changeResultState({ wordTypes: toggleValue(routeState.wordTypes, wordType) })} />
               <CheckboxGroup label={t('wordState')} labels={Object.fromEntries(Object.values(wordStates).map((state) => [state, t(wordStateMessageKeys[state])]))} selectedValues={routeState.wordStates} values={Object.values(wordStates)} onToggle={(state) => changeResultState({ wordStates: toggleValue(routeState.wordStates, state) })} />
               <FavouriteFilter selectedValues={routeState.favourites} onToggle={(value) => changeResultState({ favourites: toggleValue(routeState.favourites, value) })} />
+              <VocabularyOriginFilter selectedValues={routeState.vocabularyOrigins} onChange={(vocabularyOrigins) => changeResultState({ vocabularyOrigins })} />
               <CategoryFilterControls categories={learningData.categories} value={routeState} onChange={changeResultState} />
             </div>
           </CollapsibleControls>
@@ -237,6 +241,7 @@ interface VocabularySortingSource {
 }
 
 export interface VocabularyResultState extends CategoryFilter {
+  vocabularyOrigins: VocabularyOrigin[]
   itemId?: VocabularyItemId
   cefrLevels: CefrLevel[]
   favourites: boolean[]
@@ -256,7 +261,7 @@ interface ResultPageSnapshot {
 }
 
 function createEmptyVocabularyResultState(): VocabularyResultState {
-  return { cefrLevels: [], favourites: [], orderingSources: [], page: 1, query: '', wordStates: [], wordTypes: [] }
+  return { cefrLevels: [], favourites: [], orderingSources: [], page: 1, query: '', wordStates: [], wordTypes: [], vocabularyOrigins: [] }
 }
 
 export function vocabularyResultStateFromSearch(search: string): VocabularyResultState {
@@ -277,6 +282,7 @@ export function vocabularyResultStateFromSearch(search: string): VocabularyResul
 
   return {
     categoryIds: normalizeCategoryIds(parameters.getAll('category').filter((value) => /^-?\d+$/.test(value)).map(Number)),
+    vocabularyOrigins: normalizeVocabularyOrigins(parameters.getAll('origin')),
     uncategorized: parameters.get('uncategorized') === 'true',
     itemId: itemIdValue !== null && /^-?\d+$/.test(itemIdValue) && Number.isSafeInteger(Number(itemIdValue)) ? Number(itemIdValue) as VocabularyItemId : undefined,
     cefrLevels: allCefrLevels.filter((level) => cefrLevelValues.includes(level)),
@@ -291,6 +297,7 @@ export function vocabularyResultStateFromSearch(search: string): VocabularyResul
 
 export function vocabularySearchFromResultState(resultState: VocabularyResultState): string {
   const parameters = new URLSearchParams()
+  normalizeVocabularyOrigins(resultState.vocabularyOrigins).forEach((origin) => parameters.append('origin', origin))
   normalizeCategoryIds(resultState.categoryIds).forEach((id) => parameters.append('category', String(id)))
   if (resultState.uncategorized) parameters.set('uncategorized', 'true')
   if (resultState.itemId !== undefined) parameters.set('item', String(resultState.itemId))
@@ -315,7 +322,7 @@ export function applyVocabularyResultFilters(items: ResolvedVocabularyItemData[]
 }
 
 function matchesVocabularyResultFilters(item: ResolvedVocabularyItemData, resultState: VocabularyResultState): boolean {
-  return matchesCategoryFilter(item.categoryIds, resultState) && (resultState.itemId === undefined || item.id === resultState.itemId) &&
+  return matchesVocabularyOrigin(item.id, resultState.vocabularyOrigins) && matchesCategoryFilter(item.categoryIds, resultState) && (resultState.itemId === undefined || item.id === resultState.itemId) &&
     (resultState.cefrLevels.length === 0 || resultState.cefrLevels.includes(item.level)) &&
     (resultState.wordTypes.length === 0 || resultState.wordTypes.includes(getWordType(item))) &&
     (resultState.wordStates.length === 0 || resultState.wordStates.includes(item.wordState)) &&
@@ -496,7 +503,7 @@ function VocabularyEditForm({
     <div className="space-y-6" inert={isSaving}>
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <p className="text-sm font-semibold text-blue-700">{t('navigationVocabulary')}</p>
-        <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-950">{t('editVocabularyItem')}</h2>
+        <h2 className="mt-1 flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-950">{t('editVocabularyItem')}<VocabularyOriginBadge vocabularyItemId={item.id} /></h2>
         <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-3">
           <Metadata label={t('vocabularyItemId')} value={String(item.id)} />
           <Metadata label={t('cefrLevel')} value={item.level} />

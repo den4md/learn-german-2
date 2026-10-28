@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import type { ReactNode } from 'react'
-import { orderingDirections, orderingSources } from '../domain/constants'
-import type { OrderingDirection, OrderingSource } from '../domain/constants'
+import { allVocabularyOrigins, orderingDirections, orderingSources, vocabularyOrigins } from '../domain/constants'
+import type { OrderingDirection, OrderingSource, VocabularyOrigin } from '../domain/constants'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
 
 export function CollapsibleControls({ title, badge, defaultExpanded = false, children }: { title: string; badge?: ReactNode; defaultExpanded?: boolean; children: ReactNode }) {
@@ -29,10 +29,21 @@ export function FavouriteFilter({ selectedValues, onToggle }: { selectedValues: 
   </fieldset>
 }
 
+export function VocabularyOriginFilter({ selectedValues, onChange }: { selectedValues: VocabularyOrigin[]; onChange(values: VocabularyOrigin[]): void }) {
+  const { t } = useInterfaceLanguage()
+  return <fieldset>
+    <legend className="text-sm font-semibold text-slate-700">{t('vocabularyOrigin')}</legend>
+    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-3">{allVocabularyOrigins.map((origin) => <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700" key={origin}>
+      <input checked={selectedValues.includes(origin)} className="accent-blue-700" onChange={() => onChange(selectedValues.includes(origin) ? selectedValues.filter((value) => value !== origin) : [...selectedValues, origin])} type="checkbox" />
+      {t(origin === vocabularyOrigins.userAdded ? 'userAddedVocabulary' : 'defaultVocabulary')}
+    </label>)}</div>
+  </fieldset>
+}
+
 export function SortingOptions({ source, direction, onChange, onMoveEarlier, onMoveLater }: { source: OrderingSource; direction: OrderingDirection; onChange(direction: OrderingDirection): void; onMoveEarlier?: () => void; onMoveLater?: () => void }) {
   const { t } = useInterfaceLanguage()
   const name = useId()
-  const directions = source === orderingSources.favouriteStatus || source === orderingSources.lastUpdated
+  const directions = source === orderingSources.favouriteStatus || source === orderingSources.lastUpdated || source === orderingSources.vocabularyOrigin
     ? [orderingDirections.none, orderingDirections.descending, orderingDirections.ascending] as const
     : [orderingDirections.none, orderingDirections.ascending, orderingDirections.descending] as const
   return <fieldset className="min-w-0 rounded-xl border border-slate-200 px-4 pb-4">
@@ -52,11 +63,12 @@ export function SortingOptions({ source, direction, onChange, onMoveEarlier, onM
   </fieldset>
 }
 
-const sourceMessageKeys = { [orderingSources.cefrLevel]: 'cefrLevels', [orderingSources.wordType]: 'wordTypes', [orderingSources.vocabularyItem]: 'germanTranslation', [orderingSources.favouriteStatus]: 'favouriteStatus', [orderingSources.lastUpdated]: 'lastUpdated' } as const
+const sourceMessageKeys = { [orderingSources.cefrLevel]: 'cefrLevels', [orderingSources.wordType]: 'wordTypes', [orderingSources.vocabularyItem]: 'germanTranslation', [orderingSources.favouriteStatus]: 'favouriteStatus', [orderingSources.lastUpdated]: 'lastUpdated', [orderingSources.vocabularyOrigin]: 'vocabularyOrigin' } as const
 const directionMessageKeys = {
   [orderingSources.cefrLevel]: { [orderingDirections.ascending]: 'ascendingCefrLevels', [orderingDirections.descending]: 'descendingCefrLevels' },
   [orderingSources.wordType]: { [orderingDirections.ascending]: 'adjectivesFirst', [orderingDirections.descending]: 'verbsFirst' },
   [orderingSources.vocabularyItem]: { [orderingDirections.ascending]: 'ascendingAlphabetically', [orderingDirections.descending]: 'descendingAlphabetically' },
   [orderingSources.favouriteStatus]: { [orderingDirections.ascending]: 'nonFavouritesFirst', [orderingDirections.descending]: 'favouritesFirst' },
   [orderingSources.lastUpdated]: { [orderingDirections.ascending]: 'oldestFirst', [orderingDirections.descending]: 'newestFirst' },
+  [orderingSources.vocabularyOrigin]: { [orderingDirections.ascending]: 'defaultVocabularyFirst', [orderingDirections.descending]: 'userAddedVocabularyFirst' },
 } as const

@@ -3,6 +3,7 @@ import type { VocabularyItemId } from '../domain/identifiers'
 import type { LearningData } from '../domain/learning-data'
 import type { SessionSettingsData, SessionType } from '../domain/session'
 import { getWordType, resolveVocabularyItems } from '../domain/vocabulary'
+import { matchesVocabularyOrigin } from '../domain/vocabulary-origin'
 import type { DefaultVocabularySet } from '../domain/vocabulary'
 
 import { compareVocabularyItems } from '../domain/vocabulary-sorting'
@@ -27,6 +28,7 @@ export function selectSessionVocabularyItemIds(
   )
 
   const matchingVocabularyItems = vocabularyItems
+    .filter((item) => matchesVocabularyOrigin(item.id, settings.vocabularyOrigins))
     .filter((item) => matchesCategoryFilter(item.toData().categoryIds, settings))
     .filter((vocabularyItem) => vocabularyItem.wordState === requiredWordState)
     .filter((vocabularyItem) => settings.cefrLevels.length === 0 || settings.cefrLevels.includes(vocabularyItem.toData().level))

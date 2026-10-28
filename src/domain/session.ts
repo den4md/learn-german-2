@@ -2,6 +2,7 @@ import type { SessionId, VocabularyItemId } from './identifiers'
 import { normalizeCategoryIds } from './categories'
 import type { CategoryFilter } from './categories'
 import type { CefrLevel, LearningStatisticsData, WordState, WordType } from './vocabulary'
+import { normalizeVocabularyOrigins } from './vocabulary-origin'
 import {
   allCefrLevels,
   allNounGermanSideHeaderFields,
@@ -27,6 +28,7 @@ import type {
   SessionType,
   SessionEndReason,
   VerbGermanSideHeaderField,
+  VocabularyOrigin,
 } from './constants'
 
 export type {
@@ -49,6 +51,7 @@ export interface OrderingSourceData {
 }
 
 export interface SessionSettingsData extends CategoryFilter {
+  vocabularyOrigins?: VocabularyOrigin[]
   cefrLevels: CefrLevel[]
   wordTypes: WordType[]
   favouriteStatusFilter: FavouriteStatusFilter
@@ -124,6 +127,7 @@ export class SessionSettings {
         { source: orderingSources.vocabularyItem, direction: orderingDirections.ascending },
         { source: orderingSources.favouriteStatus, direction: orderingDirections.none },
         { source: orderingSources.lastUpdated, direction: orderingDirections.none },
+        { source: orderingSources.vocabularyOrigin, direction: orderingDirections.none },
       ],
       firstCardSide: cardSides.german,
       nounGermanSideHeaderFields: [...allNounGermanSideHeaderFields],
@@ -502,6 +506,7 @@ function assertSelfAssessmentMatchesSessionType(
 function copySessionSettingsData(data: SessionSettingsData): SessionSettingsData {
   return {
     ...data,
+    vocabularyOrigins: normalizeVocabularyOrigins(data.vocabularyOrigins),
     categoryIds: normalizeCategoryIds(data.categoryIds),
     uncategorized: data.uncategorized === true,
     cefrLevels: [...data.cefrLevels],

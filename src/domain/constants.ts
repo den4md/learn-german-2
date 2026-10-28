@@ -101,12 +101,21 @@ export const favouriteStatusFilters = {
 export type FavouriteStatusFilter =
   (typeof favouriteStatusFilters)[keyof typeof favouriteStatusFilters]
 
+export const vocabularyOrigins = {
+  default: 'default',
+  userAdded: 'user-added',
+} as const
+
+export type VocabularyOrigin = (typeof vocabularyOrigins)[keyof typeof vocabularyOrigins]
+export const allVocabularyOrigins = [vocabularyOrigins.default, vocabularyOrigins.userAdded] as const
+
 export const orderingSources = {
   cefrLevel: 'cefr-level',
   wordType: 'word-type',
   vocabularyItem: 'vocabulary-item',
   favouriteStatus: 'favourite-status',
   lastUpdated: 'last-updated',
+  vocabularyOrigin: 'vocabulary-origin',
 } as const
 
 export type OrderingSource = (typeof orderingSources)[keyof typeof orderingSources]

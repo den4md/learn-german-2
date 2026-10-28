@@ -11,6 +11,7 @@ import { useInterfaceLanguage } from '../i18n/interface-language-context'
 import { GermanTextFields } from './vocabulary-view'
 import { PronunciationButton, usePronunciation } from '../components/pronunciation'
 import { CategoryChoices, CategoryTags } from '../components/categories'
+import { VocabularyOriginBadge } from '../components/vocabulary-origin-badge'
 import type { CategoryId } from '../domain/categories'
 
 interface VocabularyCreateViewProps {
@@ -105,7 +106,7 @@ export function VocabularyCreateView({ learningData, onBack, onAddVocabularyItem
             <p className="font-semibold text-amber-950">{t('duplicateWordWarning')}</p>
             <p className="mt-1 text-sm leading-6 text-amber-900">{t('duplicateWordDescription')}</p>
             <ul className="mt-3 divide-y divide-amber-200">
-              {duplicates.map((duplicate) => <li className="flex flex-wrap items-center justify-between gap-3 py-3" key={duplicate.id}><div className="min-w-0"><p className="break-words font-semibold text-slate-950">{getHeadword(duplicate)} <span className="text-sm font-normal text-slate-600">{duplicate.level}, {t(wordTypeMessageKeys[getWordType(duplicate)])}</span></p><p className="mt-1 break-words text-sm text-slate-700">{duplicate.translations.join(', ')}</p><CategoryTags ids={duplicate.categoryIds} /></div><button className={buttonClassName} onClick={() => onEditVocabularyItem(duplicate.id)} type="button">{t('editExistingWord')}</button></li>)}
+              {duplicates.map((duplicate) => <li className="flex flex-wrap items-center justify-between gap-3 py-3" key={duplicate.id}><div className="min-w-0"><p className="break-words font-semibold text-slate-950">{getHeadword(duplicate)} <VocabularyOriginBadge vocabularyItemId={duplicate.id} /> <span className="text-sm font-normal text-slate-600">{duplicate.level}, {t(wordTypeMessageKeys[getWordType(duplicate)])}</span></p><p className="mt-1 break-words text-sm text-slate-700">{duplicate.translations.join(', ')}</p><CategoryTags ids={duplicate.categoryIds} /></div><button className={buttonClassName} onClick={() => onEditVocabularyItem(duplicate.id)} type="button">{t('editExistingWord')}</button></li>)}
             </ul>
           </div> : null}
           {defaultVocabularySet === undefined && !hasLoadError ? <p className="mt-4 text-sm text-slate-600" role="status">{t('loadingVocabulary')}</p> : null}

@@ -66,6 +66,14 @@ _Avoid_: saved filter, predicate selection
 The curated set of German vocabulary items shipped with the app.
 _Avoid_: hard-coded words, master list
 
+**Vocabulary origin**:
+Whether a Vocabulary item belongs to the Default vocabulary set or was added by the user. Personal edits to a Default vocabulary item preserve its origin; user-added items carry an Added by me marker.
+_Avoid_: Favourite status, edited by me, creation date
+
+**Vocabulary-origin filter**:
+A Vocabulary or Session-settings criterion selecting Default vocabulary items, User-added vocabulary items, or both. Selecting neither or both leaves origin unrestricted; it combines with other criteria using AND.
+_Avoid_: date-added filter, personal-text filter
+
 **Vocabulary item ID**:
 The stable integer identifier assigned by the app to a Vocabulary item. A Default vocabulary item has a positive ID that it keeps in later Default-vocabulary-set releases. A User-added vocabulary item has a negative ID and keeps it through local and cloud copying.
 _Avoid_: source ID, MongoDB ID
@@ -83,11 +91,11 @@ The filter that selects all vocabulary items, favourites only, or non-favourites
 _Avoid_: favourite ordering
 
 **Vocabulary filter**:
-A temporary criterion used only to browse Vocabulary items. A user may filter by search text, CEFR level, Word type, Word state, Favourite status, or Categories. Multiple selected values in one criterion match any selected value, while different criteria narrow the same result set. Selecting no values or all values leaves the fixed-choice criteria unrestricted; the Category filter retains its literal choices. A Vocabulary filter is neither a Preference nor a Session setting.
+A temporary criterion used only to browse Vocabulary items. A user may filter by search text, CEFR level, Word type, Word state, Favourite status, Categories, or Vocabulary origin. Multiple selected values in one criterion match any selected value, while different criteria narrow the same result set. Selecting no values or all values leaves the fixed-choice criteria unrestricted; the Category filter retains its literal choices. A Vocabulary filter is neither a Preference nor a Session setting.
 _Avoid_: session filter, saved filter
 
 **Vocabulary sorting**:
-A temporary, prioritised order for Vocabulary results. It uses CEFR level, Word type, German translation, Favourite status, and Last updated as criteria; each criterion may have no sorting or one of two directions. German translation sorts the German headword alphabetically. Word type sorts adjective, noun, verb or the reverse. With no active criterion, results retain their imported Default-vocabulary-set order. Vocabulary sorting does not shuffle results.
+A temporary, prioritised order for Vocabulary results. It uses CEFR level, Word type, German translation, Favourite status, Vocabulary origin, and Last updated as criteria; each criterion may have no sorting or one of two directions. German translation sorts alphabetically, ignoring a noun’s initial German article while retaining it in display and pronunciation. Vocabulary origin can put Default or User-added vocabulary items first. Word type sorts adjective, noun, verb or the reverse. With no active criterion, results retain their imported Default-vocabulary-set order. Vocabulary sorting does not shuffle results.
 _Avoid_: Vocabulary ordering, Session sorting, sort preset
 
 **Last updated**:
@@ -237,7 +245,7 @@ A Session that presents Known Vocabulary items for continued recall.
 _Avoid_: review mode
 
 **Session settings**:
-The user's choices for one Session: CEFR-level, Word-type, Favourite-status, and Category filters; Sorting criteria; Item limit; and the card side shown first. Selecting no values or all values in a fixed-choice checkbox filter leaves that criterion unrestricted; the Category filter retains its literal choices. All available German-side grammar fields are displayed.
+The user's choices for one Session: CEFR-level, Word-type, Favourite-status, Category, and Vocabulary-origin filters; Sorting criteria; Item limit; and the card side shown first. Selecting no values or all values in a fixed-choice checkbox filter leaves that criterion unrestricted; the Category filter retains its literal choices. All available German-side grammar fields are displayed.
 _Avoid_: global preferences, session type
 
 **Item limit**:
@@ -253,7 +261,7 @@ The Limited session's final review window before applying Session outcomes, cont
 _Avoid_: persisted deadline, undo window
 
 **Sorting criterion**:
-One criterion that sorts Session entries, selected from CEFR level, Word type, German translation, Favourite status, and Last updated. The user sets the priority of the criteria and sets each to no sorting or one of two directions. If every criterion has no sorting, the app shuffles all matching items. An Unlimited session reapplies its Sorting criteria when it selects a Candidate page; shuffle randomizes each new page, while a selected page keeps its order. The default is CEFR level A1 to C1, then German translation A to Z, with all other criteria inactive.
+One criterion that sorts Session entries, selected from CEFR level, Word type, German translation, Favourite status, Vocabulary origin, and Last updated. The user sets the priority of the criteria and sets each to no sorting or one of two directions. If every criterion has no sorting, the app shuffles all matching items. An Unlimited session reapplies its Sorting criteria when it selects a Candidate page; shuffle randomizes each new page, while a selected page keeps its order. The default is CEFR level A1 to C1, then German translation A to Z, with all other criteria inactive.
 _Avoid_: Ordering source, sort preset
 
 **Candidate page**:

@@ -10,7 +10,7 @@ import { useDefaultVocabularySet } from '../default-vocabulary-set/use-default-v
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
 import { selectSessionVocabularyItemIds } from '../app/select-session-vocabulary-item-ids'
 
-import { CollapsibleControls, FavouriteFilter, SortingOptions } from '../components/browse-controls'
+import { CollapsibleControls, FavouriteFilter, SortingOptions, VocabularyOriginFilter } from '../components/browse-controls'
 import { CategoryFilterControls } from '../components/categories'
 
 interface SessionSetupViewProps {
@@ -122,6 +122,7 @@ export function SessionSetupView({ learningData, onBack, onSessionStarted }: Ses
             <CheckboxGroup label={t('wordTypes')} labels={{ [wordTypes.noun]: t('noun'), [wordTypes.adjective]: t('adjective'), [wordTypes.verb]: t('verb') }} values={allWordTypes} selectedValues={settings.wordTypes} onToggle={toggleWordType} />
           </div>
           <FavouriteFilter selectedValues={favourites} onToggle={toggleFavourite} />
+          <VocabularyOriginFilter selectedValues={settings.vocabularyOrigins ?? []} onChange={(vocabularyOrigins) => setSettings({ ...settings, vocabularyOrigins })} />
           <CategoryFilterControls categories={learningData.categories} value={settings} onChange={(value) => setSettings({ ...settings, ...value })} />
         </CollapsibleControls>
 
