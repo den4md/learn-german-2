@@ -1,13 +1,14 @@
 import { LanguageSelector } from '../components/language-selector'
 import type { ReactNode } from 'react'
 import { VisualStylePicker } from '../components/visual-style-picker'
+import { AppearanceSettings } from '../components/appearance-settings'
 import type { VisualStyle } from '../domain/preferences'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
 import { useAppPopup } from '../components/app-popup'
 import { learningScoreThresholds, pronunciationRateValues, sessionFinishDelays } from '../domain/preferences'
 import type { Preferences, PronunciationRates, SessionFinishDelaySeconds } from '../domain/preferences'
 
-export function SettingsView({ offlinePanel, onChangeVisualStyle, syncPanel, onClearData, preferences, onChangeSessionFinishDelay, onChangeLearningScoreThreshold, onChangePronunciationRates }: { offlinePanel?: ReactNode; onChangeVisualStyle?(style: VisualStyle): void; syncPanel?: ReactNode; onClearData(): void; preferences: Preferences; onChangeSessionFinishDelay(seconds: SessionFinishDelaySeconds): void; onChangeLearningScoreThreshold(threshold: number): void; onChangePronunciationRates(rates: PronunciationRates): void }) {
+export function SettingsView({ offlinePanel, onChangeVisualStyle, onChangeAppearance, syncPanel, onClearData, preferences, onChangeSessionFinishDelay, onChangeLearningScoreThreshold, onChangePronunciationRates }: { offlinePanel?: ReactNode; onChangeVisualStyle?(style: VisualStyle): void; onChangeAppearance?(preferences: Preferences): void; syncPanel?: ReactNode; onClearData(): void; preferences: Preferences; onChangeSessionFinishDelay(seconds: SessionFinishDelaySeconds): void; onChangeLearningScoreThreshold(threshold: number): void; onChangePronunciationRates(rates: PronunciationRates): void }) {
   const { t } = useInterfaceLanguage()
   const { confirmAction } = useAppPopup()
   const rates = preferences.pronunciationRates
@@ -17,6 +18,7 @@ export function SettingsView({ offlinePanel, onChangeVisualStyle, syncPanel, onC
       <h2 className="text-2xl font-bold tracking-tight text-slate-950">{t('settings')}</h2>
       <div className="mt-8 border-t border-slate-100 pt-6"><LanguageSelector /></div>
       {onChangeVisualStyle ? <VisualStylePicker value={preferences.visualStyle} onChange={onChangeVisualStyle} /> : null}
+      {onChangeAppearance ? <AppearanceSettings preferences={preferences} onChange={onChangeAppearance} /> : null}
       {syncPanel}
       {offlinePanel}
       <fieldset className="mt-8 border-t border-slate-100 pt-6">

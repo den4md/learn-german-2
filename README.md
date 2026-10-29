@@ -66,3 +66,5 @@ Pronunciation checks are in `scripts/verify-pronunciation.ts`. With the dev serv
 No license has been selected yet.
 
 The speaker icon is from Radix Icons, Copyright (c) 2022 WorkOS, under the [MIT license](public/radix-icons-LICENSE.txt). Its license is included in production builds.
+
+Appearance settings independently combine Study or Playful with Light, Dark or System. System follows device changes. Optional achievements on Progression show current milestones from existing correct-assessment statistics and valid study days, without changing learning rules. They are disabled by default.

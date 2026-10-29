@@ -32,6 +32,7 @@ import { GoogleDriveAccess } from './google-drive-access'
 import { GoogleSyncChoices, GoogleSyncPanel } from '../components/google-sync'
 import { PwaCoordinator } from './pwa'
 import { OfflineAppNotice, OfflineAppPanel } from '../components/offline-app'
+import { useColourScheme } from '../components/appearance-settings'
 
 export function App() {
   const { confirmAction, showError, isPopupOpen } = useAppPopup()
@@ -61,6 +62,7 @@ export function App() {
   const discardChangesMessage = messages[learningData.preferences.interfaceLanguage].discardVocabularyChanges
   const labels = messages[learningData.preferences.interfaceLanguage]
   const visualStyle = learningData.preferences.visualStyle
+  useColourScheme(learningData.preferences.colourScheme)
   useLayoutEffect(() => {
     const previous = document.documentElement.dataset.visualStyle
     document.documentElement.dataset.visualStyle = visualStyle
@@ -377,7 +379,7 @@ export function App() {
           ) : route === '/session/new' ? (
             <SessionSetupView learningData={learningData} onBack={() => navigate('/progression')} onSessionStarted={startSession} />
           ) : route === '/settings' ? (
-            <SettingsView offlinePanel={<OfflineAppPanel state={pwaState} pwa={pwa} />} onChangeVisualStyle={(style) => saveLearningData(learningData.withPreferences(learningData.preferences.withVisualStyle(style)))} syncPanel={<GoogleSyncPanel state={syncState} sync={dataDocumentStore} access={googleAccess} configured={Boolean(googleClientId)} allowReplacement={() => navigation.allowNavigation()} onClearBoth={() => dataDocumentStore.clearBoth(createEmptyDataDocument(dataDocument.documentId, new Date().toISOString()))} />} onChangePronunciationRates={(rates) => saveLearningData(learningData.withPreferences(learningData.preferences.withPronunciationRates(rates)))} onClearData={clearData} preferences={learningData.preferences} onChangeSessionFinishDelay={(seconds) => saveLearningData(learningData.withPreferences(learningData.preferences.withSessionFinishDelaySeconds(seconds)))} onChangeLearningScoreThreshold={(threshold) => saveLearningData(learningData.withPreferences(learningData.preferences.withLearningScoreThreshold(threshold)))} />
+            <SettingsView onChangeAppearance={(preferences) => saveLearningData(learningData.withPreferences(preferences))} offlinePanel={<OfflineAppPanel state={pwaState} pwa={pwa} />} onChangeVisualStyle={(style) => saveLearningData(learningData.withPreferences(learningData.preferences.withVisualStyle(style)))} syncPanel={<GoogleSyncPanel state={syncState} sync={dataDocumentStore} access={googleAccess} configured={Boolean(googleClientId)} allowReplacement={() => navigation.allowNavigation()} onClearBoth={() => dataDocumentStore.clearBoth(createEmptyDataDocument(dataDocument.documentId, new Date().toISOString()))} />} onChangePronunciationRates={(rates) => saveLearningData(learningData.withPreferences(learningData.preferences.withPronunciationRates(rates)))} onClearData={clearData} preferences={learningData.preferences} onChangeSessionFinishDelay={(seconds) => saveLearningData(learningData.withPreferences(learningData.preferences.withSessionFinishDelaySeconds(seconds)))} onChangeLearningScoreThreshold={(threshold) => saveLearningData(learningData.withPreferences(learningData.preferences.withLearningScoreThreshold(threshold)))} />
           ) : (
             <ActiveSessionView
               finishingCountdown={finishingCountdown}

@@ -12,8 +12,12 @@ export interface PronunciationRates { normal: number; slow: number }
 export const defaultPronunciationRates: PronunciationRates = { normal: 1, slow: 0.8 }
 export const visualStyles = ['study', 'playful'] as const
 export type VisualStyle = typeof visualStyles[number]
+export const colourSchemes = ['light', 'dark', 'system'] as const
+export type ColourScheme = typeof colourSchemes[number]
 
 export interface PreferencesData {
+  colourScheme?: ColourScheme
+  showAchievements?: boolean
   visualStyle?: VisualStyle
   interfaceLanguage: InterfaceLanguage
   sessionFinishDelaySeconds?: SessionFinishDelaySeconds
@@ -43,6 +47,19 @@ export class Preferences {
   }
 
   get visualStyle(): VisualStyle { return visualStyles.includes(this.data.visualStyle as VisualStyle) ? this.data.visualStyle! : 'study' }
+
+  get colourScheme(): ColourScheme { return colourSchemes.includes(this.data.colourScheme as ColourScheme) ? this.data.colourScheme! : 'system' }
+
+  withColourScheme(colourScheme: ColourScheme): Preferences {
+    if (!colourSchemes.includes(colourScheme)) throw new Error('Choose a supported colour scheme.')
+    return new Preferences({ ...this.data, colourScheme })
+  }
+
+  get showAchievements(): boolean { return this.data.showAchievements === true }
+
+  withAchievements(showAchievements: boolean): Preferences {
+    return new Preferences({ ...this.data, showAchievements })
+  }
 
   withVisualStyle(visualStyle: VisualStyle): Preferences {
     if (!visualStyles.includes(visualStyle)) throw new Error('Choose a supported visual style.')

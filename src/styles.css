@@ -7,6 +7,8 @@
 /* Study: green ink, white pages, generous reading space. The same semantic
    utilities also style popup portals, forms and error/recovery screens. */
 :root {
+  color-scheme: light;
+  --app-surface: #ffffff;
   --color-slate-50: #f2f6f4;
   --color-slate-100: #e7eeea;
   --color-slate-200: #d2ded7;
@@ -30,6 +32,73 @@
   --app-font: "Segoe UI", system-ui, sans-serif;
   --word-font: Georgia, "Times New Roman", serif;
 }
+
+/* Keep surface and ink separate: white primary-button labels stay white. */
+:root[data-colour-scheme="dark"] {
+  color-scheme: dark;
+  --app-surface: #19261f;
+  --color-slate-50: #101b15;
+  --color-slate-100: #23372b;
+  --color-slate-200: #354e40;
+  --color-slate-300: #678674;
+  --color-slate-400: #88a493;
+  --color-slate-500: #a1b9ab;
+  --color-slate-600: #b4cbbb;
+  --color-slate-700: #cce0d3;
+  --color-slate-800: #d8e9df;
+  --color-slate-900: #e4f0e9;
+  --color-slate-950: #eef6f1;
+  --color-blue-50: #193d2d;
+  --color-blue-100: #244f3c;
+  --color-blue-200: #397255;
+  --color-blue-300: #93d7b2;
+  --color-red-50: #3d2026;
+  --color-red-100: #4b252d;
+  --color-red-200: #77414d;
+  --color-red-300: #b56a78;
+  --color-red-700: #ffadb7;
+  --color-red-800: #ffc2ca;
+  --color-amber-50: #342b16;
+  --color-amber-100: #46391b;
+  --color-amber-300: #ae914e;
+  --color-amber-800: #f3d28d;
+  --color-amber-900: #ffe0a2;
+}
+
+:root[data-visual-style="playful"][data-colour-scheme="dark"] {
+  --app-surface: #19263c;
+  --color-slate-50: #101a2b;
+  --color-slate-100: #23344e;
+  --color-slate-200: #354b6c;
+  --color-slate-300: #637fa6;
+  --color-slate-400: #8aa2c5;
+  --color-slate-500: #a4b9d9;
+  --color-slate-600: #b9cbe5;
+  --color-slate-700: #ccdcf2;
+  --color-slate-800: #dce6f6;
+  --color-slate-900: #e7eefb;
+  --color-slate-950: #f1f5fe;
+  --color-blue-50: #203456;
+  --color-blue-100: #2b426a;
+  --color-blue-200: #466594;
+  --color-blue-300: #a9c6ff;
+}
+
+/* Unlayered overrides apply equally to popup portals and normal views. */
+.bg-white { background-color: var(--app-surface); }
+[data-colour-scheme="dark"] .text-blue-700 { color: var(--color-blue-300); }
+[data-colour-scheme="dark"] .text-blue-900 { color: #d2e2ff; }
+[data-colour-scheme="dark"] .text-amber-950 { color: #ffe0a2; }
+[data-colour-scheme="dark"] .bg-slate-950 { color: #101b15; }
+[data-colour-scheme="dark"] :is(.bg-slate-950\/30, .bg-slate-950\/40) { background-color: rgb(0 0 0 / 60%); }
+[data-colour-scheme="dark"] :is(button, a, input, select, summary):focus-visible { outline-color: var(--color-blue-300); }
+[data-colour-scheme="dark"][data-visual-style="playful"] .study-overview { background: var(--app-surface); }
+[data-colour-scheme="dark"] [data-accent="excluded"] { --assessment-color: #d6dce0; --assessment-tint: #283438; --assessment-border: #7c898e; }
+[data-colour-scheme="dark"] [data-accent="unknown"] { --assessment-color: #ffadb7; --assessment-tint: #3d2026; --assessment-border: #b56a78; }
+[data-colour-scheme="dark"] [data-accent="learning"] { --assessment-color: #8fe0ad; --assessment-tint: #173b28; --assessment-border: #4c9365; }
+[data-colour-scheme="dark"] [data-accent="known"] { --assessment-color: #a9c6ff; --assessment-tint: #203456; --assessment-border: #638ac2; }
+[data-colour-scheme="dark"] .assessment-button:is(:enabled:active, [data-selected="true"]) { color: #101b15; }
+.achievement[data-earned="true"] { border-inline-start: 4px solid var(--color-blue-300); background: var(--color-blue-50); }
 
 :root[data-visual-style="playful"] {
   --color-slate-50: #eef5ff;

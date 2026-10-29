@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Appearance checks</title>
+<body><pre id="result">Running…</pre><main id="preview"></main>
+<script type="module">
+import { act, createElement as h } from 'react'
+import { createRoot } from 'react-dom/client'
+import { useColourScheme } from '../src/components/appearance-settings'
+import '../src/styles.css'
+globalThis.IS_REACT_ACT_ENVIRONMENT = true
+const assert = (value, message) => { if (!value) throw new Error(message) }
+const listeners = new Set(), original = window.matchMedia
+const media = { matches: false, addEventListener: (_, cb) => listeners.add(cb), removeEventListener: (_, cb) => listeners.delete(cb) }
+window.matchMedia = () => media
+function Harness({ value }) { useColourScheme(value); return h('p', null, 'System scheme follows device changes') }
+const root = createRoot(document.getElementById('preview'))
+try {
+ await act(() => root.render(h(Harness, { value: 'system' })))
+ assert(document.documentElement.dataset.colourScheme === 'light', 'Initial system scheme')
+ await act(() => { media.matches = true; listeners.forEach(cb => cb()) })
+ assert(document.documentElement.dataset.colourScheme === 'dark', 'Live system change')
+ await act(() => root.render(h(Harness, { value: 'light' })))
+ await act(() => { media.matches = true; listeners.forEach(cb => cb()) })
+ assert(document.documentElement.dataset.colourScheme === 'light', 'Explicit scheme ignores system')
+ await act(() => root.unmount())
+ assert(listeners.size === 0, 'Listener cleanup')
+ document.getElementById('result').textContent = 'PASS: system follows live media changes; explicit choice wins; unmount removes listeners'
+} catch (error) { document.getElementById('result').textContent = 'FAIL: ' + error.stack; throw error }
+finally { window.matchMedia = original }
+</script></body></html>

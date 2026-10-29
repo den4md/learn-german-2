@@ -13,7 +13,7 @@ The user's Preferences, Vocabulary learning records, User-added vocabulary items
 _Avoid_: account data
 
 **Preferences**:
-The user's saved choices outside an individual Session, including Visual style, Interface language, Learning-score threshold, Pronunciation speeds, and the Limited-session finishing delay of zero, two, five, or ten seconds, with five as the default. The finishing delay stores a duration; elapsed countdown time is not part of Learning data.
+The user's saved choices outside an individual Session, including Visual style, Colour scheme, optional Achievements, Interface language, Learning-score threshold, Pronunciation speeds, and the Limited-session finishing delay of zero, two, five, or ten seconds, with five as the default. The finishing delay stores a duration; elapsed countdown time is not part of Learning data.
 _Avoid_: session settings, profile
 
 **Local copy**:
@@ -301,7 +301,7 @@ _Avoid_: data replacement, Session outcome, dictionary progress reset
 
 
 **Visual style**:
-The saved study-focused or playful appearance of every app view, including forms and popups. Study is the default for older data. Style changes do not change learning rules, data, or assessment meanings; it is independent of a future colour-scheme choice.
+The saved study-focused or playful appearance of every app view, including forms and popups. Study is the default for older data. Style changes do not change learning rules, data, or assessment meanings; it is independent of Colour scheme and Achievements.
 _Avoid_: dark mode, exercise mode, gamification rules
 
 
@@ -330,3 +330,11 @@ _Avoid_: translation language, vocabulary language
 **Learning statistics**:
 The recorded number in a Vocabulary learning record of card shows, correct assessments, and incorrect assessments. A Session counts an item show only the first time it opens the item's card; revisiting it does not add another show. Replacing a completed entry's result replaces its earlier assessment statistic.
 _Avoid_: score, mastery percentage
+
+**Colour scheme**:
+The saved Light, Dark or System appearance, independently combined with either Visual style. System is the default and follows device changes during use. It changes no learning data beyond this Preference.
+_Avoid_: Visual style, exercise mode
+
+**Achievements**:
+Optional indicators of current learning evidence: one or one hundred correct recall assessments, and seven valid study days. Disabled by default, derived from existing statistics and valid days, including older data, and corrected when the underlying evidence changes. They grant no score, Word-state changes or streak protection.
+_Avoid_: permanent reward, mastery evidence
