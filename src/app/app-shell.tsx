@@ -38,6 +38,7 @@ export function AppShell({ children, dailyStreakHistory, hasActiveSession, isAct
               <DailyStreak dailyStreakHistory={dailyStreakHistory} />
             </div>
             <p className="mt-1 text-sm font-medium text-blue-700">Made by <a className="underline decoration-blue-300 underline-offset-2 focus:outline-none focus:ring-4 focus:ring-blue-100" href="https://github.com/den4md">@den4md</a> and Codex</p>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">{t('appDescription')}</p>
           </div>
           <PopupMenu menuAriaLabel={t('navigation')} menuClassName="absolute right-0 z-10 mt-2 grid w-60 gap-1 rounded-xl border border-slate-200 bg-white p-2 shadow-lg shadow-slate-300/40" triggerAriaLabel={t('openNavigation')} triggerClassName="flex rounded-lg border border-slate-300 bg-white px-3 py-2 text-xl font-bold leading-none text-slate-700 active:translate-y-px focus:outline-none focus:ring-4 focus:ring-blue-100" triggerContent={<span aria-hidden="true">≣</span>}>
             {(onSelect) => <nav aria-label={t('navigation')}>
@@ -62,10 +63,12 @@ export function AppShell({ children, dailyStreakHistory, hasActiveSession, isAct
 }
 
 export function AppFooter() {
+  const { t } = useInterfaceLanguage()
   return (
     <footer className="mt-auto border-t border-slate-200 bg-white">
       <div className="mx-auto w-full max-w-6xl px-6 py-4 text-sm text-slate-500 sm:px-10">
         Version {appVersion}<a className="ml-4 underline underline-offset-4" href={`${import.meta.env.BASE_URL}vocabulary-sources.txt`} target="_blank" rel="noreferrer">Netzverb vocabulary · CC BY-SA 4.0</a>
+        <a className="ml-4 underline underline-offset-4" href={`${import.meta.env.BASE_URL}privacy.html`} target="_blank" rel="noreferrer">{t('privacyPolicy')}</a>
       </div>
     </footer>
   )

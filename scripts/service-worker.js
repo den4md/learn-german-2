@@ -4,7 +4,11 @@ const assetUrls = new Set(config.assets.map(asset => new URL(asset.path, self.lo
 const indexUrl = new URL(`${config.base}index.html`, self.location.origin).href;
 
 async function windows() {
-  return (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).filter(client => new URL(client.url).origin === self.location.origin && new URL(client.url).pathname.startsWith(config.base));
+  return (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).filter(client => {
+    const url = new URL(client.url);
+    const resource = new URL(url.pathname, self.location.origin).href;
+    return url.origin === self.location.origin && url.pathname.startsWith(config.base) && (!assetUrls.has(resource) || resource === indexUrl);
+  });
 }
 async function broadcast(message) {
   for (const client of await windows()) client.postMessage({ ...message, version: config.version, cacheName: config.cacheName });
@@ -55,7 +59,8 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(config.base)) return;
-  const resource = request.mode === 'navigate' ? indexUrl : new URL(url.pathname, self.location.origin).href;
+  const requestedResource = new URL(url.pathname, self.location.origin).href;
+  const resource = request.mode === 'navigate' && !assetUrls.has(requestedResource) ? indexUrl : requestedResource;
   if (request.mode !== 'navigate' && !assetUrls.has(resource)) return;
   event.respondWith((async () => {
     const cached = await (await caches.open(config.cacheName)).match(resource);

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="How Learn German stores learning data locally and uses optional Google Drive sync.">
+    <meta name="referrer" content="no-referrer">
+    <title>Privacy policy | Learn German</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.7; background: #f8fafc; color: #0f172a; }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      main { max-width: 52rem; margin: 2rem auto; padding: 2rem; border: 1px solid #cbd5e1; border-radius: 1rem; background: #fff; }
+      h1, h2 { line-height: 1.3; }
+      h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); margin-bottom: 0.5rem; }
+      h2 { font-size: 1.25rem; margin-top: 2rem; }
+      a { color: #1d4ed8; text-underline-offset: 0.2em; }
+      a:focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }
+      code { overflow-wrap: anywhere; }
+      li + li { margin-top: 0.5rem; }
+      .updated { color: #475569; }
+      footer { margin-top: 2rem; border-top: 1px solid #cbd5e1; padding-top: 1rem; }
+      @media (max-width: 36rem) { main { margin: 0; padding: 1.25rem; border: 0; border-radius: 0; } }
+      @media (prefers-color-scheme: dark) {
+        :root { background: #0f172a; color: #f1f5f9; }
+        main { background: #1e293b; border-color: #64748b; }
+        a { color: #93c5fd; }
+        .updated { color: #cbd5e1; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Main navigation"><a href="./">Back to Learn German</a></nav>
+      <h1>Learn German privacy policy</h1>
+      <p class="updated">Last updated: <time datetime="2026-10-29">29 October 2026</time></p>
+      <p>Learn German is a browser app for practising German vocabulary with flashcards, typing and multiple-choice exercises. You can use it without an app account or Google connection.</p>
+
+      <h2 id="contact">Maintainer and contact</h2>
+      <p>Learn German is maintained by Denis, <a href="https://github.com/den4md">@den4md on GitHub</a>. For questions about this app or its data handling, see the maintainer's GitHub profile or <a href="https://github.com/den4md/learn-german-2/issues">open an issue in the project repository</a>. GitHub issues are public: do not post your learning data, access tokens or other private information there.</p>
+
+      <h2>Data stored in your browser</h2>
+      <p>Your learning data is saved in this browser's IndexedDB storage. It includes preferences, personal words and edits to word text, categories, learning scores and records, saved answers, active and completed sessions, and daily streak history. The built-in vocabulary is shipped with the app.</p>
+      <p>The app also stores application files and vocabulary in the browser cache for offline use. The app does not add advertising or analytics trackers, and it does not send your learning data to a server operated by the maintainer.</p>
+
+      <h2>Optional Google Drive sync</h2>
+      <p>When you choose Connect Google and grant permission, the app reads and writes a copy of your learning data in your own Google Drive. This is used to save and restore your progress and preferences across browsers and devices.</p>
+      <ul>
+        <li>The only requested Google API permission is <code>https://www.googleapis.com/auth/drive.appdata</code>. It allows access to this app's hidden application-data folder, not your ordinary Drive files.</li>
+        <li>The app stores one JSON document named <code>learn-german-data.json</code>. It contains the learning data described above, including your saved answers and personal vocabulary. The built-in vocabulary is not uploaded.</li>
+        <li>The app receives a short-lived Google access token. It stays in memory until you disconnect, it expires, or the page reloads. The app does not save access tokens in browser storage or obtain refresh tokens.</li>
+        <li>The Google authorization script loads when you open Settings in a deployment with Google sync configured, even before you connect. Uploading or downloading learning data requires your authorization.</li>
+      </ul>
+      <p>Google user data is used only to provide the app's sync and data-management features. The app does not sell that data, use it for advertising, or use it to train AI models. Learning data is not uploaded to the project's GitHub repository.</p>
+
+      <h2>Hosting and other service providers</h2>
+      <p>The public website is hosted on GitHub Pages. GitHub receives the network requests needed to deliver the site and may process technical information such as IP addresses and request details. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+      <p>Google processes requests for its authorization script, account authorization and Google Drive storage under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. The app does not add its own encryption to the JSON document stored in Drive.</p>
+      <p>If you use pronunciation playback, the selected browser or operating-system voice processes the German text being spoken. Some voices use an online service and may send that text to their provider. Availability and data handling depend on your browser, operating system and voice provider.</p>
+      <p>This privacy page itself loads no application scripts, Google scripts, external fonts or analytics.</p>
+
+      <h2>Retention, disconnection and deletion</h2>
+      <ul>
+        <li>Local learning data remains until you clear it in the app or remove the site's browser data. Your browser may also remove stored data. There is no automatic retention period.</li>
+        <li>Disconnect stops sync in this browser and removes its in-memory token. It leaves both the local and Google copies in place and does not revoke the Google account permission.</li>
+        <li>Clear data in Settings clears this browser's learning data and preferences and disconnects Google. It keeps the Google copy and the built-in vocabulary.</li>
+        <li>While connected, Clear local and Google copies replaces both copies with empty learning data after confirmation. If Google cannot be reached, the local clear still completes and the app reports the cloud error. Other devices with older copies may upload those copies again.</li>
+        <li>You can revoke access through your <a href="https://myaccount.google.com/connections">Google Account connections</a>. To remove the hidden app data, use Google Drive's Settings, Manage apps controls for Learn German. Revoking permission alone does not necessarily delete stored app data.</li>
+      </ul>
+      <p>The maintainer has no app backend for reading or recovering your local or Google copy. Sync replaces whole copies rather than merging them, so parallel edits on different devices can be overwritten.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>This page will be updated when the app's data handling changes. The date above identifies the latest revision.</p>
+      <footer><a href="./">Open Learn German</a></footer>
+    </main>
+  </body>
+</html>
