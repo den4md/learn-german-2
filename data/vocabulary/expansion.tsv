@@ -1,0 +1,294 @@
+type	level	german	russian	forms	categories
+noun	C2	die Ambivalenz	двойственность;противоречивость	Ambivalenzen	14,16
+noun	C2	die Kontingenz	случайность;необязательность существования	Kontingenzen	16
+noun	C2	die Deutungshoheit	право определять трактовку		9,12,16
+noun	C2	die Verhältnismäßigkeit	соразмерность		10,16
+noun	C2	die Unverhältnismäßigkeit	несоразмерность	Unverhältnismäßigkeiten	10,16
+noun	C2	der Ermessensspielraum	пределы усмотрения	Ermessensspielräume	7,10
+noun	C2	die Rechtsstaatlichkeit	верховенство права		9,10
+noun	C2	die Gratwanderung	хождение по тонкой грани	Gratwanderungen	14,16
+noun	C2	der Trugschluss	ошибочный вывод	Trugschlüsse	16
+noun	C2	der Fehlschluss	логическая ошибка	Fehlschlüsse	16
+noun	C2	die Prämisse	предпосылка рассуждения	Prämissen	16
+noun	C2	das Paradigma	парадигма;образец мышления	Paradigmen	11,16
+noun	C2	die Diskrepanz	расхождение;несоответствие	Diskrepanzen	16
+noun	C2	die Implikation	следствие;подразумеваемый смысл	Implikationen	16
+noun	C2	die Kausalität	причинность	Kausalitäten	11,16
+noun	C2	die Dichotomie	разделение на две противоположности	Dichotomien	16
+noun	C2	die Kohärenz	связность;согласованность	Kohärenzen	13,16
+noun	C2	die Stringenz	логическая последовательность		16
+noun	C2	die Tragweite	масштаб последствий	Tragweiten	9,16
+noun	C2	die Unwägbarkeit	непредсказуемый фактор	Unwägbarkeiten	7,16
+noun	C2	die Befindlichkeit	самочувствие;душевное состояние	Befindlichkeiten	8,14
+noun	C2	das Ressentiment	затаённая неприязнь	Ressentiments	3,14
+noun	C2	die Unzulänglichkeit	недостаточность;несовершенство	Unzulänglichkeiten	14,16
+noun	C2	die Scheinheiligkeit	лицемерие	Scheinheiligkeiten	3,14
+noun	C2	die Selbstgefälligkeit	самодовольство		14
+noun	C2	die Unvoreingenommenheit	непредвзятость		14,16
+noun	C2	die Verbindlichkeit	обязательность;финансовое обязательство	Verbindlichkeiten	7,10
+noun	C2	die Rechenschaftspflicht	обязанность отчитываться	Rechenschaftspflichten	9,10
+noun	C2	die Zweckentfremdung	использование не по назначению	Zweckentfremdungen	7,10
+noun	C2	die Instrumentalisierung	использование в своих целях	Instrumentalisierungen	9,16
+noun	C2	die Aushöhlung	выхолащивание;подрыв основ	Aushöhlungen	9,10
+noun	C2	die Verflechtung	переплетение;взаимосвязь	Verflechtungen	7,9
+noun	C2	die Zersplitterung	раздробленность	Zersplitterungen	9
+noun	C2	die Konsensfähigkeit	способность достигать согласия		3,9
+noun	C2	die Kompromissbereitschaft	готовность к компромиссу		3,9
+noun	C2	die Unabdingbarkeit	непременная необходимость		16
+noun	C2	die Unveräußerlichkeit	неотчуждаемость		10
+noun	C2	die Verjährung	истечение срока давности	Verjährungen	10
+noun	C2	die Beweislast	бремя доказывания	Beweislasten	10
+noun	C2	die Unschuldsvermutung	презумпция невиновности		10
+noun	C2	die Rechtsprechung	судебная практика		10
+noun	C2	die Rechtsverbindlichkeit	юридическая обязательность		10
+noun	C2	die Verfügungsgewalt	право распоряжения		10
+noun	C2	die Souveränität	суверенитет;уверенное владение ситуацией		9,14
+noun	C2	die Subsidiarität	субсидиарность		9,10
+noun	C2	die Nachhaltigkeitsstrategie	стратегия устойчивого развития	Nachhaltigkeitsstrategien	5,9
+noun	C2	die Ressourcenknappheit	нехватка ресурсов		5,7
+noun	C2	die Kreislaufwirtschaft	экономика замкнутого цикла		5,7
+noun	C2	die Entfremdung	отчуждение	Entfremdungen	3,14
+noun	C2	die Selbstwirksamkeit	уверенность в способности влиять на результат		8,14
+noun	C2	die Ambiguität	неоднозначность	Ambiguitäten	13,16
+noun	C2	die Nuancierung	передача смысловых оттенков	Nuancierungen	13,16
+noun	C2	die Konnotation	смысловой оттенок;коннотация	Konnotationen	13
+noun	C2	die Spitzfindigkeit	тонкость рассуждения;крючкотворство	Spitzfindigkeiten	13,16
+noun	C2	die Polemik	полемика	Polemiken	12,16
+noun	C2	die Rhetorik	риторика		13,16
+noun	C2	die Diskurshoheit	доминирование в общественной дискуссии		9,12
+noun	C2	die Deeskalation	снижение напряжённости	Deeskalationen	3,9
+noun	C2	die Verhärtung	ужесточение;затвердевание	Verhärtungen	8,9
+noun	C2	die Gratifikation	вознаграждение;премия	Gratifikationen	7
+adjective	C2	ambivalent	двойственный;противоречивый	ambivalenter;am ambivalentesten	14,16
+adjective	C2	unabdingbar	необходимый;непременный		16
+adjective	C2	unveräußerlich	неотчуждаемый		10
+adjective	C2	unverhältnismäßig	несоразмерный	unverhältnismäßiger;am unverhältnismäßigsten	10,16
+adjective	C2	stichhaltig	убедительный;обоснованный	stichhaltiger;am stichhaltigsten	16
+adjective	C2	schlüssig	логичный;убедительный	schlüssiger;am schlüssigsten	16
+adjective	C2	stringent	логически последовательный	stringenter;am stringentesten	16
+adjective	C2	kohärent	связный;согласованный	kohärenter;am kohärentesten	13,16
+adjective	C2	inhärent	внутренне присущий		16
+adjective	C2	immanent	имманентный;внутренне присущий		16
+adjective	C2	latent	скрытый;непроявленный		16
+adjective	C2	manifest	явный;очевидный	manifester;am manifestesten	16
+adjective	C2	obsolet	устаревший;вышедший из употребления		11,13
+adjective	C2	diffizil	сложный;требующий тонкого подхода	diffiziler;am diffizilsten	16
+adjective	C2	subtil	тонкий;едва уловимый	subtiler;am subtilsten	13,16
+adjective	C2	suggestiv	внушающий;оказывающий скрытое влияние	suggestiver;am suggestivsten	12,16
+adjective	C2	diskrepant	расходящийся;несогласующийся		16
+adjective	C2	prägnant	выразительный;краткий и точный	prägnanter;am prägnantesten	13
+adjective	C2	eloquent	красноречивый	eloquenter;am eloquentesten	13,14
+adjective	C2	versiert	опытный;искусный	versierter;am versiertesten	7,14
+adjective	C2	profund	глубокий;основательный	profunder;am profundesten	13,16
+adjective	C2	fundiert	обоснованный;основательный	fundierter;am fundiertesten	13,16
+adjective	C2	dezidiert	решительный;недвусмысленный	dezidierter;am dezidiertesten	14,16
+adjective	C2	differenziert	учитывающий различия;многогранный	differenzierter;am differenziertesten	16
+adjective	C2	pauschal	огульный;обобщённый	pauschaler;am pauschalsten	16
+adjective	C2	apodiktisch	безапелляционный	apodiktischer;am apodiktischsten	14,16
+adjective	C2	unverhohlen	неприкрытый	unverhohlener;am unverhohlensten	14
+adjective	C2	unverblümt	прямой;сказанный без обиняков	unverblümter;am unverblümtesten	13,14
+adjective	C2	doppelzüngig	двуличный	doppelzüngiger;am doppelzüngigsten	3,14
+adjective	C2	zwiespältig	двойственный;вызывающий противоречивые чувства	zwiespältiger;am zwiespältigsten	14
+adjective	C2	unwägbar	непредсказуемый		16
+adjective	C2	unwiderlegbar	неопровержимый		16
+adjective	C2	unhaltbar	несостоятельный;неприемлемый		16
+adjective	C2	prekär	шаткий;неблагополучный	prekärer;am prekärsten	7,9
+adjective	C2	virulent	опасно активный;злободневный	virulenter;am virulentesten	8,9
+adjective	C2	kontraproduktiv	дающий обратный результат	kontraproduktiver;am kontraproduktivsten	7,16
+adjective	C2	redundant	избыточный		11,13
+adjective	C2	kongruent	соответствующий;совпадающий		11,16
+adjective	C2	disparat	разнородный;несопоставимый		16
+adjective	C2	unprätentiös	скромный;без претензий	unprätentiöser;am unprätentiösesten	12,14
+adverb	A1	heute	сегодня		15
+adverb	A1	morgen	завтра		15
+adverb	A1	gestern	вчера		15
+adverb	A1	hier	здесь		15
+adverb	A1	dort	там		15
+adverb	A1	immer	всегда		15
+adverb	A1	oft	часто		15
+adverb	A1	manchmal	иногда		15
+adverb	A1	nie	никогда		15
+adverb	A1	bald	скоро		15
+adverb	A2	deshalb	поэтому		16
+adverb	A2	trotzdem	несмотря на это		16
+adverb	B1	allerdings	однако;правда		16
+adverb	B1	überhaupt	вообще		16
+adverb	B2	nichtsdestotrotz	тем не менее		16
+adverb	C1	gleichwohl	тем не менее		16
+adverb	C1	mithin	следовательно		16
+adverb	C2	mitnichten	отнюдь нет		16
+adverb	C2	schlechterdings	попросту;совершенно		16
+adverb	C2	schlichtweg	попросту;прямо-таки		16
+adverb	C2	nichtsdestoweniger	тем не менее		16
+adverb	C2	hingegen	напротив;тогда как		16
+adverb	C2	indessen	между тем;однако		16
+adverb	C2	womöglich	возможно		16
+preposition	A1	mit	с	Dat.	1
+preposition	A1	ohne	без	Akk.	1
+preposition	A1	für	для;за	Akk.	1
+preposition	A1	gegen	против;около	Akk.	1
+preposition	A1	aus	из	Dat.	15
+preposition	A1	bei	у;при	Dat.	15
+preposition	A1	zu	к	Dat.	15
+preposition	A1	von	от;из	Dat.	15
+preposition	A2	wegen	из-за	Gen.;umgangssprachlich auch Dat.	16
+preposition	B1	trotz	несмотря на	Gen.	16
+preposition	C1	angesichts	ввиду;перед лицом	Gen.	16
+preposition	C1	hinsichtlich	в отношении	Gen.	16
+preposition	C2	ungeachtet	невзирая на	Gen.	16
+preposition	C2	unbeschadet	без ущерба для	Gen.	10,16
+preposition	C2	kraft	в силу	Gen.	10
+preposition	C2	infolge	вследствие	Gen.	16
+conjunction	A1	und	и		1
+conjunction	A1	oder	или		1
+conjunction	A1	aber	но		16
+conjunction	A1	denn	потому что;ведь	Hauptsatzstellung	16
+conjunction	A2	weil	потому что	Verb am Ende des Nebensatzes	16
+conjunction	A2	dass	что	Verb am Ende des Nebensatzes	16
+conjunction	B1	obwohl	хотя	Verb am Ende des Nebensatzes	16
+conjunction	B2	sofern	если;при условии что	Verb am Ende des Nebensatzes	16
+conjunction	C1	obgleich	хотя	Verb am Ende des Nebensatzes	16
+conjunction	C2	wenngleich	хотя;пусть даже	Verb am Ende des Nebensatzes	16
+conjunction	C2	obschon	хотя	Verb am Ende des Nebensatzes	16
+conjunction	C2	zumal	тем более что	Verb am Ende des Nebensatzes	16
+pronoun	A1	ich	я		3
+pronoun	A1	du	ты		3
+pronoun	A1	er	он		3
+pronoun	A1	sie	она;они		3
+pronoun	A1	wir	мы		3
+pronoun	A1	ihr	вы (к нескольким людям на ты)		3
+pronoun	A1	Sie	Вы (вежливое обращение)		3
+pronoun	A2	jemand	кто-то		3
+pronoun	A2	niemand	никто		3
+pronoun	B1	einander	друг друга		3
+expression	C2	ins Gewicht fallen	иметь значение;быть существенным		16
+expression	C2	auf der Hand liegen	быть очевидным		16
+expression	C2	auf dem Spiel stehen	быть поставленным на карту		16
+expression	C2	den Ausschlag geben	сыграть решающую роль		16
+expression	C2	etwas in Kauf nehmen	сознательно мириться с чем-либо		14,16
+expression	C2	etwas außer Acht lassen	упустить что-либо из виду		16
+expression	C2	etwas zur Sprache bringen	поднять тему		13,16
+expression	C2	etwas in Frage stellen	поставить что-либо под сомнение		16
+expression	C2	etwas in Abrede stellen	отрицать что-либо		16
+expression	C2	etwas in den Vordergrund rücken	выдвинуть что-либо на первый план		16
+expression	C2	etwas auf den Punkt bringen	точно выразить суть		13,16
+expression	C2	etwas auf die Spitze treiben	довести что-либо до крайности		14,16
+expression	C2	etwas auf die lange Bank schieben	откладывать что-либо в долгий ящик		7,15
+expression	C2	etwas unter den Teppich kehren	скрывать неприятную проблему		3,9
+expression	C2	etwas aus dem Ärmel schütteln	сделать что-либо без видимых усилий		7,14
+expression	C2	etwas aus den Augen verlieren	упустить что-либо из виду		16
+expression	C2	etwas zu Ende denken	продумать что-либо до конца		16
+expression	C2	etwas auf sich beruhen lassen	оставить вопрос без дальнейшего обсуждения		3,16
+expression	C2	etwas ins rechte Licht rücken	представить что-либо в правильном свете		12,16
+expression	C2	etwas in ein schiefes Licht rücken	представить что-либо в невыгодном свете		12,16
+expression	C2	etwas gegen den Strich lesen	читать вопреки привычному толкованию		12,16
+expression	C2	zwischen den Zeilen lesen	читать между строк		12,13
+expression	C2	mit zweierlei Maß messen	применять двойные стандарты		3,10
+expression	C2	mit offenen Karten spielen	действовать открыто		3,7
+expression	C2	die Karten auf den Tisch legen	раскрыть свои намерения		3,7
+expression	C2	den Nagel auf den Kopf treffen	попасть в самую точку		13,16
+expression	C2	den Wald vor lauter Bäumen nicht sehen	за деревьями не видеть леса		16
+expression	C2	das Pferd von hinten aufzäumen	начинать дело не с того конца		7,16
+expression	C2	das Kind beim Namen nennen	называть вещи своими именами		13
+expression	C2	das Kind mit dem Bade ausschütten	вместе с водой выплеснуть ребёнка		16
+expression	C2	die Kirche im Dorf lassen	не преувеличивать		13,16
+expression	C2	die Flinte ins Korn werfen	сдаться;опустить руки		14
+expression	C2	die Zügel in die Hand nehmen	взять управление в свои руки		7,9
+expression	C2	die Spreu vom Weizen trennen	отделить зёрна от плевел		16
+expression	C2	die Rechnung ohne den Wirt machen	не учесть важного участника или обстоятельство		7,16
+expression	C2	die Katze im Sack kaufen	купить кота в мешке		7
+expression	C2	die Katze aus dem Sack lassen	раскрыть секрет		3,13
+expression	C2	die Quadratur des Kreises versuchen	пытаться совместить несовместимое		16
+expression	C2	über den eigenen Schatten springen	переступить через себя		14
+expression	C2	über einen Kamm scheren	стричь всех под одну гребёнку		3,16
+expression	C2	über das Ziel hinausschießen	зайти слишком далеко		14,16
+expression	C2	unter Zugzwang geraten	оказаться вынужденным действовать		7,9
+expression	C2	unter einen Hut bringen	совместить;согласовать		7
+expression	C2	unter vier Augen sprechen	говорить с глазу на глаз		3,13
+expression	C2	auf Granit beißen	столкнуться с непреклонностью		3,14
+expression	C2	auf taube Ohren stoßen	не находить отклика		3,13
+expression	C2	auf dünnem Eis stehen	находиться в рискованном положении		14,16
+expression	C2	auf dem Holzweg sein	быть на ложном пути		16
+expression	C2	auf Messers Schneide stehen	быть на грани;висеть на волоске		14,16
+expression	C2	auf den Prüfstand stellen	подвергнуть тщательной проверке		11,16
+expression	C2	auf Biegen und Brechen	любой ценой		14
+expression	C2	in den sauren Apfel beißen	смириться с неприятной необходимостью		14
+expression	C2	in die Bresche springen	прийти на выручку		3,7
+expression	C2	in derselben Liga spielen	быть на одном уровне		16
+expression	C2	in eine Sackgasse geraten	оказаться в тупике		16
+expression	C2	in trockenen Tüchern sein	быть окончательно решённым		7
+expression	C2	in Teufels Küche kommen	попасть в серьёзные неприятности		14
+expression	C2	in sich gehen	заняться самоанализом		14
+expression	C2	in den Wind schlagen	пренебречь советом		3,14
+expression	C2	in Betracht ziehen	принять во внимание		16
+expression	C2	ins Leere laufen	не дать результата		7,16
+expression	C2	ins Hintertreffen geraten	оказаться в отстающих		7
+expression	C2	ins Fettnäpfchen treten	попасть в неловкое положение		3
+expression	C2	ins Schwarze treffen	попасть в цель		16
+expression	C2	an einem Strang ziehen	действовать сообща		3,7
+expression	C2	an etwas Anstoß nehmen	возмущаться чем-либо	an + Dat.	3,14
+expression	C2	an seine Grenzen stoßen	достичь предела своих возможностей		14
+expression	C2	am längeren Hebel sitzen	иметь преимущество;располагать большей властью		7,9
+expression	C2	am seidenen Faden hängen	висеть на волоске		14
+expression	C2	am Ball bleiben	продолжать настойчиво заниматься делом		7,14
+expression	C2	mit der Tür ins Haus fallen	начать разговор без предисловия		3,13
+expression	C2	mit dem Rücken zur Wand stehen	оказаться в безвыходном положении		14
+expression	C2	mit Kanonen auf Spatzen schießen	применять несоразмерные меры		10,16
+expression	C2	mit allen Wassern gewaschen sein	быть тёртым калачом		14
+expression	C2	mit dem Feuer spielen	играть с огнём		14
+expression	C2	von der Hand weisen	отвергать без рассмотрения		16
+expression	C2	von Grund auf	основательно;с самого основания		16
+expression	C2	von langer Hand geplant	заранее тщательно спланированный		7
+expression	C2	zu kurz greifen	быть недостаточным объяснением или решением		16
+expression	C2	zu Buche schlagen	ощутимо сказываться		7,16
+expression	C2	zu Tage treten	обнаруживаться;становиться явным		16
+expression	C2	zu Lasten gehen	происходить за чей-либо счёт	zu Lasten + Gen.	7,10
+expression	C2	zum Tragen kommen	проявляться;вступать в действие		16
+expression	C2	zum Erliegen kommen	полностью прекращаться		7
+expression	C2	zum Scheitern verurteilt sein	быть обречённым на неудачу		7,14
+expression	C2	jemandem den Rücken stärken	поддерживать кого-либо	jemandem + Dat.	3
+expression	C2	jemandem auf den Zahn fühlen	подвергать кого-либо проверке расспросами	jemandem + Dat.	3,13
+expression	C2	jemandem einen Strich durch die Rechnung machen	расстроить чьи-либо планы	jemandem + Dat.	3,7
+expression	C2	jemandem reinen Wein einschenken	сказать кому-либо всю правду	jemandem + Dat.	3,13
+expression	C2	jemandem das Wasser reichen können	быть способным сравниться с кем-либо	jemandem + Dat.	3,14
+expression	C2	jemanden auf dem Laufenden halten	держать кого-либо в курсе	jemanden + Akk.	3,13
+expression	C2	jemanden vor vollendete Tatsachen stellen	поставить кого-либо перед свершившимся фактом	jemanden + Akk.	3,9
+expression	C2	jemanden eines Besseren belehren	показать кому-либо его ошибку	jemanden + Akk.	3,13
+expression	C2	sich bedeckt halten	не раскрывать свою позицию		14
+expression	C2	sich auf dünnes Eis begeben	пойти на риск		14,16
+expression	C2	sich die Zähne ausbeißen	безуспешно пытаться справиться	an + Dat.	7,14
+expression	C2	sich keinen Illusionen hingeben	не питать иллюзий		14
+expression	C2	sich ein Herz fassen	набраться смелости		14
+expression	C2	sich etwas aus dem Kopf schlagen	отказаться от навязчивой идеи		14
+expression	C2	sich etwas zu Herzen nehmen	принять что-либо близко к сердцу		14
+expression	C2	sich etwas auf die Fahnen schreiben	провозгласить что-либо своей целью		9,14
+expression	C2	sich mit fremden Federn schmücken	приписывать себе чужие заслуги		3,14
+expression	C2	sich auf seinen Lorbeeren ausruhen	почивать на лаврах		14
+expression	C2	sich in Widersprüche verwickeln	запутаться в противоречиях		13,16
+expression	C2	sich im Kreis drehen	топтаться на месте;повторять одни и те же доводы		16
+expression	C2	sich querstellen	упрямо препятствовать		3,14
+expression	C2	sich auf etwas versteifen	упорно держаться за что-либо	auf + Akk.	14
+expression	C2	sich über etwas hinwegsetzen	сознательно пренебречь чем-либо	über + Akk.	10,14
+expression	C2	sich einer Sache entziehen	уклоняться от чего-либо	Gen.	10,14
+expression	C2	sich einer Sache vergewissern	удостовериться в чём-либо	Gen.	16
+expression	C2	sich einer Sache bewusst werden	осознать что-либо	Gen.	14,16
+verb	C2	konterkarieren	противодействовать;сводить на нет	haben;Regular;konterkariert;konterkarierte;hat konterkariert	7,16
+verb	C2	unterminieren	подрывать;ослаблять изнутри	haben;Regular;unterminiert;unterminierte;hat unterminiert	9
+verb	C2	untergraben	подрывать основы	haben;Irregular;untergräbt;untergrub;hat untergraben	9
+verb	C2	präjudizieren	предрешать;создавать прецедент	haben;Regular;präjudiziert;präjudizierte;hat präjudiziert	10
+verb	C2	subsumieren	подводить под общее понятие	haben;Regular;subsumiert;subsumierte;hat subsumiert	10,16
+verb	C2	implizieren	подразумевать;логически влечь за собой	haben;Regular;impliziert;implizierte;hat impliziert	16
+verb	C2	postulieren	постулировать;выдвигать как требование	haben;Regular;postuliert;postulierte;hat postuliert	16
+verb	C2	relativieren	рассматривать относительно;уменьшать значимость	haben;Regular;relativiert;relativierte;hat relativiert	16
+verb	C2	differenzieren	различать;проводить различия	haben;Regular;differenziert;differenzierte;hat differenziert	16
+verb	C2	instrumentalisieren	использовать в своих целях	haben;Regular;instrumentalisiert;instrumentalisierte;hat instrumentalisiert	9
+verb	C2	bagatellisieren	преуменьшать значение	haben;Regular;bagatellisiert;bagatellisierte;hat bagatellisiert	16
+verb	C2	marginalisieren	оттеснять на периферию;умалять роль	haben;Regular;marginalisiert;marginalisierte;hat marginalisiert	9
+verb	C2	antizipieren	предвосхищать	haben;Regular;antizipiert;antizipierte;hat antizipiert	16
+verb	C2	suggerieren	внушать;создавать впечатление	haben;Regular;suggeriert;suggerierte;hat suggeriert	12,16
+verb	C2	widerlegen	опровергать	haben;Regular;widerlegt;widerlegte;hat widerlegt	16
+verb	C2	entkräften	опровергать;лишать силы	haben;Regular;entkräftet;entkräftete;hat entkräftet	16
+verb	C2	untermauern	подкреплять доводами	haben;Regular;untermauert;untermauerte;hat untermauert	16
+verb	C2	abwägen	взвешивать доводы	haben;Irregular;wägt ab;wog ab;hat abgewogen	16
+verb	C2	vorwegnehmen	предвосхищать;сообщать заранее	haben;Irregular;nimmt vorweg;nahm vorweg;hat vorweggenommen	13,16
+verb	C2	durchdringen	проникать;глубоко понимать	haben;Irregular;durchdringt;durchdrang;hat durchdrungen	13,16

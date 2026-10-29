@@ -32,7 +32,7 @@
   const root = createRoot(container)
   const noop = () => {}
   let data = LearningData.createEmpty().withCategoryNames({ de: 'Lebensmittel', en: 'Food', ru: 'Еда' }).withCategoryNames({ de: 'Zahlen' }).withCategoryNames({ de: 'Büro' })
-  const [food, numbers, office] = data.categories.map(({ id }) => id)
+  const [food, numbers, office] = data.categories.filter(({ id }) => id < 0).map(({ id }) => id)
   for (let index = 1; index <= 105; index++) data = data.withUserAddedVocabularyItem(VocabularyItem.fromData({ id: -index, level: 'A1', positive: `category-fixture-${String(index).padStart(3, '0')}`, translations: ['проверка'], categoryIds: [food, numbers, office] }))
   let saves = 0, rejectNext = false, mode = 'vocabulary', search = '?q=category-fixture&page=3', changeMode, setHarnessSearch, currentData = data
   function Harness() {
@@ -116,12 +116,12 @@
     await click('Create category')
     await fill(container.querySelector('input[lang="de"]'), 'Freizeit')
     await click('Cancel')
-    assert(currentData.categories.length === 3 && text().includes('Selected: 105'), 'Cancel creates no orphan and retains selection')
+    assert(currentData.categories.filter(({ id }) => id < 0).length === 3 && text().includes('Selected: 105'), 'Cancel creates no orphan and retains selection')
     await click('Create category')
     await fill(container.querySelector('input[lang="de"]'), 'Freizeit')
     const beforeCreation = saves
     await click('Create and assign to 105 words')
-    assert(saves === beforeCreation + 1 && currentData.categories.length === 4, 'Create and assign is one save')
+    assert(saves === beforeCreation + 1 && currentData.categories.filter(({ id }) => id < 0).length === 4, 'Create and assign is one save')
     assert(currentData.vocabularyLearningRecords.every((record) => record.toData().addedCategoryIds.includes(-4)), 'New category assigned to all selected IDs')
     await act(() => setHarnessSearch('?category=-4&page=3'))
     await check('Freizeit', true, assignmentPanel())
@@ -148,7 +148,7 @@
     if (!container.querySelector('input[lang="ru"]')) await click('English and Russian names')
     await fill(container.querySelector('input[lang="ru"]'), 'Спорт')
     await click('Save changes')
-    assert(currentData.categories.length === 5, 'Valid names save')
+    assert(currentData.categories.filter(({ id }) => id < 0).length === 5, 'Valid names save')
     await act(() => changeMode('setup'))
     assert([...container.querySelectorAll('legend')].some((item) => item.textContent === 'Categories'), 'Session setup includes categories')
     await act(() => changeMode('card'))

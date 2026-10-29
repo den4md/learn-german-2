@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Corpus UI checks</title>
+<body><pre id="result">Running…</pre><div id="preview"></div>
+<script type="module">
+import { act, createElement as h } from 'react'
+import { createRoot } from 'react-dom/client'
+import { App } from '../src/app/app'
+import { AppPopupProvider } from '../src/components/app-popup'
+import { IndexedDbDataDocumentStore } from '../src/storage/indexed-db-data-document-store'
+import { LearningData } from '../src/domain/learning-data'
+import { VocabularyItem } from '../src/domain/vocabulary'
+import { Session, SessionSettings } from '../src/domain/session'
+import '../src/styles.css'
+globalThis.IS_REACT_ACT_ENVIRONMENT = true
+const assert = (value, message) => { if (!value) throw new Error(message) }
+const container = document.getElementById('preview'), result = document.getElementById('result')
+const root = createRoot(container), originalUrl = location.href
+const store = IndexedDbDataDocumentStore.prototype, originalLoad = store.load, originalSave = store.save
+const now = '2026-10-29T08:00:00Z'
+const phrase = { id: -1, level: 'C2', wordType: 'expression', headword: 'jemandem einen Strich durch die Rechnung machen', translations: ['расстроить чьи-либо планы'], categoryIds: [3,7], senses: [{ label: 'Pläne durchkreuzen', construction: 'jemandem einen Strich durch die Rechnung machen', grammarNotes: ['jemandem + Dat.'] }] }
+let data = LearningData.createEmpty().withUserAddedVocabularyItem(VocabularyItem.fromData(phrase))
+data = data.withPreferences(data.preferences.withColourScheme('dark').withVisualStyle('playful'))
+let memory = { schemaVersion:1, documentId:'corpus-ui-fixture', updatedAt:now, learningData:data.toData() }, mounts = 0
+store.load = async () => memory
+store.save = async next => { memory = JSON.parse(JSON.stringify(next)) }
+const wait = async predicate => { for(let i=0;i<150;i++) { if(predicate())return; await act(async()=>{await new Promise(resolve=>setTimeout(resolve,20))}) } throw new Error('Timed out waiting for UI') }
+const mount = async route => { await act(()=>root.render(null)); history.replaceState({},'',new URL('../'+route,originalUrl)); await act(()=>root.render(h(AppPopupProvider,null,h(App,{key:++mounts})))) }
+const input = label => [...container.querySelectorAll('label')].find(el=>el.firstChild?.textContent===label)?.querySelector('input')
+const fill = async (el,value) => { assert(el,'Missing input'); await act(()=>{ Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,value);el.dispatchEvent(new Event('input',{bubbles:true})) }) }
+const click = async label => { const button=[...container.querySelectorAll('button')].find(el=>el.textContent===label);assert(button,'Missing '+label);await act(()=>button.click()) }
+try {
+ await mount('vocabulary/100/edit')
+ await wait(()=>input('Comparative'))
+ assert(input('Comparative').value==='besser' && input('Superlative').value==='am besten','Built-in comparison forms')
+ await fill(input('Comparative'),'besser persönlich')
+ await click('Save changes')
+ await wait(()=>memory.learningData.vocabularyLearningRecords.some(record=>record.vocabularyItemId===100))
+ assert(memory.learningData.vocabularyLearningRecords.find(record=>record.vocabularyItemId===100).germanText.comparative==='besser persönlich','Personal comparison saved')
+ await mount('vocabulary/-1/edit')
+ await wait(()=>input('Headword'))
+ assert(input('Headword').value===phrase.headword,'Expression editor uses generic headword')
+ await fill(input('Construction'),'jemandem + Dat. einen Strich durch die Rechnung machen')
+ await click('Save changes')
+ await wait(()=>memory.learningData.vocabularyLearningRecords.some(record=>record.vocabularyItemId===-1))
+ assert(memory.learningData.vocabularyLearningRecords.find(record=>record.vocabularyItemId===-1).germanText.senses[0].construction.includes('+ Dat.'),'Construction edit saved')
+ data = LearningData.fromData(memory.learningData).startSession(Session.start('corpus-session','knowledge-check',SessionSettings.fromData({...SessionSettings.createDefault().toData(),itemLimit:1}),[-1],now)).showActiveSessionEntry(0,now)
+ memory.learningData=data.toData()
+ await mount('session/active?session=corpus-session&card=1')
+ await wait(()=>container.querySelector('.vocabulary-headword'))
+ assert(container.querySelector('.vocabulary-headword').textContent===phrase.headword,'Full expression rendered')
+ assert(getComputedStyle(container.querySelector('.vocabulary-headword')).whiteSpace!=='nowrap','Expressions wrap on narrow screens')
+ assert(container.textContent.includes('jemandem + Dat.'),'Construction grammar on German side')
+ assert(!container.textContent.includes('People and relationships'),'Category tags stay off Session card')
+ assert(document.documentElement.scrollWidth<=innerWidth,'No horizontal overflow')
+ result.textContent='PASS: real App edits/saves comparison forms and constructions; C2 expression wraps at mobile width and shows German grammar without category tags. In-memory store only; browser Learning data was not changed.'
+} catch(error) { result.textContent='FAIL: '+error.stack; throw error }
+finally { await act(()=>root.render(null));store.load=originalLoad;store.save=originalSave;history.replaceState({},'',originalUrl) }
+</script></body></html>

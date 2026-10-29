@@ -11,7 +11,7 @@ export function pwaPlugin(version: string): Plugin {
     writeBundle(_options, bundle) {
       if (!config.base.startsWith('/') || !config.base.endsWith('/')) throw new Error('Offline builds require an absolute same-origin path base.')
       const output = resolve(config.root, config.build.outDir)
-      const staticFiles = ['manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'radix-icons-LICENSE.txt']
+      const staticFiles = ['manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'radix-icons-LICENSE.txt', 'vocabulary-sources.txt']
       // Read final bytes: Vite rewrites dynamic-import preload lists after
       // generateBundle. Hashing an earlier chunk object breaks offline installs.
       const files = Object.keys(bundle).filter(name => !name.endsWith('.map')).map(name => ({ path: `${config.base}${name}`, content: readFileSync(resolve(output, name)) }))

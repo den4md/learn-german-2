@@ -1,12 +1,14 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
-import { cardSides, exerciseModes, recallSelfAssessments, sessionTypes, wordStates, wordTypes } from '../domain/constants'
+import { cardSides, exerciseModes, recallSelfAssessments, sessionTypes, wordStates } from '../domain/constants'
 import type { SelfAssessment } from '../domain/constants'
 import type { VocabularyItemId } from '../domain/identifiers'
 import type { LearningData } from '../domain/learning-data'
 import type { SessionSettingsData } from '../domain/session'
 import { sessionAssessmentType } from '../domain/session'
 import { sessionTypeMessageKeys } from '../components/session-row'
+import { getGermanHeadword, getWordType } from '../domain/vocabulary'
+import { VocabularySenses } from '../components/vocabulary-senses'
 import type { ResolvedVocabularyItemData, VocabularyItemData } from '../domain/vocabulary'
 import { resolveVocabularyItems } from '../domain/vocabulary'
 import { useDefaultVocabularySet } from '../default-vocabulary-set/use-default-vocabulary-set'
@@ -338,18 +340,19 @@ function Flashcard({ savedDecision, activeEntryIndex, assessmentFeedback, isShow
 
 function GermanCardSide({ vocabularyItem }: { vocabularyItem: ResolvedVocabularyItemData }) {
   const { t } = useInterfaceLanguage()
-  const wordType = 'nominative' in vocabularyItem ? wordTypes.noun : 'positive' in vocabularyItem ? wordTypes.adjective : wordTypes.verb
-  const headword = 'nominative' in vocabularyItem ? vocabularyItem.nominative : 'positive' in vocabularyItem ? vocabularyItem.positive : vocabularyItem.infinitive
+  const wordType = getWordType(vocabularyItem)
+  const headword = getGermanHeadword(vocabularyItem)
   return <div>
     <div className="flex flex-wrap gap-2 text-sm font-semibold text-slate-600"><span>{vocabularyItem.level}</span><span aria-hidden="true">/</span><span>{t(wordType)}</span></div>
-    <div className="mt-5 flex items-start gap-3 max-[480px]:mt-3"><FittedText className="vocabulary-headword min-w-0 flex-1 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl" minimumFontSize={18}>{headword}</FittedText><PronunciationButton size="session" text={headword} /></div>
-    {'nominative' in vocabularyItem ? <dl className="mt-8 flex flex-wrap gap-4 text-sm max-[480px]:mt-5 max-[480px]:grid max-[480px]:grid-cols-2 max-[480px]:gap-3"><Info label={t('nounGender')} value={vocabularyItem.gender} /><Info pronounce label={t('nounPlural')} value={vocabularyItem.plural} /></dl> : 'positive' in vocabularyItem ? null : <dl className="mt-8 flex flex-wrap gap-4 text-sm max-[480px]:mt-5 max-[480px]:grid max-[480px]:grid-cols-2 max-[480px]:gap-3"><Info pronounce label={t('verbHelperVerb')} value={vocabularyItem.helper_verb} /><Info label={t('verbConjugationType')} value={vocabularyItem.conjugation_type} /><Info pronounce label={t('verbPresent')} value={vocabularyItem.present} /><Info pronounce label={t('verbPreterite')} value={vocabularyItem.preterite} /><Info pronounce label={t('verbPerfect')} value={vocabularyItem.perfect} /></dl>}
+    <div className="mt-5 flex items-start gap-3 max-[480px]:mt-3">{wordType === 'expression' ? <p className="vocabulary-headword min-w-0 flex-1 text-2xl font-bold text-slate-950 wrap-anywhere sm:text-3xl" lang="de">{headword}</p> : <FittedText className="vocabulary-headword min-w-0 flex-1 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl" minimumFontSize={18}>{headword}</FittedText>}<PronunciationButton size="session" text={headword} /></div>
+    {'nominative' in vocabularyItem ? <dl className="mt-8 flex flex-wrap gap-4 text-sm max-[480px]:mt-5 max-[480px]:grid max-[480px]:grid-cols-2 max-[480px]:gap-3"><Info label={t('nounGender')} value={vocabularyItem.gender} /><Info pronounce label={t('nounPlural')} value={vocabularyItem.plural} /></dl> : 'positive' in vocabularyItem ? <dl className="mt-6 flex flex-wrap gap-3"><Info pronounce label={t('comparative')} value={vocabularyItem.comparative} /><Info pronounce label={t('superlative')} value={vocabularyItem.superlative} /></dl> : 'headword' in vocabularyItem ? null : <dl className="mt-8 flex flex-wrap gap-4 text-sm max-[480px]:mt-5 max-[480px]:grid max-[480px]:grid-cols-2 max-[480px]:gap-3"><Info pronounce label={t('verbHelperVerb')} value={vocabularyItem.helper_verb} /><Info label={t('verbConjugationType')} value={vocabularyItem.conjugation_type} /><Info pronounce label={t('verbPresent')} value={vocabularyItem.present} /><Info pronounce label={t('verbPreterite')} value={vocabularyItem.preterite} /><Info pronounce label={t('verbPerfect')} value={vocabularyItem.perfect} /></dl>}
+    <VocabularySenses headword={headword} senses={vocabularyItem.senses} />
   </div>
 }
 
 function RussianCardSide({ areRemainingTranslationsVisible, disabled, onToggleRemainingTranslations, vocabularyItem }: { areRemainingTranslationsVisible: boolean; disabled: boolean; onToggleRemainingTranslations(): void; vocabularyItem: ResolvedVocabularyItemData }) {
   const { t } = useInterfaceLanguage()
-  const wordType = 'nominative' in vocabularyItem ? wordTypes.noun : 'positive' in vocabularyItem ? wordTypes.adjective : wordTypes.verb
+  const wordType = getWordType(vocabularyItem)
   const headerTranslations = vocabularyItem.translations.slice(0, 3)
   const remainingTranslations = vocabularyItem.translations.slice(3)
   return <div><div className="flex flex-wrap gap-2 text-sm font-semibold text-slate-600"><span>{vocabularyItem.level}</span><span aria-hidden="true">/</span><span>{t(wordType)}</span></div><FittedText className="mt-5 text-3xl font-bold tracking-tight text-slate-950 max-[480px]:mt-3 sm:text-4xl" minimumFontSize={16}>{headerTranslations.join(', ')}</FittedText>{remainingTranslations.length > 0 ? <div className="mt-8 border-t border-slate-100 pt-6"><button className="text-sm font-semibold text-blue-700 underline decoration-blue-200 underline-offset-4 disabled:cursor-not-allowed disabled:opacity-45 active:translate-y-px focus:outline-none focus:ring-4 focus:ring-blue-100" disabled={disabled} type="button" onClick={(event) => { event.stopPropagation(); onToggleRemainingTranslations() }}>{t(areRemainingTranslationsVisible ? 'showLess' : 'showMore')}</button>{areRemainingTranslationsVisible ? <p className="mt-3 text-lg font-semibold text-slate-700">{remainingTranslations.join(', ')}</p> : null}</div> : null}</div>

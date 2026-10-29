@@ -32,6 +32,13 @@ export interface VocabularyItemBaseData {
   level: CefrLevel
   translations: string[]
   categoryIds?: CategoryId[]
+  senses?: VocabularySenseData[]
+}
+
+export interface VocabularySenseData {
+  label: string
+  construction: string
+  grammarNotes: string[]
 }
 
 export interface NounVocabularyItemData extends VocabularyItemBaseData {
@@ -42,6 +49,8 @@ export interface NounVocabularyItemData extends VocabularyItemBaseData {
 
 export interface AdjectiveVocabularyItemData extends VocabularyItemBaseData {
   positive: string
+  comparative?: string
+  superlative?: string
 }
 
 export interface VerbVocabularyItemData extends VocabularyItemBaseData {
@@ -57,11 +66,20 @@ export type VocabularyItemData =
   | NounVocabularyItemData
   | AdjectiveVocabularyItemData
   | VerbVocabularyItemData
+  | OtherVocabularyItemData
 
-export type VocabularyItemTextData =
+export interface OtherVocabularyItemData extends VocabularyItemBaseData {
+  headword: string
+  wordType: Exclude<WordType, 'noun' | 'adjective' | 'verb'>
+  legacyAdjective?: boolean
+}
+
+export type VocabularyItemTextData = (
   | ({ wordType: typeof wordTypes.noun } & Omit<NounVocabularyItemData, keyof VocabularyItemBaseData>)
   | ({ wordType: typeof wordTypes.adjective } & Omit<AdjectiveVocabularyItemData, keyof VocabularyItemBaseData>)
   | ({ wordType: typeof wordTypes.verb } & Omit<VerbVocabularyItemData, keyof VocabularyItemBaseData>)
+  | Omit<OtherVocabularyItemData, keyof VocabularyItemBaseData | 'legacyAdjective'>
+) & { senses?: VocabularySenseData[] }
 
 export interface LearningStatisticsData {
   cardShows: number
@@ -181,7 +199,7 @@ export class VocabularyLearningRecord {
   withGermanText(germanText: VocabularyItemTextData | undefined): VocabularyLearningRecord {
     return new VocabularyLearningRecord({
       ...this.data,
-      germanText: germanText === undefined ? undefined : { ...germanText },
+      germanText: germanText === undefined ? undefined : { ...germanText, ...(germanText.senses === undefined ? {} : { senses: copySenses(germanText.senses) }) },
     })
   }
 
@@ -362,6 +380,7 @@ export class ResolvedVocabularyItem {
   toData(): ResolvedVocabularyItemData {
     return {
       ...this.data,
+      senses: copySenses(this.data.senses),
       categoryIds: [...(this.data.categoryIds ?? [])],
       translations: [...this.data.translations],
       learningStatistics: { ...this.data.learningStatistics },
@@ -409,10 +428,11 @@ function applyAutomaticStateTransition(
 }
 
 export function getGermanHeadword(item: VocabularyItemData): string {
-  return 'nominative' in item ? item.nominative : 'positive' in item ? item.positive : item.infinitive
+  return 'nominative' in item ? item.nominative : 'positive' in item ? item.positive : 'infinitive' in item ? item.infinitive : item.headword
 }
 
 export function getWordType(vocabularyItem: VocabularyItemData): WordType {
+  if ('headword' in vocabularyItem) return vocabularyItem.wordType
   if ('nominative' in vocabularyItem) {
     return wordTypes.noun
   }
@@ -442,16 +462,28 @@ function applyGermanText(
   item: VocabularyItemData,
   germanText: VocabularyItemTextData | undefined,
 ): VocabularyItemData {
+  // Earlier exports stored numerals/adverbs as adjectives. Keep their personal
+  // headword replacements when the same ID receives its corrected word type.
+  if ('headword' in item && item.legacyAdjective && germanText?.wordType === wordTypes.adjective) {
+    return { ...item, headword: germanText.positive, senses: copySenses(germanText.senses) }
+  }
   if (germanText === undefined || getWordType(item) !== germanText.wordType) {
     return item
   }
 
   const { wordType: _, ...textData } = germanText
-  return { ...item, ...textData } as VocabularyItemData
+  if ('positive' in item && germanText.wordType === wordTypes.adjective) {
+    return { ...item, ...textData, comparative: germanText.comparative, superlative: germanText.superlative, senses: copySenses(germanText.senses) } as VocabularyItemData
+  }
+  return { ...item, ...textData, senses: copySenses(germanText.senses) } as VocabularyItemData
 }
 
 function copyVocabularyItemData(data: VocabularyItemData): VocabularyItemData {
-  return { ...data, translations: [...data.translations], categoryIds: normalizeCategoryIds(data.categoryIds) }
+  return { ...data, translations: [...data.translations], categoryIds: normalizeCategoryIds(data.categoryIds), senses: copySenses(data.senses) }
+}
+
+function copySenses(senses: VocabularySenseData[] | undefined): VocabularySenseData[] | undefined {
+  return senses?.map((sense) => ({ ...sense, grammarNotes: [...sense.grammarNotes] }))
 }
 
 function copyVocabularyLearningRecordData(
@@ -460,7 +492,7 @@ function copyVocabularyLearningRecordData(
   return {
     ...data,
     learningStatistics: { ...data.learningStatistics },
-    germanText: data.germanText === undefined ? undefined : { ...data.germanText },
+    germanText: data.germanText === undefined ? undefined : { ...data.germanText, ...(data.germanText.senses === undefined ? {} : { senses: copySenses(data.germanText.senses) }) },
     translations: data.translations === undefined ? undefined : [...data.translations],
     addedCategoryIds: normalizeCategoryIds(data.addedCategoryIds),
     excludedCategoryIds: normalizeCategoryIds(data.excludedCategoryIds),

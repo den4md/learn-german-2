@@ -15,7 +15,7 @@ const defaults: CategoryData[] = [
   { id: categoryId(2), names: { de: 'Zahlen', en: 'Numbers', ru: 'Числа' } },
   { id: categoryId(3), names: { de: 'Büro', en: 'Office', ru: 'Офис' } },
 ]
-assert.equal(defaultCategories.length, 0, 'No sample categories ship')
+assert.equal(defaultCategories.length, 16, 'The released corpus supplies stable built-in topics')
 for (const value of [0, NaN, Infinity, 0.5, Number.MAX_SAFE_INTEGER + 1]) assert.throws(() => categoryId(value))
 assert.deepEqual(normalizeCategoryIds([0, 1, -7, 1, 0.3, Infinity]), [1, -7])
 assert.equal(categoryLabel({ id: categoryId(4), names: { de: 'Haus' } }, 'ru'), 'Haus')
@@ -42,7 +42,7 @@ assert.deepEqual(effectiveCategoryIds([categoryId(1), categoryId(99)], [category
 assert.deepEqual(resolveCategories({ ...catalog, deletedCategoryIds: [categoryId(1)] }, defaults).map((item) => item.id), [2, 3, -1])
 
 let data = LearningData.createEmpty().withCategoryNames({ de: 'Lebensmittel' }).withCategoryNames({ de: 'Zahlen' }).withCategoryNames({ de: 'Büro' })
-const [food, numbers, office] = data.categories.map((item) => item.id)
+const [food, numbers, office] = data.categories.filter((item) => item.id < 0).map((item) => item.id)
 const source = VocabularyItem.fromData({ id: vocabularyItemId(1), level: 'A1', positive: 'eins', translations: ['один'], categoryIds: [numbers!] })
 const resolve = (value: LearningData, item = source) => ResolvedVocabularyItem.fromVocabularyItem(item, value.vocabularyLearningRecords.find((record) => record.vocabularyItemId === item.id), value.categories).toData()
 const refresh = (value: LearningData) => LearningData.fromData(JSON.parse(JSON.stringify(value.toData())))
@@ -83,7 +83,7 @@ const reserved = LearningData.fromData({ ...data.toData(), vocabularyLearningRec
 assert.equal(reserved.categories.at(-1)!.id, -43, 'An unknown negative reference cannot be hijacked by a new category')
 const legacy = LearningData.createEmpty().toData()
 delete legacy.categoryCatalog
-assert.deepEqual(LearningData.fromData(legacy).categories, [])
+assert.deepEqual(LearningData.fromData(legacy).categories, defaultCategories)
 
 for (const filter of [{}, { categoryIds: [] }]) assert.ok(matchesCategoryFilter([], filter))
 assert.ok(!matchesCategoryFilter([], { categoryIds: [food!, numbers!, office!] }), 'All named categories still exclude Uncategorized')

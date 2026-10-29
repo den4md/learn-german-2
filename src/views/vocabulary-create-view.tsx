@@ -1,10 +1,11 @@
+import { VocabularySensesEditor } from '../components/vocabulary-senses'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { allCefrLevels, allWordTypes, nounGenders, verbConjugationTypes, verbHelperVerbs, wordStates, wordTypes } from '../domain/constants'
 import type { CefrLevel, WordState, WordType } from '../domain/constants'
 import { vocabularyItemId } from '../domain/identifiers'
 import type { VocabularyItemId } from '../domain/identifiers'
 import type { LearningData } from '../domain/learning-data'
-import { DefaultVocabularySet, getWordType, resolveVocabularyItems } from '../domain/vocabulary'
+import { DefaultVocabularySet, getGermanHeadword, getWordType, resolveVocabularyItems } from '../domain/vocabulary'
 import type { VocabularyItemData } from '../domain/vocabulary'
 import { useDefaultVocabularySet } from '../default-vocabulary-set/use-default-vocabulary-set'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
@@ -75,7 +76,7 @@ export function VocabularyCreateView({ learningData, onBack, onAddVocabularyItem
       ? { ...item, nominative: headword, plural: item.plural.trim() }
       : 'positive' in item
         ? { ...item, positive: headword }
-        : { ...item, infinitive: headword, present: item.present.trim(), preterite: item.preterite.trim(), perfect: item.perfect.trim() }
+        : 'headword' in item ? { ...item, headword } : { ...item, infinitive: headword, present: item.present.trim(), preterite: item.preterite.trim(), perfect: item.perfect.trim() }
     setError(undefined)
     setIsSaving(true)
     try {
@@ -102,6 +103,7 @@ export function VocabularyCreateView({ learningData, onBack, onAddVocabularyItem
           <div className="flex items-center gap-2"><h3 className="text-xl font-bold tracking-tight text-slate-950">{t('germanText')}</h3><PronunciationButton text={headword} /></div>
           <p className="mt-2 text-sm leading-6 text-slate-600">{t('germanHeadwordRequired')}</p>
           <GermanTextFields item={item} onChange={(nextItem) => setGermanDrafts((current) => ({ ...current, [wordType]: { ...nextItem, level: allCefrLevels[0] } }))} />
+          <VocabularySensesEditor senses={item.senses} onChange={(senses) => setGermanDrafts((current) => ({ ...current, [wordType]: { ...item, senses } }))} />
           {duplicates.length > 0 ? <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4" role="status">
             <p className="font-semibold text-amber-950">{t('duplicateWordWarning')}</p>
             <p className="mt-1 text-sm leading-6 text-amber-900">{t('duplicateWordDescription')}</p>
@@ -152,6 +154,12 @@ export function VocabularyCreateView({ learningData, onBack, onAddVocabularyItem
 function createGermanDrafts(): Record<WordType, VocabularyItemData> {
   const base = { id: vocabularyItemId(0), level: allCefrLevels[0], translations: [] }
   return {
+    [wordTypes.adverb]: { ...base, wordType: wordTypes.adverb, headword: '' },
+    [wordTypes.preposition]: { ...base, wordType: wordTypes.preposition, headword: '' },
+    [wordTypes.conjunction]: { ...base, wordType: wordTypes.conjunction, headword: '' },
+    [wordTypes.pronoun]: { ...base, wordType: wordTypes.pronoun, headword: '' },
+    [wordTypes.numeral]: { ...base, wordType: wordTypes.numeral, headword: '' },
+    [wordTypes.expression]: { ...base, wordType: wordTypes.expression, headword: '' },
     [wordTypes.noun]: { ...base, nominative: '', gender: nounGenders.male, plural: '' },
     [wordTypes.adjective]: { ...base, positive: '' },
     [wordTypes.verb]: { ...base, infinitive: '', helper_verb: verbHelperVerbs.haben, conjugation_type: verbConjugationTypes.regular, present: '', preterite: '', perfect: '' },
@@ -159,7 +167,7 @@ function createGermanDrafts(): Record<WordType, VocabularyItemData> {
 }
 
 function getHeadword(item: VocabularyItemData): string {
-  return 'nominative' in item ? item.nominative : 'positive' in item ? item.positive : item.infinitive
+  return getGermanHeadword(item)
 }
 
 function moveTranslation(items: Array<{ id: number; text: string }>, fromIndex: number, toIndex: number): Array<{ id: number; text: string }> {
@@ -169,5 +177,5 @@ function moveTranslation(items: Array<{ id: number; text: string }>, fromIndex: 
   return nextItems
 }
 
-const wordTypeMessageKeys = { [wordTypes.adjective]: 'adjective', [wordTypes.noun]: 'noun', [wordTypes.verb]: 'verb' } as const
+const wordTypeMessageKeys = { [wordTypes.adjective]: 'adjective', [wordTypes.noun]: 'noun', [wordTypes.verb]: 'verb', [wordTypes.adverb]: 'adverb', [wordTypes.preposition]: 'preposition', [wordTypes.conjunction]: 'conjunction', [wordTypes.pronoun]: 'pronoun', [wordTypes.numeral]: 'numeral', [wordTypes.expression]: 'expression' } as const
 const wordStateMessageKeys = { [wordStates.new]: 'wordStateNew', [wordStates.learning]: 'wordStateLearning', [wordStates.known]: 'wordStateKnown', [wordStates.excluded]: 'wordStateExcluded' } as const

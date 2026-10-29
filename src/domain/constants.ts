@@ -4,6 +4,7 @@ export const cefrLevels = {
   b1: 'B1',
   b2: 'B2',
   c1: 'C1',
+  c2: 'C2',
 } as const
 
 export const allCefrLevels = [
@@ -12,6 +13,7 @@ export const allCefrLevels = [
   cefrLevels.b1,
   cefrLevels.b2,
   cefrLevels.c1,
+  cefrLevels.c2,
 ] as const
 
 export type CefrLevel = (typeof cefrLevels)[keyof typeof cefrLevels]
@@ -20,9 +22,15 @@ export const wordTypes = {
   noun: 'noun',
   adjective: 'adjective',
   verb: 'verb',
+  adverb: 'adverb',
+  preposition: 'preposition',
+  conjunction: 'conjunction',
+  pronoun: 'pronoun',
+  numeral: 'numeral',
+  expression: 'expression',
 } as const
 
-export const allWordTypes = [wordTypes.noun, wordTypes.adjective, wordTypes.verb] as const
+export const allWordTypes = [wordTypes.noun, wordTypes.adjective, wordTypes.verb, wordTypes.adverb, wordTypes.preposition, wordTypes.conjunction, wordTypes.pronoun, wordTypes.numeral, wordTypes.expression] as const
 
 export type WordType = (typeof wordTypes)[keyof typeof wordTypes]
 

@@ -35,7 +35,7 @@ Clearing data removes the local Learning data and Preferences after confirmation
 
 Optional Google Drive sync is implemented. [Setup and privacy notes](docs/google-drive-sync.md) describe the OAuth client configuration and the data sent. The app saves locally first, uses only the hidden app-data folder and keeps access tokens in memory. Copies are replaced in full with explicit direction controls; there is no merging or app account. Real Google authorization still requires the deployment owner’s OAuth client.
 
-For the current implementation effort, selectable grammar fields and additional vocabulary-generation validation are explicitly retired requirements. The existing generated vocabulary and converter are retained unchanged; this effort does not regenerate or revalidate their content. Duplicate-headword warning and allowed-save behavior are retained.
+Selectable grammar fields remain retired. The stage 2 corpus update adds validation and curated expansion, superseding the earlier deferral of vocabulary-generation checks. Duplicate-headword warning and allowed-save behavior are retained.
 
 ## Daily mix
 
@@ -43,7 +43,7 @@ Session setup also offers a Daily mix of New, Learning and Known words, initiall
 
 ## Appearance
 
-Settings offers Study (green ink and clear reading surfaces) and Playful (bright blue with sunny accents). The saved style covers every view and popup, travels with the Data document, and preserves assessment meanings and learning rules. Both use local system fonts and respect reduced motion. Light/dark/system colour schemes and new game mechanics remain separate future work (#25).
+Settings offers Study (green ink and clear reading surfaces) and Playful (bright blue with sunny accents). The saved style covers every view and popup, travels with the Data document, and preserves assessment meanings and learning rules. Both use local system fonts and respect reduced motion. Light, Dark and System colour schemes combine independently with either style. Optional achievements use current learning evidence without changing learning rules.
 
 ## Installation and offline use
 
@@ -68,3 +68,9 @@ No license has been selected yet.
 The speaker icon is from Radix Icons, Copyright (c) 2022 WorkOS, under the [MIT license](public/radix-icons-LICENSE.txt). Its license is included in production builds.
 
 Appearance settings independently combine Study or Playful with Light, Dark or System. System follows device changes. Optional achievements on Progression show current milestones from existing correct-assessment statistics and valid study days, without changing learning rules. They are disabled by default.
+
+## Vocabulary corpus
+
+The built-in corpus covers A1–C2 and nine word types, including function words and fixed expressions. Sixteen broad categories support browsing and Session selection. Adjectives can record comparison forms; each meaning/construction can carry its own grammar notes. All legacy IDs and progress remain stable, including personal German replacements on reclassified numerals/adverbs.
+
+Run `node scripts/rebuild-vocabulary-corpus.mjs` to apply the tracked expansion and regenerate chunks, indexes and the audit. Run it twice to check idempotence. Do not use the old ignored generator to replace this corpus. [Corpus method and audit limits](docs/vocabulary/README.md) distinguish whole-corpus structural checks from focused editorial review. [Source notes](docs/research/vocabulary-sources.md) record attribution and the gaps in legacy provenance.

@@ -13,8 +13,8 @@ import { VocabularyLearningRecord } from '../src/domain/vocabulary'
 
 const settings = SessionSettings.createDefault().toData()
 
-assert.deepEqual(settings.cefrLevels, ['A1', 'A2', 'B1', 'B2', 'C1'])
-assert.deepEqual(settings.wordTypes, ['noun', 'adjective', 'verb'])
+assert.deepEqual(settings.cefrLevels, ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
+assert.deepEqual(settings.wordTypes, ['noun', 'adjective', 'verb', 'adverb', 'preposition', 'conjunction', 'pronoun', 'numeral', 'expression'])
 assert.equal(settings.firstCardSide, cardSides.german)
 assert.equal(settings.firstCardSide, 'de')
 

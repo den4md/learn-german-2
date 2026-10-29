@@ -1,4 +1,5 @@
 import type { InterfaceLanguage } from './preferences'
+import builtinCategories from '../default-vocabulary-set/categories.json'
 
 declare const categoryIdBrand: unique symbol
 export type CategoryId = number & { readonly [categoryIdBrand]: 'CategoryId' }
@@ -13,8 +14,7 @@ export interface CategoryCatalogData {
 export interface CategoryFilter { categoryIds?: CategoryId[]; uncategorized?: boolean }
 export type CategoryNameErrors = Partial<Record<InterfaceLanguage, 'required' | 'duplicate'>>
 
-// The corpus update supplies built-in categories and assignments separately (#72).
-export const defaultCategories: readonly CategoryData[] = []
+export const defaultCategories: readonly CategoryData[] = builtinCategories.map((item) => ({ ...item, id: categoryId(item.id) }))
 
 export function categoryId(value: number): CategoryId {
   if (!Number.isSafeInteger(value) || value === 0) throw new Error('A Category ID must be a nonzero safe integer.')

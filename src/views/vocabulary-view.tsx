@@ -1,3 +1,4 @@
+import { VocabularySensesEditor } from '../components/vocabulary-senses'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { allCefrLevels, allWordTypes, nounGenders, orderingDirections, orderingSources, verbConjugationTypes, verbHelperVerbs, wordStates, wordTypes } from '../domain/constants'
 import type { CefrLevel, OrderingDirection, OrderingSource, VocabularyOrigin, WordState, WordType } from '../domain/constants'
@@ -170,7 +171,7 @@ export function VocabularyView({
           <CollapsibleControls title={t('filters')} badge={activeFilterGroupCount > 0 ? <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">{t('activeFilterGroups')}: {activeFilterGroupCount}</span> : undefined}>
             <div className="grid gap-6 md:grid-cols-2" inert={showSelected}>
               <CheckboxGroup label={t('cefrLevels')} selectedValues={routeState.cefrLevels} values={allCefrLevels} onToggle={(level) => changeResultState({ cefrLevels: toggleValue(routeState.cefrLevels, level) })} />
-              <CheckboxGroup label={t('wordTypes')} labels={{ [wordTypes.noun]: t('noun'), [wordTypes.adjective]: t('adjective'), [wordTypes.verb]: t('verb') }} selectedValues={routeState.wordTypes} values={allWordTypes} onToggle={(wordType) => changeResultState({ wordTypes: toggleValue(routeState.wordTypes, wordType) })} />
+              <CheckboxGroup label={t('wordTypes')} labels={{ [wordTypes.noun]: t('noun'), [wordTypes.adjective]: t('adjective'), [wordTypes.verb]: t('verb'), [wordTypes.adverb]: t('adverb'), [wordTypes.preposition]: t('preposition'), [wordTypes.conjunction]: t('conjunction'), [wordTypes.pronoun]: t('pronoun'), [wordTypes.numeral]: t('numeral'), [wordTypes.expression]: t('expression') }} selectedValues={routeState.wordTypes} values={allWordTypes} onToggle={(wordType) => changeResultState({ wordTypes: toggleValue(routeState.wordTypes, wordType) })} />
               <CheckboxGroup label={t('wordState')} labels={Object.fromEntries(Object.values(wordStates).map((state) => [state, t(wordStateMessageKeys[state])]))} selectedValues={routeState.wordStates} values={Object.values(wordStates)} onToggle={(state) => changeResultState({ wordStates: toggleValue(routeState.wordStates, state) })} />
               <FavouriteFilter selectedValues={routeState.favourites} onToggle={(value) => changeResultState({ favourites: toggleValue(routeState.favourites, value) })} />
               <VocabularyOriginFilter selectedValues={routeState.vocabularyOrigins} onChange={(vocabularyOrigins) => changeResultState({ vocabularyOrigins })} />
@@ -533,7 +534,7 @@ function VocabularyEditForm({
           <div className="flex items-center gap-2"><h3 className="text-xl font-bold tracking-tight text-slate-950">{t('germanText')}</h3><PronunciationButton text={getGermanHeadword(item)} /></div>
           {hasDefaultVocabularyItem ? <button className="font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 active:translate-y-px focus:outline-none focus:ring-4 focus:ring-blue-100" onClick={() => setItem((currentItem) => ({ ...defaultVocabularyItem, translations: currentItem.translations }))} type="button">{t('resetGerman')}</button> : null}
         </div>
-        <GermanTextFields item={item} onChange={setItem} />
+        <GermanTextFields item={item} onChange={setItem} /><VocabularySensesEditor senses={item.senses} onChange={(senses) => setItem({ ...item, senses })} />
       </section>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
@@ -567,11 +568,12 @@ export function GermanTextFields({ item, onChange }: { item: VocabularyItemData;
   const { t } = useInterfaceLanguage()
   const inputClassName = 'mt-2 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-slate-950 outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100'
 
+  if ('headword' in item) return <label className="mt-5 block text-sm font-semibold text-slate-700">{t('headword')}<input className={inputClassName} value={item.headword} onChange={(event) => onChange({ ...item, headword: event.target.value })} /></label>
   if ('nominative' in item) {
     return <div className="mt-5 grid gap-4 sm:grid-cols-3"><label className="text-sm font-semibold text-slate-700">{t('nominative')}<input className={inputClassName} onChange={(event) => onChange({ ...item, nominative: event.target.value })} value={item.nominative} /></label><label className="text-sm font-semibold text-slate-700">{t('nounGender')}<select className={inputClassName} onChange={(event) => onChange({ ...item, gender: event.target.value as typeof item.gender })} value={item.gender}>{Object.values(nounGenders).map((gender) => <option key={gender} value={gender}>{gender}</option>)}</select></label><label className="text-sm font-semibold text-slate-700">{t('nounPlural')}<input className={inputClassName} onChange={(event) => onChange({ ...item, plural: event.target.value })} value={item.plural} /></label></div>
   }
   if ('positive' in item) {
-    return <label className="mt-5 block max-w-xl text-sm font-semibold text-slate-700">{t('positive')}<input className={inputClassName} onChange={(event) => onChange({ ...item, positive: event.target.value })} value={item.positive} /></label>
+    return <div className="mt-5 grid gap-4 sm:grid-cols-3">{(['positive', 'comparative', 'superlative'] as const).map((field) => <label className="text-sm font-semibold text-slate-700" key={field}>{t(field)}<input className={inputClassName} onChange={(event) => onChange({ ...item, [field]: event.target.value })} value={item[field] ?? ''} /></label>)}</div>
   }
   return <div className="mt-5 grid gap-4 sm:grid-cols-2"><label className="text-sm font-semibold text-slate-700">{t('infinitive')}<input className={inputClassName} onChange={(event) => onChange({ ...item, infinitive: event.target.value })} value={item.infinitive} /></label><label className="text-sm font-semibold text-slate-700">{t('verbHelperVerb')}<select className={inputClassName} onChange={(event) => onChange({ ...item, helper_verb: event.target.value as typeof item.helper_verb })} value={item.helper_verb}>{Object.values(verbHelperVerbs).map((helperVerb) => <option key={helperVerb} value={helperVerb}>{helperVerb}</option>)}</select></label><label className="text-sm font-semibold text-slate-700">{t('verbConjugationType')}<select className={inputClassName} onChange={(event) => onChange({ ...item, conjugation_type: event.target.value as typeof item.conjugation_type })} value={item.conjugation_type}>{Object.values(verbConjugationTypes).map((conjugationType) => <option key={conjugationType} value={conjugationType}>{conjugationType}</option>)}</select></label><label className="text-sm font-semibold text-slate-700">{t('verbPresent')}<input className={inputClassName} onChange={(event) => onChange({ ...item, present: event.target.value })} value={item.present} /></label><label className="text-sm font-semibold text-slate-700">{t('verbPreterite')}<input className={inputClassName} onChange={(event) => onChange({ ...item, preterite: event.target.value })} value={item.preterite} /></label><label className="text-sm font-semibold text-slate-700">{t('verbPerfect')}<input className={inputClassName} onChange={(event) => onChange({ ...item, perfect: event.target.value })} value={item.perfect} /></label></div>
 }
@@ -588,14 +590,11 @@ function Metadata({ label, value }: { label: string; value: string }) {
   return <div><dt className="font-medium text-slate-600">{label}</dt><dd className="mt-1 font-semibold text-slate-950">{value}</dd></div>
 }
 
-const wordTypeMessageKeys = { [wordTypes.adjective]: 'adjective', [wordTypes.noun]: 'noun', [wordTypes.verb]: 'verb' } as const
+const wordTypeMessageKeys = { [wordTypes.adjective]: 'adjective', [wordTypes.noun]: 'noun', [wordTypes.verb]: 'verb', [wordTypes.adverb]: 'adverb', [wordTypes.preposition]: 'preposition', [wordTypes.conjunction]: 'conjunction', [wordTypes.pronoun]: 'pronoun', [wordTypes.numeral]: 'numeral', [wordTypes.expression]: 'expression' } as const
 const wordStateMessageKeys = { [wordStates.new]: 'wordStateNew', [wordStates.learning]: 'wordStateLearning', [wordStates.known]: 'wordStateKnown', [wordStates.excluded]: 'wordStateExcluded' } as const
 function getVocabularySearchText(item: ResolvedVocabularyItemData): string {
-  return 'nominative' in item
-    ? [item.nominative, item.gender, item.plural, ...item.translations].join(' ')
-    : 'positive' in item
-      ? [item.positive, ...item.translations].join(' ')
-      : [item.infinitive, item.helper_verb, item.conjugation_type, item.present, item.preterite, item.perfect, ...item.translations].join(' ')
+  const grammar = 'nominative' in item ? [item.gender, item.plural] : 'positive' in item ? [item.comparative, item.superlative] : 'infinitive' in item ? [item.helper_verb, item.conjugation_type, item.present, item.preterite, item.perfect] : []
+  return [getGermanHeadword(item), ...item.translations, ...grammar, ...(item.senses ?? []).flatMap(sense => [sense.label, sense.construction, ...sense.grammarNotes])].join(' ')
 }
 
 function toVocabularyItemData(item: ResolvedVocabularyItemData): VocabularyItemData {
@@ -604,9 +603,10 @@ function toVocabularyItemData(item: ResolvedVocabularyItemData): VocabularyItemD
 }
 
 function toVocabularyItemTextData(item: VocabularyItemData): VocabularyItemTextData {
-  if ('nominative' in item) return { wordType: wordTypes.noun, nominative: item.nominative, gender: item.gender, plural: item.plural }
-  if ('positive' in item) return { wordType: wordTypes.adjective, positive: item.positive }
-  return { wordType: wordTypes.verb, infinitive: item.infinitive, helper_verb: item.helper_verb, conjugation_type: item.conjugation_type, present: item.present, preterite: item.preterite, perfect: item.perfect }
+  if ('headword' in item) return { wordType: item.wordType, headword: item.headword, senses: item.senses }
+  if ('nominative' in item) return { senses: item.senses, wordType: wordTypes.noun, nominative: item.nominative, gender: item.gender, plural: item.plural }
+  if ('positive' in item) return { wordType: wordTypes.adjective, positive: item.positive, comparative: item.comparative, superlative: item.superlative, senses: item.senses }
+  return { senses: item.senses, wordType: wordTypes.verb, infinitive: item.infinitive, helper_verb: item.helper_verb, conjugation_type: item.conjugation_type, present: item.present, preterite: item.preterite, perfect: item.perfect }
 }
 
 function sameGermanText(left: VocabularyItemTextData, right: VocabularyItemTextData): boolean {

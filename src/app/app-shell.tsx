@@ -65,7 +65,7 @@ export function AppFooter() {
   return (
     <footer className="mt-auto border-t border-slate-200 bg-white">
       <div className="mx-auto w-full max-w-6xl px-6 py-4 text-sm text-slate-500 sm:px-10">
-        Version {appVersion}
+        Version {appVersion}<a className="ml-4 underline underline-offset-4" href={`${import.meta.env.BASE_URL}vocabulary-sources.txt`} target="_blank" rel="noreferrer">Netzverb vocabulary · CC BY-SA 4.0</a>
       </div>
     </footer>
   )

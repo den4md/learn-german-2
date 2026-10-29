@@ -43,7 +43,7 @@ _Avoid_: sync merge, reconciliation
 ## Vocabulary
 
 **Category**:
-A flat topic shared by any number of Vocabulary items. Its German name is required; optional English and Russian names fall back to German in the Interface language. Built-in Category IDs are stable positive integers starting at one; user-created IDs are negative, decrease monotonically, and are never reused. Zero is not a Category ID. The initial built-in catalog is empty; corpus tagging belongs to the Default-vocabulary-set update.
+A flat topic shared by any number of Vocabulary items. Its German name is required; optional English and Russian names fall back to German in the Interface language. Built-in Category IDs are stable positive integers starting at one; user-created IDs are negative, decrease monotonically, and are never reused. Zero is not a Category ID. The built-in catalog covers sixteen broad topics, with base assignments supplemented by personal changes.
 _Avoid_: folder, Word type, language-specific category
 
 **Category catalog**:
@@ -95,7 +95,7 @@ A temporary criterion used only to browse Vocabulary items. A user may filter by
 _Avoid_: session filter, saved filter
 
 **Vocabulary sorting**:
-A temporary, prioritised order for Vocabulary results. It uses CEFR level, Word type, German translation, Favourite status, Vocabulary origin, and Last updated as criteria; each criterion may have no sorting or one of two directions. German translation sorts alphabetically, ignoring a noun’s initial German article while retaining it in display and pronunciation. Vocabulary origin can put Default or User-added vocabulary items first. Word type sorts adjective, noun, verb or the reverse. With no active criterion, results retain their imported Default-vocabulary-set order. Vocabulary sorting does not shuffle results.
+A temporary, prioritised order for Vocabulary results. It uses CEFR level, Word type, German translation, Favourite status, Vocabulary origin, and Last updated as criteria; each criterion may have no sorting or one of two directions. German translation sorts alphabetically, ignoring a noun’s initial German article while retaining it in display and pronunciation. Vocabulary origin can put Default or User-added vocabulary items first. Word type sorts the supported names alphabetically or in reverse. With no active criterion, results retain their imported Default-vocabulary-set order. Vocabulary sorting does not shuffle results.
 _Avoid_: Vocabulary ordering, Session sorting, sort preset
 
 **Last updated**:
@@ -107,7 +107,7 @@ One German word or expression in a vocabulary set. It contains grammatical and t
 _Avoid_: card, question
 
 **CEFR level**:
-The Common European Framework of Reference language-proficiency level assigned to a Vocabulary item. The current Default vocabulary set represents A1, A2, B1, B2, and C1.
+The Common European Framework of Reference language-proficiency level assigned to a Vocabulary item. The current Default vocabulary set represents A1, A2, B1, B2, C1, and C2. Levels are editorial learning estimates, including inherited assignments, rather than certification of an individual word.
 _Avoid_: difficulty score
 
 **German text**:
@@ -123,8 +123,8 @@ A Vocabulary item created and owned by the user, stored in Learning data under i
 _Avoid_: personal word, custom override
 
 **Word type**:
-The data classification of a vocabulary item: noun, adjective, or verb. It is a data classification, not a general linguistic classification.
-_Avoid_: grammar category
+Noun, adjective, verb, adverb, preposition, conjunction, pronoun, numeral or expression. Correcting the type of an existing Default vocabulary item preserves its ID and progress; supported legacy German-text replacements still apply.
+_Avoid_: Category, Word state
 
 **Noun gender**:
 The grammatical category recorded for a noun Vocabulary item. The only stored values are Male, Female, Neutral, and Plural.
@@ -274,7 +274,7 @@ The Limited session's final review window before applying Session outcomes, cont
 _Avoid_: persisted deadline, undo window
 
 **Sorting criterion**:
-One criterion that sorts Session entries, selected from CEFR level, Word type, German translation, Favourite status, Vocabulary origin, and Last updated. The user sets the priority of the criteria and sets each to no sorting or one of two directions. If every criterion has no sorting, the app shuffles all matching items. An Unlimited session reapplies its Sorting criteria when it selects a Candidate page; shuffle randomizes each new page, while a selected page keeps its order. The default is CEFR level A1 to C1, then German translation A to Z, with all other criteria inactive.
+One criterion that sorts Session entries, selected from CEFR level, Word type, German translation, Favourite status, Vocabulary origin, and Last updated. The user sets the priority of the criteria and sets each to no sorting or one of two directions. If every criterion has no sorting, the app shuffles all matching items. An Unlimited session reapplies its Sorting criteria when it selects a Candidate page; shuffle randomizes each new page, while a selected page keeps its order. The default is CEFR level A1 to C2, then German translation A to Z, with all other criteria inactive.
 _Avoid_: Ordering source, sort preset
 
 **Candidate page**:
@@ -314,7 +314,7 @@ The saved normal and slower repeat speeds, defaulting to 1.0 and 0.8, from 0.5 t
 _Avoid_: word-specific speed, saved playback counter
 
 **German card side**:
-The flashcard side showing the German headword, CEFR level, Word type, and all available noun or verb grammatical characteristics. Grammar fields are not selectable.
+The flashcard side showing the German headword, CEFR level, Word type, and all available available grammatical characteristics, comparisons and construction-specific notes. Grammar fields are not selectable.
 _Avoid_: front side, question side
 
 **Russian card side**:
@@ -338,3 +338,7 @@ _Avoid_: Visual style, exercise mode
 **Achievements**:
 Optional indicators of current learning evidence: one or one hundred correct recall assessments, and seven valid study days. Disabled by default, derived from existing statistics and valid days, including older data, and corrected when the underlying evidence changes. They grant no score, Word-state changes or streak protection.
 _Avoid_: permanent reward, mastery evidence
+
+**Vocabulary construction**:
+A meaning or use distinguished by a German label, a German construction and its own grammar notes, such as the governed case or reflexive use. An item may contain several constructions; they supplement its word forms and remain hidden on the Russian prompt side. German-text replacements include constructions and comparison forms.
+_Avoid_: Category, exercise mode

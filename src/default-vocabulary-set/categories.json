@@ -1,0 +1,130 @@
+[
+  {
+    "id": 1,
+    "names": {
+      "de": "Allgemeiner Wortschatz",
+      "en": "General language",
+      "ru": "Общая лексика"
+    }
+  },
+  {
+    "id": 2,
+    "names": {
+      "de": "Alltag und Wohnen",
+      "en": "Daily life and home",
+      "ru": "Быт и жильё"
+    }
+  },
+  {
+    "id": 3,
+    "names": {
+      "de": "Menschen und Beziehungen",
+      "en": "People and relationships",
+      "ru": "Люди и отношения"
+    }
+  },
+  {
+    "id": 4,
+    "names": {
+      "de": "Essen und Trinken",
+      "en": "Food and drink",
+      "ru": "Еда и напитки"
+    }
+  },
+  {
+    "id": 5,
+    "names": {
+      "de": "Natur und Umwelt",
+      "en": "Nature and environment",
+      "ru": "Природа и окружающая среда"
+    }
+  },
+  {
+    "id": 6,
+    "names": {
+      "de": "Reisen und Verkehr",
+      "en": "Travel and transport",
+      "ru": "Путешествия и транспорт"
+    }
+  },
+  {
+    "id": 7,
+    "names": {
+      "de": "Arbeit und Wirtschaft",
+      "en": "Work and business",
+      "ru": "Работа и экономика"
+    }
+  },
+  {
+    "id": 8,
+    "names": {
+      "de": "Körper und Gesundheit",
+      "en": "Body and health",
+      "ru": "Тело и здоровье"
+    }
+  },
+  {
+    "id": 9,
+    "names": {
+      "de": "Politik und Gesellschaft",
+      "en": "Politics and society",
+      "ru": "Политика и общество"
+    }
+  },
+  {
+    "id": 10,
+    "names": {
+      "de": "Recht und Verwaltung",
+      "en": "Law and administration",
+      "ru": "Право и управление"
+    }
+  },
+  {
+    "id": 11,
+    "names": {
+      "de": "Wissenschaft und Technik",
+      "en": "Science and technology",
+      "ru": "Наука и техника"
+    }
+  },
+  {
+    "id": 12,
+    "names": {
+      "de": "Kultur und Medien",
+      "en": "Culture and media",
+      "ru": "Культура и медиа"
+    }
+  },
+  {
+    "id": 13,
+    "names": {
+      "de": "Lernen und Sprache",
+      "en": "Learning and language",
+      "ru": "Учёба и язык"
+    }
+  },
+  {
+    "id": 14,
+    "names": {
+      "de": "Gefühle und Persönlichkeit",
+      "en": "Feelings and personality",
+      "ru": "Чувства и характер"
+    }
+  },
+  {
+    "id": 15,
+    "names": {
+      "de": "Zeit, Ort und Zahlen",
+      "en": "Time, place and numbers",
+      "ru": "Время, место и числа"
+    }
+  },
+  {
+    "id": 16,
+    "names": {
+      "de": "Denken und Argumentieren",
+      "en": "Thinking and argument",
+      "ru": "Мышление и аргументация"
+    }
+  }
+]
