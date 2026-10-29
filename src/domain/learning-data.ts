@@ -10,6 +10,7 @@ import type { VocabularyItemId } from './identifiers'
 import { recallSelfAssessments, sessionTypes } from './constants'
 import { checkTypedGermanAnswer } from './typed-answer'
 import { getGermanHeadword } from './vocabulary'
+import { createMultipleChoiceQuestion } from './multiple-choice'
 import { categoryId, normalizeCategoryCatalog, resolveCategories, withCategoryNames } from './categories'
 import type { CategoryCatalogData, CategoryData, CategoryId, CategoryNames } from './categories'
 
@@ -276,6 +277,25 @@ export class LearningData {
     const answer = checkTypedGermanAnswer(input, getGermanHeadword(item), checkedAt, reveal)
     const next = new LearningData({ ...this.data, activeSession: session.recordTypedAnswer(entryIndex, answer).toData() })
     return sessionAssessmentType(session.type, session.entryAt(entryIndex).baseline?.wordState) === sessionTypes.knowledgeCheck ? next : next.assessActiveSessionEntry(entryIndex, answer.verdict === 'correct' ? recallSelfAssessments.correct : recallSelfAssessments.incorrect, checkedAt)
+  }
+
+  prepareActiveMultipleChoice(entryIndex: number, item: VocabularyItemData, pool: readonly VocabularyItemData[]): LearningData {
+    const session = this.requireActiveSession()
+    if (session.entryAt(entryIndex).vocabularyItemId !== item.id) throw new Error('The question belongs to another Vocabulary item.')
+    if (session.entryAt(entryIndex).toData().multipleChoice !== undefined) return this
+    const settings = session.toData().settings
+    const question = createMultipleChoiceQuestion(item, pool, settings.firstCardSide, settings.multipleChoiceOptionCount ?? 4)
+    return new LearningData({ ...this.data, activeSession: session.prepareMultipleChoice(entryIndex, question).toData() })
+  }
+
+  submitActiveMultipleChoice(entryIndex: number, selectedOptionIndex: number | undefined, checkedAt: string): LearningData {
+    const session = this.requireActiveSession()
+    const answered = session.answerMultipleChoice(entryIndex, selectedOptionIndex, checkedAt)
+    const next = new LearningData({ ...this.data, activeSession: answered.toData() })
+    const question = answered.entryAt(entryIndex).toData().multipleChoice!
+    // Insufficient distractors fall back to explicit self-assessment, without a penalty.
+    if (question.options.length < 2 || sessionAssessmentType(session.type, session.entryAt(entryIndex).baseline?.wordState) === sessionTypes.knowledgeCheck) return next
+    return next.assessActiveSessionEntry(entryIndex, question.verdict === 'correct' ? recallSelfAssessments.correct : recallSelfAssessments.incorrect, checkedAt)
   }
 
   endActiveSession(endedAt: string): LearningData {

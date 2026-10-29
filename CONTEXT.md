@@ -153,8 +153,12 @@ _Avoid_: deleted, removed
 ## Sessions and assessment
 
 **Exercise mode**:
-How a Session presents an item: Flashcards or typing the German answer from Russian translations. It is independent of the Session type and its eligible Word states. Older Sessions use Flashcards.
+How a Session presents an item: Flashcards, typing the German answer from Russian translations, or choosing a translation in either direction. It is independent of the Session type and its eligible Word states. Older Sessions use Flashcards.
 _Avoid_: Session type, learning state
+
+**Multiple-choice question**:
+A German or Russian prompt with one recorded correct translation and distinct alternatives. The requested option count is two to ten, default four. Known shared translations and identical headwords are excluded from alternatives, favouring related categories, word types and spelling. The prompt, options and their order remain fixed after first display. A smaller safe pool reduces the count; fewer than two options requires explicit self-assessment after reveal, without an automatic penalty. Checked choices and corrections replace previous statistics; Knowledge-check items still require explicit classification. Learning score and Word state change at Session end.
+_Avoid_: Session type, independent mastery evidence
 
 **Typed German answer**:
 The latest checked input, expected German headword and check result recorded in a Session entry. Matching preserves case, articles, umlauts and ß, while normalizing Unicode and whitespace; an explicitly optional leading (sich) accepts either form. Learning and Repetition checks record recall assessments, with a user correction available; Knowledge-check still requires explicit classification. A draft is temporary; checked answers survive reload and remain in history. The check does not calculate a Session outcome.

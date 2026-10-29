@@ -190,6 +190,14 @@ export function App() {
     saveLearningData(learningData.submitActiveTypedAnswer(entryIndex, input, item, new Date().toISOString(), reveal))
   }
 
+  const prepareMultipleChoice = (entryIndex: number, item: VocabularyItemData, pool: VocabularyItemData[]) => {
+    saveLearningData(learningData.prepareActiveMultipleChoice(entryIndex, item, pool))
+  }
+
+  const submitMultipleChoice = (entryIndex: number, selectedOptionIndex: number | undefined) => {
+    saveLearningData(learningData.submitActiveMultipleChoice(entryIndex, selectedOptionIndex, new Date().toISOString()))
+  }
+
   const selectNextActiveSessionCandidatePage = (vocabularyItemIds: VocabularyItemId[]) => {
     const nextLearningData = learningData.selectNextActiveSessionCandidatePage(vocabularyItemIds, new Date().toISOString())
     saveLearningData(nextLearningData)
@@ -391,6 +399,8 @@ export function App() {
               onAssessmentTransitionChange={setSessionTransitionData}
               onAssessEntry={assessActiveSessionEntry}
               onSubmitTypedAnswer={submitTypedAnswer}
+              onPrepareMultipleChoice={prepareMultipleChoice}
+              onSubmitMultipleChoice={submitMultipleChoice}
               onChangeFavouriteStatus={changeVocabularyItemFavouriteStatus}
               onCompleteSession={completeActiveSession}
               onEndSession={endActiveSession}

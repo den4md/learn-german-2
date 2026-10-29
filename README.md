@@ -37,6 +37,30 @@ Optional Google Drive sync is implemented. [Setup and privacy notes](docs/google
 
 Selectable grammar fields remain retired. The stage 2 corpus update adds validation and curated expansion, superseding the earlier deferral of vocabulary-generation checks. Duplicate-headword warning and allowed-save behavior are retained.
 
+## Translation choices
+
+Session setup offers Choose translation alongside Flashcards and Type German.
+Choose German to Russian or Russian to German, with 2-10 answer options, default
+4. Number keys 1-9 and 0 choose the corresponding option while the card has focus.
+Choices favour shared topics, the same word type and similar spelling. Known
+shared translations, repeated headwords and duplicate options are excluded.
+This uses recorded vocabulary data; an unrecorded synonym can still need a
+manual correction through Count as correct or Count as incorrect.
+
+Questions save their prompt and shuffled options when first shown. Reloads and
+later word edits preserve that snapshot, and history keeps the selected and
+expected answers. A smaller distinct pool reduces the option count. Fewer than
+two options falls back to reveal and explicit self-assessment without a penalty.
+Wrong answers and revealing an available question count as incorrect recall in
+Learning/Repetition. Knowledge-check items still need explicit classification.
+Retrying or correcting replaces earlier statistics. Word state and score change
+at Session end, using the same rules as the other exercises.
+
+`scripts/verify-multiple-choice.ts` checks selection, persistence, corrections
+and deferred outcomes. With the one dev server running,
+`/learn-german-2/scripts/verify-multiple-choice.html` checks the real UI using an
+in-memory store without modifying browser Learning data.
+
 ## Daily mix
 
 Session setup also offers a Daily mix of New, Learning and Known words, initially 20/60/20. Relative-share sliders normalize automatically, zero excludes a group, and depleted groups redistribute only to other enabled groups. Lower-score Learning words are more likely to be selected. Each card follows its original state’s classification or recall rules, in either exercise mode; state and score outcomes still apply at Session end. Limited selection is fixed; Unlimited pages exclude all presented IDs before sampling. This is a balanced Session, without a calendar quota or automatic schedule.

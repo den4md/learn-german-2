@@ -4,6 +4,8 @@ import type { CategoryFilter } from './categories'
 import type { CefrLevel, LearningStatisticsData, WordState, WordType } from './vocabulary'
 import { normalizeVocabularyOrigins } from './vocabulary-origin'
 import type { TypedAnswerData } from './typed-answer'
+import { copyMultipleChoice } from './multiple-choice'
+import type { MultipleChoiceData } from './multiple-choice'
 import { validBalancedMix } from './balanced-selection'
 import type { BalancedMix } from './balanced-selection'
 import {
@@ -58,6 +60,7 @@ export interface OrderingSourceData {
 export interface SessionSettingsData extends CategoryFilter {
   balancedMix?: BalancedMix
   exerciseMode?: ExerciseMode
+  multipleChoiceOptionCount?: number
   vocabularyOrigins?: VocabularyOrigin[]
   cefrLevels: CefrLevel[]
   wordTypes: WordType[]
@@ -70,6 +73,7 @@ export interface SessionSettingsData extends CategoryFilter {
 }
 
 export interface SessionEntryData {
+  multipleChoice?: MultipleChoiceData
   typedAnswer?: TypedAnswerData
   vocabularyItemId: VocabularyItemId
   shownAt?: string
@@ -118,6 +122,8 @@ export class SessionSettings {
   private readonly data: SessionSettingsData
 
   private constructor(data: SessionSettingsData) {
+    const optionCount = data.multipleChoiceOptionCount ?? 4
+    if (!Number.isInteger(optionCount) || optionCount < 2 || optionCount > 10) throw new Error('Choose between two and ten answer options.')
     if (data.balancedMix && !validBalancedMix(data.balancedMix)) throw new Error('Choose at least one positive Daily mix share.')
     if (data.itemLimit !== undefined && (!Number.isSafeInteger(data.itemLimit) || data.itemLimit <= 0)) {
       throw new Error('The Item limit must be a positive whole number.')
@@ -165,7 +171,7 @@ export class SessionEntry {
   }
 
   static fromData(data: SessionEntryData): SessionEntry {
-    return new SessionEntry({ ...data, typedAnswer: data.typedAnswer === undefined ? undefined : { ...data.typedAnswer }, baseline: copySessionEntryBaseline(data.baseline), transition: copySessionEntryTransition(data.transition) })
+    return new SessionEntry({ ...data, multipleChoice: copyMultipleChoice(data.multipleChoice), typedAnswer: data.typedAnswer === undefined ? undefined : { ...data.typedAnswer }, baseline: copySessionEntryBaseline(data.baseline), transition: copySessionEntryTransition(data.transition) })
   }
 
   get vocabularyItemId(): VocabularyItemId {
@@ -227,7 +233,7 @@ export class SessionEntry {
   }
 
   toData(): SessionEntryData {
-    return { ...this.data, typedAnswer: this.data.typedAnswer === undefined ? undefined : { ...this.data.typedAnswer }, baseline: copySessionEntryBaseline(this.data.baseline), transition: copySessionEntryTransition(this.data.transition) }
+    return { ...this.data, multipleChoice: copyMultipleChoice(this.data.multipleChoice), typedAnswer: this.data.typedAnswer === undefined ? undefined : { ...this.data.typedAnswer }, baseline: copySessionEntryBaseline(this.data.baseline), transition: copySessionEntryTransition(this.data.transition) }
   }
 }
 
@@ -396,6 +402,26 @@ export class Session {
     })
   }
 
+  prepareMultipleChoice(index: number, question: MultipleChoiceData): Session {
+    this.assertActive()
+    if (this.data.settings.exerciseMode !== exerciseModes.multipleChoice) throw new Error('This Session does not use multiple choice.')
+    const entry = this.entryAt(index)
+    if (entry.shownAt === undefined || question.vocabularyItemId !== entry.vocabularyItemId) throw new Error('Show the matching Session entry before preparing choices.')
+    if (entry.toData().multipleChoice !== undefined) return this
+    return new Session({ ...this.data, entries: this.data.entries.map((item, position) => position === index ? { ...item, multipleChoice: copyMultipleChoice(question) } : item) })
+  }
+
+  answerMultipleChoice(index: number, selectedOptionIndex: number | undefined, checkedAt: string): Session {
+    this.assertActive()
+    if (this.data.settings.exerciseMode !== exerciseModes.multipleChoice) throw new Error('This Session does not use multiple choice.')
+    const entry = this.entryAt(index)
+    const question = entry.toData().multipleChoice
+    if (entry.shownAt === undefined || question === undefined) throw new Error('Prepare the question before answering.')
+    if (selectedOptionIndex !== undefined && (!Number.isInteger(selectedOptionIndex) || selectedOptionIndex < 0 || selectedOptionIndex >= question.options.length)) throw new Error('Choose an available answer option.')
+    const multipleChoice: MultipleChoiceData = { ...question, selectedOptionIndex, checkedAt, verdict: selectedOptionIndex === undefined ? 'revealed' : selectedOptionIndex === question.correctOptionIndex ? 'correct' : 'incorrect' }
+    return new Session({ ...this.data, entries: this.data.entries.map((item, position) => position === index ? { ...entry.withRevealedAt(checkedAt).toData(), multipleChoice } : item), currentEntryIndex: index, lastActionAt: checkedAt })
+  }
+
   recordTypedAnswer(index: number, answer: TypedAnswerData): Session {
     this.assertActive()
     if (this.data.settings.exerciseMode !== exerciseModes.typingGerman) throw new Error('This Session does not use typed German answers.')
@@ -526,11 +552,12 @@ function assertSelfAssessmentMatchesSessionType(
 }
 
 function copySessionSettingsData(data: SessionSettingsData): SessionSettingsData {
-  const exerciseMode = data.exerciseMode === exerciseModes.typingGerman ? exerciseModes.typingGerman : exerciseModes.flashcards
+  const exerciseMode = Object.values(exerciseModes).includes(data.exerciseMode!) ? data.exerciseMode! : exerciseModes.flashcards
   return {
     ...data,
     balancedMix: data.balancedMix === undefined ? undefined : { ...data.balancedMix },
     exerciseMode,
+    multipleChoiceOptionCount: data.multipleChoiceOptionCount ?? 4,
     firstCardSide: exerciseMode === exerciseModes.typingGerman ? cardSides.russian : data.firstCardSide,
     vocabularyOrigins: normalizeVocabularyOrigins(data.vocabularyOrigins),
     categoryIds: normalizeCategoryIds(data.categoryIds),

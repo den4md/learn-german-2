@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Translation-choice checks</title>
+<body class="bg-slate-50 p-4 text-slate-950"><h1 class="text-xl font-bold">Translation-choice checks</h1><pre class="my-3 whitespace-pre-wrap wrap-anywhere text-sm" id="result">Running…</pre><div class="flex flex-wrap gap-3" id="appearance" hidden><label>Style <select id="style"><option value="study">Study</option><option value="playful">Playful</option></select></label><label>Scheme <select id="scheme"><option value="light">Light</option><option value="dark">Dark</option></select></label></div><main class="mx-auto max-w-3xl" id="preview"></main>
+<script type="module">
+import { act, createElement as h, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { MultipleChoiceCard } from '../src/components/multiple-choice-card'
+import { InterfaceLanguageProvider } from '../src/i18n/interface-language-context'
+import { PronunciationProvider } from '../src/components/pronunciation'
+import { App } from '../src/app/app'
+import { AppPopupProvider } from '../src/components/app-popup'
+import { IndexedDbDataDocumentStore } from '../src/storage/indexed-db-data-document-store'
+import { LearningData } from '../src/domain/learning-data'
+import { Session, SessionSettings } from '../src/domain/session'
+import { VocabularyItem } from '../src/domain/vocabulary'
+import '../src/styles.css'
+
+globalThis.IS_REACT_ACT_ENVIRONMENT = true
+const noop = () => {}, now = '2026-10-29T10:00:00Z', container = document.getElementById('preview'), result = document.getElementById('result'), originalUrl = location.href
+const assert = (value, message) => { if (!value) throw new Error(message) }
+const noun = (id, german, russian) => ({ id, level:'A1', nominative:german, gender:'Neutral', plural:'', translations:[russian], categoryIds:[2] })
+const item = noun(-1, 'das Haus', 'дом'), pool = [item, noun(-2,'das Zimmer','комната'), noun(-3,'das Fenster','окно'), noun(-4,'das Dach','крыша'), noun(-5,'das Bett','кровать'), noun(-6,'das Sofa','диван'), noun(-7,'das Bad','ванная'), noun(-8,'das Licht','свет'), noun(-9,'das Tor','ворота'), noun(-10,'das Schloss','замок')]
+let data, submissions = 0, next = 0
+const initial = (type = 'learning', candidates = pool, target = item, count = 4) => LearningData.createEmpty().withUserAddedVocabularyItem(VocabularyItem.fromData(target)).startSession(Session.start('choice-ui',type,SessionSettings.fromData({...SessionSettings.createDefault().toData(),exerciseMode:'multiple-choice',firstCardSide:'ru',multipleChoiceOptionCount:count,itemLimit:1}),[target.id],now)).showActiveSessionEntry(0,now).prepareActiveMultipleChoice(0,target,candidates)
+function Harness({ type = 'learning', target = item, count = 4, disabled = false }) {
+ const [current, setData] = useState(data)
+ const resolved = { ...target, wordState:'learning', learningScore:0, isFavourite:false, learningStatistics:{cardShows:1,correctAssessments:0,incorrectAssessments:0} }
+ return h(InterfaceLanguageProvider,{interfaceLanguage:'en',setInterfaceLanguage:noop},h(PronunciationProvider,{scope:'choices',rates:{normal:1,slow:.8},speech:{available:false,subscribe:()=>noop,speak:noop,cancel:noop}},h(MultipleChoiceCard,{item:resolved,entry:current.activeSession.toData().entries[0],sessionType:type,requestedCount:count,disabled,answerDetails:h('p',null,'German grammar after checking'),actionMenu:null,onSubmit:index=>{submissions++;data=current.submitActiveMultipleChoice(0,index,now);setData(data)},onAssess:value=>{data=current.assessActiveSessionEntry(0,value,now);setData(data)},onContinue:()=>next++,onChangeFavouriteStatus:noop})))
+}
+const root = createRoot(container)
+const click = async text => { const button=[...container.querySelectorAll('button')].find(el=>el.textContent===text);assert(button,'Missing '+text);await act(()=>button.click()) }
+const choose = async text => { const button=[...container.querySelectorAll('button')].find(el=>el.querySelector('span[lang]')?.textContent===text);assert(button,'Missing option '+text);await act(()=>button.click()) }
+const mount = async (component, props = {}) => { await act(()=>root.render(null));await act(()=>root.render(h(component,props))) }
+const wait = async predicate => { for(let index=0;index<200;index++){if(predicate())return;await act(async()=>{await new Promise(resolve=>setTimeout(resolve,20))})}throw new Error('UI did not reach the expected state: '+container.textContent.slice(0,400)) }
+const store = IndexedDbDataDocumentStore.prototype, originalLoad = store.load, originalSave = store.save
+let memory
+try {
+ data=initial();await mount(Harness)
+ const question=data.activeSession.toData().entries[0].multipleChoice, wrong=(question.correctOptionIndex+1)%question.options.length
+ assert(container.textContent.includes('дом')&&!container.textContent.includes('German grammar after checking'),'Grammar hidden before checking')
+ await choose(question.options[wrong]);assert(submissions===1&&container.textContent.includes('Incorrect')&&next===0,'Wrong choice stays visible')
+ await click('Count as correct');assert(data.vocabularyLearningRecords[0].learningStatistics.correctAssessments===1&&data.vocabularyLearningRecords[0].learningStatistics.incorrectAssessments===0,'Correction replaces the wrong result')
+ await click('Choose again');await choose(question.options[question.correctOptionIndex]);assert(submissions===2,'Retry uses saved choices')
+ await click('Next');assert(next===1,'Next is explicit')
+ await mount(Harness);assert(container.textContent.includes('Your choice')&&container.querySelectorAll('button[aria-pressed=true]').length===1,'Checked choice survives remount')
+ data=initial('knowledge-check');await mount(Harness,{type:'knowledge-check'});await click('Show answer')
+ assert(data.activeSession.entries[0].selfAssessment===undefined&&data.vocabularyLearningRecords[0].learningStatistics.incorrectAssessments===0,'Knowledge-check reveal remains unassessed')
+ await click('I know it');assert(data.activeSession.entries[0].selfAssessment==='known','Knowledge-check requires classification')
+ data=initial('learning',[item]);await mount(Harness);assert(!container.querySelector('button span[lang]'),'Unavailable question hides its only answer')
+ await click('Show answer');assert(data.vocabularyLearningRecords[0].learningStatistics.incorrectAssessments===0,'Fallback reveal has no penalty');await click('Correct')
+ data=initial();await mount(Harness,{disabled:true});const before=submissions;await choose(data.activeSession.toData().entries[0].multipleChoice.options[0]);assert(submissions===before,'Disabled card blocks choices')
+
+ memory={schemaVersion:1,documentId:'choice-app-fixture',updatedAt:now,learningData:LearningData.createEmpty().toData()}
+ store.load=async()=>memory;store.save=async document=>{memory=JSON.parse(JSON.stringify(document))}
+ const mountApp=async route=>{await act(()=>root.render(null));history.replaceState({},'',new URL('../'+route,originalUrl));await act(()=>root.render(h(AppPopupProvider,null,h(App))))}
+ await mountApp('session/new');await wait(()=>container.querySelector('input[value="multiple-choice"]'))
+ await act(()=>container.querySelector('input[value="multiple-choice"]').click())
+ const countSelect=[...container.querySelectorAll('label')].find(el=>el.firstChild?.textContent==='Answer options').querySelector('select')
+ assert(countSelect.value==='4'&&countSelect.options.length===9,'App offers default 4 and 2-10 range')
+ await act(()=>{countSelect.value='10';countSelect.dispatchEvent(new Event('change',{bubbles:true}));container.querySelector('input[name="first-card-side"][value="ru"]').click()})
+ await wait(()=>[...container.querySelectorAll('button')].some(button=>button.textContent==='Start new Session'&&!button.disabled))
+ await click('Start new Session');await wait(()=>memory.learningData.activeSession?.entries[0]?.multipleChoice)
+ const saved=JSON.parse(JSON.stringify(memory.learningData.activeSession.entries[0].multipleChoice))
+ assert(saved.promptSide==='ru'&&saved.options.length===10,'Real App prepares ten Russian-to-German choices')
+ await wait(()=>container.querySelector('button span[lang]'));await choose(saved.options[saved.correctOptionIndex])
+ await wait(()=>memory.learningData.activeSession.entries[0].multipleChoice.verdict==='correct')
+ const route=location.pathname.split('/learn-german-2/')[1]+location.search
+ await mountApp(route);await wait(()=>container.textContent.includes('Your choice'))
+ assert(JSON.stringify(memory.learningData.activeSession.entries[0].multipleChoice.options)===JSON.stringify(saved.options),'Real App reload keeps option order')
+ const activeId=memory.learningData.activeSession.id
+ memory.learningData=LearningData.fromData(memory.learningData).endActiveSession(now).toData()
+ await mountApp('sessions/'+activeId);await wait(()=>container.textContent.includes('Answer when prepared'))
+ assert(container.textContent.includes(saved.options[saved.correctOptionIndex]),'History shows saved answer')
+ await act(()=>root.render(null));store.load=originalLoad;store.save=originalSave;history.replaceState({},'',originalUrl)
+
+ const phrase={id:-11,level:'C2',wordType:'expression',headword:'jemandem einen Strich durch die Rechnung machen',translations:['расстроить чьи-либо планы'],categoryIds:[2]}
+ data=initial('learning',[phrase,...pool],phrase,10);await mount(Harness,{target:phrase,count:10})
+ assert(document.documentElement.scrollWidth<=innerWidth,'No horizontal overflow')
+ document.getElementById('appearance').hidden=false
+ document.getElementById('style').onchange=event=>document.documentElement.dataset.visualStyle=event.target.value
+ document.getElementById('scheme').onchange=event=>document.documentElement.dataset.colourScheme=event.target.value
+ result.textContent='PASS: choices, correction/retry, reload, explicit New classification, safe fallback, disabled input, real App setup/start/persistence/history. Only in-memory data was used. Interactive preview below.'
+} catch(error) { result.textContent='FAIL: '+error.stack;await act(()=>root.render(null));throw error }
+finally { store.load=originalLoad;store.save=originalSave;history.replaceState({},'',originalUrl) }
+</script></body></html>
