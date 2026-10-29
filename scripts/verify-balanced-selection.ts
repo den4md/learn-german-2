@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { balancedQuotas, defaultBalancedMix, selectBalancedVocabulary } from '../src/domain/balanced-selection'
 import { selectSessionVocabularyItemIds } from '../src/app/select-session-vocabulary-item-ids'
 import { sessionTypes, wordStates } from '../src/domain/constants'
+import { requiredExercisePasses } from '../src/domain/exercise-coverage'
 import type { WordState } from '../src/domain/constants'
 import { LearningData } from '../src/domain/learning-data'
 import { Session, SessionSettings } from '../src/domain/session'
@@ -33,7 +34,7 @@ let data = LearningData.createEmpty()
 for (const [index, state] of [wordStates.new, wordStates.learning, wordStates.known].entries()) {
   const id = vocabularyItemId(-index - 1)
   data = data.withUserAddedVocabularyItem(VocabularyItem.fromData({ id, level: 'A1', nominative: 'das Haus', translations: ['дом'] }))
-    .withVocabularyLearningRecord(VocabularyLearningRecord.fromData({ ...VocabularyLearningRecord.createNew(id).toData(), wordState: state, learningScore: state === 'learning' ? 3 : 0 }))
+    .withVocabularyLearningRecord(VocabularyLearningRecord.fromData({ ...VocabularyLearningRecord.createNew(id).toData(), wordState: state, learningScore: state === 'learning' ? 3 : 0, successfulExercises: state === 'learning' ? requiredExercisePasses.filter(pass => pass !== 'typing-german:ru') : [] }))
 }
 const settings = SessionSettings.fromData({ ...SessionSettings.createDefault().toData(), itemLimit: 3, exerciseMode: 'typing-german', balancedMix: defaultBalancedMix })
 const pool = selectSessionVocabularyItemIds(data, DefaultVocabularySet.fromItems([]), sessionTypes.balancedDaily, settings.toData(), { random })

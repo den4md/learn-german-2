@@ -122,7 +122,8 @@ export function SessionSetupView({ learningData, onBack, onSessionStarted }: Ses
 
         {sessionType === sessionTypes.balancedDaily ? <BalancedMixControls value={settings.balancedMix ?? defaultBalancedMix} onChange={(balancedMix) => setSettings({ ...settings, balancedMix })} /> : null}
 
-        <fieldset><legend className="text-lg font-bold text-slate-950">{t('exerciseMode')}</legend><div className="mt-3 flex flex-wrap gap-3">{Object.values(exerciseModes).map((mode) => <RadioOption checked={(settings.exerciseMode ?? exerciseModes.flashcards) === mode} label={t(mode === exerciseModes.flashcards ? 'flashcardsMode' : mode === exerciseModes.multipleChoice ? 'multipleChoiceMode' : 'typingGermanMode')} key={mode} name="exercise-mode" value={mode} onChange={(exerciseMode) => setSettings({ ...settings, exerciseMode })} />)}</div></fieldset>
+        <fieldset><legend className="text-lg font-bold text-slate-950">{t('exerciseMode')}</legend><div className="mt-3 flex flex-wrap gap-3">{Object.values(exerciseModes).map((mode) => <RadioOption checked={(settings.exerciseMode ?? exerciseModes.flashcards) === mode} label={t(mode === exerciseModes.flashcards ? 'flashcardsMode' : mode === exerciseModes.multipleChoice ? 'multipleChoiceMode' : 'typingMode')} key={mode} name="exercise-mode" value={mode} onChange={(exerciseMode) => setSettings({ ...settings, exerciseMode })} />)}</div></fieldset>
+        <p className="max-w-2xl text-sm leading-6 text-slate-600">{t('promotionRule').replace('{threshold}', String(learningData.preferences.learningScoreThreshold))}</p>
         {settings.exerciseMode === exerciseModes.multipleChoice ? <label className="block text-sm font-semibold text-slate-700">{t('choiceOptionCount')}<select className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-950 focus:outline-none focus:ring-4 focus:ring-blue-100 sm:w-32" value={settings.multipleChoiceOptionCount ?? 4} onChange={(event) => setSettings({ ...settings, multipleChoiceOptionCount: Number(event.target.value) })}>{Array.from({ length: 9 }, (_, index) => index + 2).map(count => <option key={count} value={count}>{count}</option>)}</select></label> : null}
 
         <CollapsibleControls defaultExpanded title={t('filters')}>
@@ -161,13 +162,12 @@ export function SessionSetupView({ learningData, onBack, onSessionStarted }: Ses
                 <option value="unlimited">{t('unlimited')}</option>
               </select>
             </label>
-            <fieldset disabled={settings.exerciseMode === exerciseModes.typingGerman}>
-              <legend className="text-sm font-semibold text-slate-700">{t(settings.exerciseMode === exerciseModes.multipleChoice ? 'choiceDirection' : 'firstCardSide')}</legend>
+            <fieldset>
+              <legend className="text-sm font-semibold text-slate-700">{t('choiceDirection')}</legend>
               <div className="mt-3 flex gap-4">
-                <RadioOption checked={settings.exerciseMode !== exerciseModes.typingGerman && settings.firstCardSide === cardSides.german} label={t(settings.exerciseMode === exerciseModes.multipleChoice ? 'choiceGermanToRussian' : 'germanFirst')} value={cardSides.german} name="first-card-side" onChange={(value) => setSettings((currentSettings) => ({ ...currentSettings, firstCardSide: value }))} />
-                <RadioOption checked={settings.exerciseMode === exerciseModes.typingGerman || settings.firstCardSide === cardSides.russian} label={t(settings.exerciseMode === exerciseModes.multipleChoice ? 'choiceRussianToGerman' : 'russianFirst')} value={cardSides.russian} name="first-card-side" onChange={(value) => setSettings((currentSettings) => ({ ...currentSettings, firstCardSide: value }))} />
+                <RadioOption checked={(settings.exerciseMode === exerciseModes.typingGerman ? settings.typingPromptSide ?? cardSides.russian : settings.firstCardSide) === cardSides.german} label={t('choiceGermanToRussian')} value={cardSides.german} name="first-card-side" onChange={(value) => setSettings((currentSettings) => ({ ...currentSettings, ...(currentSettings.exerciseMode === exerciseModes.typingGerman ? { typingPromptSide: value } : { firstCardSide: value }) }))} />
+                <RadioOption checked={(settings.exerciseMode === exerciseModes.typingGerman ? settings.typingPromptSide ?? cardSides.russian : settings.firstCardSide) === cardSides.russian} label={t('choiceRussianToGerman')} value={cardSides.russian} name="first-card-side" onChange={(value) => setSettings((currentSettings) => ({ ...currentSettings, ...(currentSettings.exerciseMode === exerciseModes.typingGerman ? { typingPromptSide: value } : { firstCardSide: value }) }))} />
               </div>
-              {settings.exerciseMode === exerciseModes.typingGerman ? <p className="mt-2 text-sm text-slate-600">{t('typingRussianPrompt')}</p> : null}
             </fieldset>
           </div>
         </fieldset>

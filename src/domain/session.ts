@@ -4,6 +4,7 @@ import type { CategoryFilter } from './categories'
 import type { CefrLevel, LearningStatisticsData, WordState, WordType } from './vocabulary'
 import { normalizeVocabularyOrigins } from './vocabulary-origin'
 import type { TypedAnswerData } from './typed-answer'
+import type { ExercisePass } from './exercise-coverage'
 import { copyMultipleChoice } from './multiple-choice'
 import type { MultipleChoiceData } from './multiple-choice'
 import { validBalancedMix } from './balanced-selection'
@@ -61,6 +62,7 @@ export interface SessionSettingsData extends CategoryFilter {
   balancedMix?: BalancedMix
   exerciseMode?: ExerciseMode
   multipleChoiceOptionCount?: number
+  typingPromptSide?: CardSide
   vocabularyOrigins?: VocabularyOrigin[]
   cefrLevels: CefrLevel[]
   wordTypes: WordType[]
@@ -92,6 +94,8 @@ export interface SessionEntryBaselineData {
 }
 
 export interface SessionEntryTransitionData {
+  beforeSuccessfulExercises?: ExercisePass[]
+  afterSuccessfulExercises?: ExercisePass[]
   beforeWordState: WordState
   beforeLearningScore: number
   beforeLearningStatistics?: LearningStatisticsData
@@ -519,6 +523,8 @@ function copySessionEntryBaseline(baseline: SessionEntryBaselineData | undefined
 function copySessionEntryTransition(transition: SessionEntryTransitionData | undefined): SessionEntryTransitionData | undefined {
   return transition === undefined ? undefined : {
     ...transition,
+    beforeSuccessfulExercises: transition.beforeSuccessfulExercises === undefined ? undefined : [...transition.beforeSuccessfulExercises],
+    afterSuccessfulExercises: transition.afterSuccessfulExercises === undefined ? undefined : [...transition.afterSuccessfulExercises],
     beforeLearningStatistics: transition.beforeLearningStatistics === undefined ? undefined : { ...transition.beforeLearningStatistics },
     afterLearningStatistics: transition.afterLearningStatistics === undefined ? undefined : { ...transition.afterLearningStatistics },
   }
@@ -558,7 +564,8 @@ function copySessionSettingsData(data: SessionSettingsData): SessionSettingsData
     balancedMix: data.balancedMix === undefined ? undefined : { ...data.balancedMix },
     exerciseMode,
     multipleChoiceOptionCount: data.multipleChoiceOptionCount ?? 4,
-    firstCardSide: exerciseMode === exerciseModes.typingGerman ? cardSides.russian : data.firstCardSide,
+    // Older typing Sessions always asked for German, regardless of their old card-side value.
+    firstCardSide: exerciseMode === exerciseModes.typingGerman ? data.typingPromptSide === cardSides.german ? cardSides.german : cardSides.russian : data.firstCardSide,
     vocabularyOrigins: normalizeVocabularyOrigins(data.vocabularyOrigins),
     categoryIds: normalizeCategoryIds(data.categoryIds),
     uncategorized: data.uncategorized === true,

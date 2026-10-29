@@ -5,6 +5,7 @@ import { LearningData } from '../src/domain/learning-data'
 import { Session, SessionSettings } from '../src/domain/session'
 import { sessionId, vocabularyItemId } from '../src/domain/identifiers'
 import { VocabularyLearningRecord } from '../src/domain/vocabulary'
+import { requiredExercisePasses } from '../src/domain/exercise-coverage'
 
 const now = '2026-10-28T10:00:00.000Z'
 const id = vocabularyItemId(-1)
@@ -19,7 +20,7 @@ assert.throws(() => checkTypedGermanAnswer(' ', 'das Haus', now))
 assert.equal(checkTypedGermanAnswer('', 'das Haus', now, true).verdict, 'revealed')
 
 function start(type = sessionTypes.learning as typeof sessionTypes[keyof typeof sessionTypes], typed = true) {
-  const record = VocabularyLearningRecord.fromData({ ...VocabularyLearningRecord.createNew(id).toData(), wordState: type === sessionTypes.knowledgeCheck ? wordStates.new : wordStates.learning, learningScore: 3 })
+  const record = VocabularyLearningRecord.fromData({ ...VocabularyLearningRecord.createNew(id).toData(), wordState: type === sessionTypes.knowledgeCheck ? wordStates.new : wordStates.learning, learningScore: 3, successfulExercises: requiredExercisePasses.filter(pass => pass !== 'typing-german:ru') })
   return LearningData.createEmpty().withVocabularyLearningRecord(record).startSession(Session.start(sessionId('typing'), type, SessionSettings.fromData({ ...SessionSettings.createDefault().toData(), exerciseMode: typed ? exerciseModes.typingGerman : undefined, itemLimit: 1 }), [id], now))
 }
 const record = (data: LearningData) => data.vocabularyLearningRecords[0]!.toData()

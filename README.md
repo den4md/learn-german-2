@@ -1,11 +1,11 @@
 # Learn German
 
-Learn German is a browser app for Russian speakers practising German with flashcards. The interface supports English, German, and Russian. It is a personal practice project developed with AI agents.
+Learn German is a browser app for Russian speakers practising German with flashcards, typed answers and translation choices. The interface supports English, German, and Russian. It is a personal practice project developed with AI agents.
 
 ## Available now
 
 - **Vocabulary** searches the shipped German/Russian set and User-added vocabulary items. Filters, sorting, pagination, favourites, text edits, and manual Word-state changes are available. User-added items receive stable negative IDs. A duplicate headword produces a warning and links to existing items, while adding another meaning remains allowed.
-- **Sessions** include Knowledge-check for New words, Learning for words being practised, and Repetition for Known words. Choose filters, ordering, a Limited or Unlimited size, and the first card side. The German side shows all noun/verb grammar fields; there are no grammar-field selectors.
+- **Sessions** include Knowledge-check for New words, Learning for words being practised, and Repetition for Known words. Choose filters, ordering, a Limited or Unlimited size, exercise, and translation direction. The German side shows all noun/verb grammar fields; there are no grammar-field selectors.
 - **Progression** shows recent Sessions and previews of Learning and Known words. The Sessions browser adds filters, sorting, and pagination. Ended-session details use Vocabulary cards with the recorded decision and historical changes.
 - **Settings** saves the Interface language, Learning-score threshold from 1 to 20 with 4 as the default, and Limited-session finishing delay. Learning data persists locally in IndexedDB and resumes after refresh. No app account or backend is required.
 - **Daily streak** uses five distinct correct Session entries per UTC date. A valid day stays valid after later corrections. One missed day can be pause-protected, but two consecutive missed days cannot.
@@ -15,7 +15,7 @@ Learn German is a browser app for Russian speakers practising German with flashc
 
 Reveal the other side before assessing a card or using its in-session manual Word-state controls. Back/Next revisits cards or skips an unanswered card. The URL identifies the Session and exact card, so browser Back/Forward and refresh preserve the position and reveal state. Revisiting does not add Shows. Replacing a decision saves the latest choice and replaces the earlier assessment statistic. Active entries keep their original baseline without calculating a future state or score; Session end applies the latest choice and records the actual result for history.
 
-Answers, Shows, Correct/Incorrect counts, and Daily streak progress save immediately. Word state and Learning score stay committed during the Active session; the latest recorded choices apply when it ends. A correct Learning answer promotes the word to Known if its final score reaches the threshold configured at Session end, including changes made after answering. Changing the threshold alone preserves scores and Word states. The Knowledge-check choice "I recognise it, but want to learn it" keeps Learning even at threshold 1; manual decisions also remain explicit. An incorrect Repetition answer moves a word back to Learning with score zero.
+Answers, Shows, Correct/Incorrect counts, and Daily streak progress save immediately. Word state, Learning score and Exercise coverage stay committed during the Active session; the latest recorded choices apply when it ends. A correct Learning answer promotes the word to Known only when its final score reaches the threshold configured at Session end and all six exercise/direction combinations are passed. Changing the threshold alone preserves scores and Word states. The Knowledge-check choice "I recognise it, but want to learn it" keeps Learning even at threshold 1; manual decisions also remain explicit. An incorrect Repetition answer moves a word back to Learning with score zero and empty coverage.
 
 A Limited session keeps its original selected total. After the last card, unanswered cards are revisited first. When every card is completed, its finishing screen waits for the saved duration: immediately, 2, 5, or 10 seconds, with 5 as the default. Space or the finish button skips the wait. The countdown and bar pause for inactive documents/windows, menus, popups, and other app views. Returning from card review or refreshing starts a full new wait; returning from another app view resumes the remaining wait.
 
@@ -37,9 +37,39 @@ Optional Google Drive sync is implemented. [Setup and privacy notes](docs/google
 
 Selectable grammar fields remain retired. The stage 2 corpus update adds validation and curated expansion, superseding the earlier deferral of vocabulary-generation checks. Duplicate-headword warning and allowed-save behavior are retained.
 
+## Learning in both directions
+
+Automatic Learning-to-Known promotion needs the configured consecutive-correct
+score and one successful recall in each of six combinations: Flashcards,
+Type answer and Choose translation, each DE→RU and RU→DE. One direction cannot
+stand in for the other. Progression/Vocabulary lists and the word editor show
+which combinations remain; Session cards label this as saved progress because
+coverage changes only when the Session ends. History records before/after passes.
+
+A wrong final answer removes only its combination and resets the score. Returning
+to Learning from Known, New or Excluded starts fresh coverage. Exclusion itself
+preserves it; moving to New clears both score and coverage. Manual Known and
+Knowledge-check Known remain explicit user choices. Existing Known words stay
+Known and old Learning scores stay intact, with no invented historical passes.
+Future exercises are not automatically mandatory. Pronunciation playback is not
+an assessed exercise.
+
+Type answer now supports both directions. RU→DE keeps the strict German check;
+DE→RU accepts any recorded Russian translation, ignoring case, е/ё differences
+and optional parenthesized notes. Old typing Sessions still ask for German.
+Typed/choice reveal and insufficient-choice fallback cannot earn a new pass.
+A corrected submitted answer can pass; retries replace that entry's result.
+
+`scripts/verify-exercise-coverage.ts` proves the six-way gate, resets, old-data
+compatibility, corrections and storage/history isolation. With the single dev
+server running, `/learn-german-2/scripts/verify-exercise-coverage.html` runs all
+six exercises through the real App with in-memory data, including Russian input
+and automatic promotion only after the sixth combination. See
+[ADR 0003](docs/adr/0003-exercise-coverage-for-promotion.md) for the policy choices.
+
 ## Translation choices
 
-Session setup offers Choose translation alongside Flashcards and Type German.
+Session setup offers Choose translation alongside Flashcards and Type answer.
 Choose German to Russian or Russian to German, with 2-10 answer options, default
 4. Number keys 1-9 and 0 choose the corresponding option while the card has focus.
 Choices favour shared topics, the same word type and similar spelling. Known
@@ -63,7 +93,7 @@ in-memory store without modifying browser Learning data.
 
 ## Daily mix
 
-Session setup also offers a Daily mix of New, Learning and Known words, initially 20/60/20. Relative-share sliders normalize automatically, zero excludes a group, and depleted groups redistribute only to other enabled groups. Lower-score Learning words are more likely to be selected. Each card follows its original state’s classification or recall rules, in either exercise mode; state and score outcomes still apply at Session end. Limited selection is fixed; Unlimited pages exclude all presented IDs before sampling. This is a balanced Session, without a calendar quota or automatic schedule.
+Session setup also offers a Daily mix of New, Learning and Known words, initially 20/60/20. Relative-share sliders normalize automatically, zero excludes a group, and depleted groups redistribute only to other enabled groups. Lower-score Learning words are more likely to be selected. Each card follows its original state’s classification or recall rules, in every exercise mode; state and score outcomes still apply at Session end. Limited selection is fixed; Unlimited pages exclude all presented IDs before sampling. This is a balanced Session, without a calendar quota or automatic schedule.
 
 ## Appearance
 

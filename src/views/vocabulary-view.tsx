@@ -9,6 +9,7 @@ import type { ResolvedVocabularyItemData, VocabularyItemData, VocabularyItemText
 import { useDefaultVocabularySet } from '../default-vocabulary-set/use-default-vocabulary-set'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
 import { VocabularyItemRow } from '../components/vocabulary-item-row'
+import { ExerciseCoverage } from '../components/exercise-coverage'
 import { PronunciationButton, usePronunciation } from '../components/pronunciation'
 import { getGermanHeadword } from '../domain/vocabulary'
 import { matchesVocabularyOrigin, normalizeVocabularyOrigins } from '../domain/vocabulary-origin'
@@ -419,6 +420,7 @@ export function VocabularyEditView({ vocabularyItemId, learningData, onBack, onS
       learningScore={resolvedVocabularyItem.learningScore}
       learningScoreThreshold={learningData.preferences.learningScoreThreshold}
       learningStatistics={resolvedVocabularyItem.learningStatistics}
+      successfulExercises={resolvedVocabularyItem.successfulExercises}
       vocabularyItem={toVocabularyItemData(resolvedVocabularyItem)}
       wordState={resolvedVocabularyItem.wordState}
       categories={learningData.categories}
@@ -435,6 +437,7 @@ function VocabularyEditForm({
   learningScore,
   learningScoreThreshold,
   learningStatistics,
+  successfulExercises,
   onBack,
   onSave,
   onUnsavedChangesChange,
@@ -453,6 +456,7 @@ function VocabularyEditForm({
   learningScore: number
   learningScoreThreshold: number
   learningStatistics: ResolvedVocabularyItemData['learningStatistics']
+  successfulExercises: ResolvedVocabularyItemData['successfulExercises']
   onBack(): void
   onSave(vocabularyItemId: VocabularyItemId, germanText: VocabularyItemTextData | undefined, translations: string[] | undefined, wordState: WordState, isFavourite: boolean, categoryIds: CategoryId[], categorySource: VocabularyItemData): Promise<void>
   onUnsavedChangesChange(hasChanges: boolean): void
@@ -514,6 +518,7 @@ function VocabularyEditForm({
           <Metadata label={t('correctAssessments')} value={String(learningStatistics.correctAssessments)} />
           <Metadata label={t('incorrectAssessments')} value={String(learningStatistics.incorrectAssessments)} />
         </dl>
+        {wordState === wordStates.learning ? <ExerciseCoverage successfulExercises={successfulExercises} scoreReady={learningScore >= learningScoreThreshold} /> : null}
       </section>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
@@ -598,7 +603,7 @@ function getVocabularySearchText(item: ResolvedVocabularyItemData): string {
 }
 
 function toVocabularyItemData(item: ResolvedVocabularyItemData): VocabularyItemData {
-  const { wordState: _, learningScore: __, learningStatistics: ___, isFavourite: ____, lastUpdatedAt: _____, ...vocabularyItem } = item
+  const { wordState: _, learningScore: __, learningStatistics: ___, isFavourite: ____, lastUpdatedAt: _____, successfulExercises: ______, ...vocabularyItem } = item
   return vocabularyItem
 }
 

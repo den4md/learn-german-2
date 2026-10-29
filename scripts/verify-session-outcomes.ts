@@ -7,6 +7,7 @@ import { LearningData } from '../src/domain/learning-data'
 import { Preferences } from '../src/domain/preferences'
 import { Session, SessionSettings } from '../src/domain/session'
 import { VocabularyLearningRecord } from '../src/domain/vocabulary'
+import { requiredExercisePasses } from '../src/domain/exercise-coverage'
 
 const now = '2026-10-26T12:00:00.000Z'
 const later = '2026-10-26T12:01:00.000Z'
@@ -16,6 +17,7 @@ const baselineRecord = VocabularyLearningRecord.fromData({
   ...VocabularyLearningRecord.createNew(ids[0]!).toData(),
   wordState: wordStates.learning,
   learningScore: 9,
+  successfulExercises: requiredExercisePasses.filter(pass => pass !== 'flashcards:de'),
   learningStatistics: baselineStatistics,
 })
 
@@ -141,6 +143,7 @@ assert.equal(partialEnd.sessions[0]!.toData().selectedItemCount, 3)
 assert.equal(partialEnd.sessions[0]!.toData().endReason, sessionEndReasons.userEnded)
 assert.equal(partialEnd.sessions[0]!.entryAt(1).isCompleted, false)
 assert.deepEqual(partialEnd.sessions[0]!.entryAt(1).transition, {
+  beforeSuccessfulExercises: [], afterSuccessfulExercises: [],
   beforeWordState: wordStates.new, beforeLearningScore: 0,
   beforeLearningStatistics: { cardShows: 0, correctAssessments: 0, incorrectAssessments: 0 },
   afterWordState: wordStates.new, afterLearningScore: 0,

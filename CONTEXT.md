@@ -79,7 +79,7 @@ The stable integer identifier assigned by the app to a Vocabulary item. A Defaul
 _Avoid_: source ID, MongoDB ID
 
 **Vocabulary learning record**:
-The user's sparse record for one Vocabulary item. It references either a Default vocabulary item or a User-added vocabulary item, and stores the item's Word state, Learning score, Learning statistics, Favourite status, Last updated time, personal Category additions and exclusions, and optional complete replacements for German text or Russian translations. Its absence for a Default vocabulary item means New, score and statistics of zero, not favourite, and inherited Category assignments.
+The user's sparse record for one Vocabulary item. It references either a Default vocabulary item or a User-added vocabulary item, and stores the item's Word state, Learning score, Learning statistics, Favourite status, Last updated time, personal Category additions and exclusions, successful exercise/direction combinations, and optional complete replacements for German text or Russian translations. Its absence for a Default vocabulary item means New, score and statistics of zero, not favourite, and inherited Category assignments.
 _Avoid_: personal vocabulary override, user-specific word, word object
 
 **Favourite status**:
@@ -153,16 +153,24 @@ _Avoid_: deleted, removed
 ## Sessions and assessment
 
 **Exercise mode**:
-How a Session presents an item: Flashcards, typing the German answer from Russian translations, or choosing a translation in either direction. It is independent of the Session type and its eligible Word states. Older Sessions use Flashcards.
+How a Session presents an item: Flashcards, typing an answer, or choosing a translation, each in German-to-Russian or Russian-to-German direction. It is independent of the Session type and its eligible Word states; older typing Sessions still ask for German.
 _Avoid_: Session type, learning state
 
 **Multiple-choice question**:
 A German or Russian prompt with one recorded correct translation and distinct alternatives. The requested option count is two to ten, default four. Known shared translations and identical headwords are excluded from alternatives, favouring related categories, word types and spelling. The prompt, options and their order remain fixed after first display. A smaller safe pool reduces the count; fewer than two options requires explicit self-assessment after reveal, without an automatic penalty. Checked choices and corrections replace previous statistics; Knowledge-check items still require explicit classification. Learning score and Word state change at Session end.
 _Avoid_: Session type, independent mastery evidence
 
-**Typed German answer**:
-The latest checked input, expected German headword and check result recorded in a Session entry. Matching preserves case, articles, umlauts and ß, while normalizing Unicode and whitespace; an explicitly optional leading (sich) accepts either form. Learning and Repetition checks record recall assessments, with a user correction available; Knowledge-check still requires explicit classification. A draft is temporary; checked answers survive reload and remain in history. The check does not calculate a Session outcome.
+**Typed answer**:
+The latest checked input, expected answer, language and result recorded in a Session entry. German matching preserves case, articles, umlauts and ß while allowing an explicitly optional leading (sich); Russian matching accepts any recorded translation, ignores case and optional parenthesized notes, and treats е and ё equally.
 _Avoid_: automatic state transition, calculated score
+
+**Exercise coverage**:
+The six successful combinations of Flashcards, typing and choosing a translation with German-to-Russian and Russian-to-German direction, accumulated across Sessions within a Learning cycle. Each needs one final correct recall assessment in a completed exercise; revealed typed/choice answers and choice fallbacks earn no new combination, while a final incorrect recall removes that combination.
+_Avoid_: Learning score, lifetime achievement
+
+**Learning cycle**:
+A period of practising a Learning item, whose Exercise coverage is cleared on a move to New or a return to Learning from any other Word state. Existing Known items stay Known, explicit classifications and manual Known choices bypass automatic promotion, and older Learning items start with no assumed Exercise coverage.
+_Avoid_: Session, review interval
 
 
 **Self-assessment**:
@@ -174,7 +182,7 @@ The count in a Vocabulary learning record of consecutive correct recall judgemen
 _Avoid_: total correct answers, mastery percentage
 
 **Automatic state transition**:
-The app's rule for determining a Session outcome from a Self-assessment. A correct Learning assessment whose resulting score reaches the Learning-score threshold moves Learning to Known when the Session ends; an incorrect Repetition assessment moves Known to Learning and resets its score to zero.
+The app's rule for determining a Session outcome from a Self-assessment. A correct Learning assessment moves Learning to Known at Session end only when its resulting score reaches the Learning-score threshold and all six Exercise-coverage combinations are passed; an incorrect Repetition assessment moves Known to Learning and resets its score and Exercise coverage.
 _Avoid_: suggestion, optional promotion
 
 **Learning-score threshold**:
@@ -182,7 +190,7 @@ The saved Preference from one to twenty, defaulting to four, used at Session end
 _Avoid_: mastery score, Session threshold
 
 **Session outcome**:
-The Word state and Learning score calculated and applied at Session end from a Session entry's latest Self-assessment or in-session manual decision and the current Preferences. It is separate from Learning statistics and Daily streak effects, which are recorded during the Active session.
+The Word state, Learning score and Exercise coverage calculated and applied at Session end from a Session entry's latest Self-assessment or in-session manual decision and the current Preferences. It is separate from Learning statistics and Daily streak effects, which are recorded during the Active session.
 _Avoid_: answer, Session end reason
 
 ## Progress
@@ -242,7 +250,7 @@ A rejected attempt to start a Session because no Vocabulary item matches its Ses
 _Avoid_: empty session
 
 **Active session**:
-A Session without an end timestamp, at most one per user, which resumes with its recorded entries, latest choices, and current candidate page when applicable. Answers, Learning statistics, and Daily streak effects are immediate, while Word state and Learning score change only when the Session ends and applies those choices; starting another Session requires ending this one first.
+A Session without an end timestamp, at most one per user, which resumes with its recorded entries, latest choices, and current candidate page when applicable. Answers, Learning statistics, and Daily streak effects are immediate, while Word state, Learning score and Exercise coverage change only when the Session ends and applies those choices; starting another Session requires ending this one first.
 _Avoid_: paused session
 
 **Knowledge-check session**:
@@ -262,7 +270,7 @@ A Session selecting New, Learning and Known items together, defaulting to relati
 _Avoid_: daily limit, spaced-repetition schedule, Sorting criterion
 
 **Session settings**:
-The user's choices for one Session: CEFR-level, Word-type, Favourite-status, Category, and Vocabulary-origin filters; Sorting criteria; Item limit; optional Daily mix shares; Exercise mode; and the card side shown first for Flashcards. Selecting no values or all values in a fixed-choice checkbox filter leaves that criterion unrestricted; the Category filter retains its literal choices. All available German-side grammar fields are displayed.
+The user's choices for one Session: CEFR-level, Word-type, Favourite-status, Category, and Vocabulary-origin filters; Sorting criteria; Item limit; optional Daily mix shares; Exercise mode and German-to-Russian or Russian-to-German direction. Selecting no values or all values in a fixed-choice checkbox filter leaves that criterion unrestricted; the Category filter retains its literal choices. All available German-side grammar fields are displayed.
 _Avoid_: global preferences, session type
 
 **Item limit**:

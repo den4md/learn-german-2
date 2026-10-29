@@ -8,7 +8,8 @@ import { VocabularyItem, VocabularyLearningRecord } from './vocabulary'
 import type { LearningStatisticsData, VocabularyItemData, VocabularyItemTextData, VocabularyLearningRecordData, WordState } from './vocabulary'
 import type { VocabularyItemId } from './identifiers'
 import { recallSelfAssessments, sessionTypes } from './constants'
-import { checkTypedGermanAnswer } from './typed-answer'
+import { checkTypedGermanAnswer, checkTypedRussianAnswer } from './typed-answer'
+import { completedExercise, exercisePass } from './exercise-coverage'
 import { getGermanHeadword } from './vocabulary'
 import { createMultipleChoiceQuestion } from './multiple-choice'
 import { categoryId, normalizeCategoryCatalog, resolveCategories, withCategoryNames } from './categories'
@@ -274,7 +275,9 @@ export class LearningData {
   submitActiveTypedAnswer(entryIndex: number, input: string, item: VocabularyItemData, checkedAt: string, reveal = false): LearningData {
     const session = this.requireActiveSession()
     if (session.entryAt(entryIndex).vocabularyItemId !== item.id) throw new Error('The answer belongs to another Vocabulary item.')
-    const answer = checkTypedGermanAnswer(input, getGermanHeadword(item), checkedAt, reveal)
+    const answer = session.toData().settings.firstCardSide === 'de'
+      ? checkTypedRussianAnswer(input, item.translations, checkedAt, reveal)
+      : checkTypedGermanAnswer(input, getGermanHeadword(item), checkedAt, reveal)
     const next = new LearningData({ ...this.data, activeSession: session.recordTypedAnswer(entryIndex, answer).toData() })
     return sessionAssessmentType(session.type, session.entryAt(entryIndex).baseline?.wordState) === sessionTypes.knowledgeCheck ? next : next.assessActiveSessionEntry(entryIndex, answer.verdict === 'correct' ? recallSelfAssessments.correct : recallSelfAssessments.incorrect, checkedAt)
   }
@@ -434,7 +437,7 @@ export class LearningData {
       const afterRecord = entry.manualWordState !== undefined
         ? beforeRecord.withWordState(entry.manualWordState, entry.selfAssessedAt)
         : entry.selfAssessment !== undefined
-          ? beforeRecord.withSessionOutcome(sessionAssessmentType(session.type, entry.baseline?.wordState), entry.selfAssessment, this.preferences.learningScoreThreshold)
+          ? beforeRecord.withSessionOutcome(sessionAssessmentType(session.type, entry.baseline?.wordState), entry.selfAssessment, this.preferences.learningScoreThreshold, exercisePass(sessionData.settings.exerciseMode, sessionData.settings.firstCardSide), completedExercise(entry, sessionData.settings))
           : beforeRecord
       entry.transition = createSessionEntryTransition(beforeRecord, afterRecord, entry.baseline?.learningStatistics)
       entry.baseline = undefined
@@ -478,9 +481,11 @@ function createSessionEntryTransition(beforeRecord: VocabularyLearningRecord, af
   return {
     beforeWordState: beforeRecord.wordState,
     beforeLearningScore: beforeRecord.learningScore,
+    beforeSuccessfulExercises: beforeRecord.successfulExercises,
     beforeLearningStatistics,
     afterWordState: afterRecord.wordState,
     afterLearningScore: afterRecord.learningScore,
+    afterSuccessfulExercises: afterRecord.successfulExercises,
     afterLearningStatistics: beforeLearningStatistics === undefined ? undefined : afterRecord.learningStatistics,
   }
 }

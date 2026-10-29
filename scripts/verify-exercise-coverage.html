@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bidirectional exercise checks</title>
+<body class="bg-slate-50 p-4 text-slate-950"><h1 class="text-xl font-bold">Bidirectional exercise checks</h1><pre class="my-3 whitespace-pre-wrap wrap-anywhere text-sm" id="result">Running…</pre><div id="controls" hidden class="flex flex-wrap gap-3"><label>Style <select id="style"><option value="study">Study</option><option value="playful">Playful</option></select></label><label>Scheme <select id="scheme"><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Language <select id="language"><option value="en">English</option><option value="de">Deutsch</option><option value="ru">Русский</option></select></label></div><main id="preview" class="mx-auto max-w-3xl"></main>
+<script type="module">
+import { act, createElement as h } from 'react'
+import { createRoot } from 'react-dom/client'
+import { App } from '../src/app/app'
+import { AppPopupProvider } from '../src/components/app-popup'
+import { ExerciseCoverage } from '../src/components/exercise-coverage'
+import { InterfaceLanguageProvider } from '../src/i18n/interface-language-context'
+import { IndexedDbDataDocumentStore } from '../src/storage/indexed-db-data-document-store'
+import { LearningData } from '../src/domain/learning-data'
+import { VocabularyItem } from '../src/domain/vocabulary'
+import { requiredExercisePasses } from '../src/domain/exercise-coverage'
+import { messages } from '../src/i18n/messages'
+import '../src/styles.css'
+
+globalThis.IS_REACT_ACT_ENVIRONMENT=true
+const text=messages.en, now='2026-10-29T08:30:00Z', originalUrl=location.href, container=document.getElementById('preview'), result=document.getElementById('result'), root=createRoot(container)
+const assert=(value,message)=>{if(!value)throw new Error(message)}
+const item={id:-1,level:'A1',nominative:'das Haus',plural:'Häuser',gender:'Neutral',translations:['дом','жильё']}
+let initial=LearningData.createEmpty().withUserAddedVocabularyItem(VocabularyItem.fromData(item)).withManualWordState(-1,'learning')
+initial=initial.withPreferences(initial.preferences.withLearningScoreThreshold(1).withSessionFinishDelaySeconds(10))
+let memory={schemaVersion:1,documentId:'six-exercise-ui',updatedAt:now,learningData:initial.toData()}
+const store=IndexedDbDataDocumentStore.prototype, originalLoad=store.load, originalSave=store.save
+store.load=async()=>memory;store.save=async document=>{memory=JSON.parse(JSON.stringify(document))}
+const wait=async predicate=>{for(let index=0;index<400;index++){if(predicate())return;await act(async()=>{await new Promise(resolve=>setTimeout(resolve,20))})}throw new Error('UI timeout: '+container.textContent.slice(-400))}
+const button=label=>[...container.querySelectorAll('button')].find(el=>el.textContent===label)
+const click=async label=>{assert(button(label),'Missing '+label);await act(()=>button(label).click())}
+const mount=async route=>{await act(()=>root.render(null));history.replaceState({},'',new URL('../'+route,originalUrl));await act(()=>root.render(h(AppPopupProvider,null,h(App))))}
+const record=()=>memory.learningData.vocabularyLearningRecords.find(record=>record.vocabularyItemId===-1)
+try {
+ for(const [index,pass] of requiredExercisePasses.entries()) {
+  const [mode,side]=pass.split(':')
+  await mount('session/new');await wait(()=>container.querySelector('input[value="learning"][type="radio"]'))
+  await act(()=>container.querySelector('input[value="learning"][type="radio"]').click())
+  await act(()=>container.querySelector(`input[name="exercise-mode"][value="${mode}"]`).click())
+  await act(()=>container.querySelector(`input[name="first-card-side"][value="${side}"]`).click())
+  await wait(()=>button(text.startSession)&&!button(text.startSession).disabled);await click(text.startSession)
+  await wait(()=>memory.learningData.activeSession?.entries[0]?.shownAt)
+  assert(memory.learningData.activeSession.settings.firstCardSide===side,'Saved prompt side for '+pass)
+  await wait(()=>container.querySelector('[data-exercise-coverage]'))
+  assert(container.querySelector('[data-exercise-coverage]').textContent.includes(index+' / 6'),'Saved progress before '+pass)
+  if(mode==='flashcards') {
+   await wait(()=>button(text.revealAnswer)&&!button(text.revealAnswer).disabled);await click(text.revealAnswer)
+   await wait(()=>button(text.selfAssessmentKnown)&&!button(text.selfAssessmentKnown).disabled);await click(text.selfAssessmentKnown)
+  } else if(mode==='typing-german') {
+   await wait(()=>container.querySelector('form input'))
+   const field=container.querySelector('form input')
+   assert(field.lang===(side==='de'?'ru':'de'),'Typing input language for '+pass)
+   if(side==='de')assert(!container.querySelector('article').textContent.includes('жильё'),'Russian answers hidden before check')
+   await act(()=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(field,side==='de'?'ЖИЛЬЕ':'das Haus');field.dispatchEvent(new Event('input',{bubbles:true}))})
+   await click(text.typingCheck)
+   await wait(()=>memory.learningData.activeSession.entries[0].typedAnswer?.verdict==='correct')
+   if(side==='de') {
+    const activeId=memory.learningData.activeSession.id
+    await mount('session/active?session='+activeId+'&card=1');await wait(()=>container.textContent.includes(text.typingExpectedAtCheck))
+    assert(container.querySelector('article [lang="ru"]').textContent.includes('ЖИЛЬЕ'),'Checked Russian input survives remount')
+   }
+   await click(text.nextCard)
+  } else {
+   await wait(()=>memory.learningData.activeSession.entries[0].multipleChoice)
+   const question=memory.learningData.activeSession.entries[0].multipleChoice
+   await wait(()=>[...container.querySelectorAll('button span[lang]')].some(el=>el.textContent===question.options[question.correctOptionIndex]))
+   const option=[...container.querySelectorAll('button')].find(el=>el.querySelector('span[lang]')?.textContent===question.options[question.correctOptionIndex])
+   await act(()=>option.click());await click(text.nextCard)
+  }
+  assert((record().successfulExercises??[]).length===index,'Answer does not apply coverage early')
+  await wait(()=>button(text.finishSession)&&!button(text.finishSession).disabled);await click(text.finishSession)
+  await wait(()=>memory.learningData.activeSession===undefined)
+  assert(record().successfulExercises.length===index+1,'Saved pass for '+pass)
+  assert(record().wordState===(index===5?'known':'learning'),'Promotion only after all six exercises')
+ }
+ const latest=memory.learningData.sessions.at(-1)
+ await mount('sessions/'+latest.id);await wait(()=>container.textContent.includes(text.exerciseCoverage))
+ assert(container.textContent.includes('RU→DE')&&latest.entries[0].transition.afterSuccessfulExercises.length===6,'History records all six successes')
+ await act(()=>root.render(null));store.load=originalLoad;store.save=originalSave;history.replaceState({},'',originalUrl)
+ const renderPreview=async language=>{await act(()=>root.render(h(InterfaceLanguageProvider,{interfaceLanguage:language,setInterfaceLanguage:()=>{}},h('section',{className:'mt-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8'},h('h2',{className:'text-lg font-bold'},messages[language].promotionNeedsExercises),h(ExerciseCoverage,{successfulExercises:requiredExercisePasses.slice(0,5),scoreReady:true})))))}
+ await renderPreview('en')
+ assert(container.querySelectorAll('td[data-passed=true]').length===5,'Preview shows one missing direction')
+ assert(document.documentElement.scrollWidth<=innerWidth,'No horizontal overflow')
+ document.getElementById('controls').hidden=false
+ document.getElementById('style').onchange=event=>document.documentElement.dataset.visualStyle=event.target.value
+ document.getElementById('scheme').onchange=event=>document.documentElement.dataset.colourScheme=event.target.value
+ document.getElementById('language').onchange=event=>void renderPreview(event.target.value)
+ result.textContent='PASS: six real App Sessions, both directions in every exercise, Russian typing/remount, deferred coverage, promotion only after the sixth pass, and recorded history. In-memory data only. Five-of-six progress preview below.'
+}catch(error){result.textContent='FAIL: '+error.stack;await act(()=>root.render(null));throw error}
+finally{store.load=originalLoad;store.save=originalSave;history.replaceState({},'',originalUrl)}
+</script></body></html>

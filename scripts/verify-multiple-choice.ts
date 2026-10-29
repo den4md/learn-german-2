@@ -10,6 +10,7 @@ import type { SessionType, WordState } from '../src/domain/constants'
 import { categoryId } from '../src/domain/categories'
 import { normalizeDataDocument } from '../src/domain/data-document'
 import { documentId } from '../src/domain/identifiers'
+import { requiredExercisePasses } from '../src/domain/exercise-coverage'
 
 const now = '2026-10-29T09:00:00Z'
 const noun = (id: number, german: string, russian: string[], topic = 2): VocabularyItemData => ({ id: vocabularyItemId(id), level: 'A1', nominative: german, gender: 'Neutral', plural: '', translations: russian, categoryIds: [categoryId(topic)] })
@@ -35,7 +36,7 @@ assert.equal(SessionSettings.createDefault().toData().exerciseMode, 'flashcards'
 
 function start(type: SessionType = 'learning', state: WordState = type === 'knowledge-check' ? 'new' : type === 'repetition' ? 'known' : 'learning', unlimited = false) {
   return LearningData.createEmpty().withUserAddedVocabularyItem(VocabularyItem.fromData(item))
-    .withVocabularyLearningRecord(VocabularyLearningRecord.fromData({ ...VocabularyLearningRecord.createNew(item.id).toData(), wordState: state, learningScore: 3 }))
+    .withVocabularyLearningRecord(VocabularyLearningRecord.fromData({ ...VocabularyLearningRecord.createNew(item.id).toData(), wordState: state, learningScore: 3, successfulExercises: requiredExercisePasses.filter(pass => pass !== 'multiple-choice:de') }))
     .startSession(Session.start(sessionId('choices'), type, SessionSettings.fromData({ ...SessionSettings.createDefault().toData(), exerciseMode: 'multiple-choice', itemLimit: unlimited ? undefined : 1 }), [item.id], now))
 }
 const record = (data: LearningData) => data.vocabularyLearningRecords[0]!.toData()
@@ -89,7 +90,7 @@ data = data.submitActiveMultipleChoice(0, undefined, now)
 assert.equal(record(data).learningStatistics.incorrectAssessments, 0)
 assert.equal(data.activeSession!.isComplete, false)
 data = data.assessActiveSessionEntry(0, 'correct', now)
-assert.equal(record(data.endActiveSession(now)).wordState, 'known')
+assert.equal(record(data.endActiveSession(now)).wordState, 'learning', 'A self-assessed fallback cannot complete the missing choice exercise')
 data = start('learning', 'learning', true).showActiveSessionCandidate(item.id, now).prepareActiveMultipleChoice(0, item, pool)
 data = data.submitActiveMultipleChoice(0, question(data).correctOptionIndex, now).selectNextActiveSessionCandidatePage([], now)
 assert.equal(data.activeSession, undefined)

@@ -3,6 +3,8 @@ import { defaultCategories, effectiveCategoryIds, normalizeCategoryIds } from '.
 import type { CategoryData, CategoryId } from './categories'
 import type { SelfAssessment, SessionType } from './session'
 import { isRecallSelfAssessment } from './session'
+import { hasCompleteExerciseCoverage, normalizeExercisePasses } from './exercise-coverage'
+import type { ExercisePass } from './exercise-coverage'
 import {
   recallSelfAssessments,
   sessionTypes,
@@ -88,6 +90,7 @@ export interface LearningStatisticsData {
 }
 
 export interface VocabularyLearningRecordData {
+  successfulExercises?: ExercisePass[]
   vocabularyItemId: VocabularyItemId
   wordState: WordState
   learningScore: number
@@ -112,6 +115,7 @@ export interface DefaultVocabularySetIndexData {
 }
 
 export type ResolvedVocabularyItemData = VocabularyItemData & {
+  successfulExercises?: ExercisePass[]
   wordState: WordState
   learningScore: number
   learningStatistics: LearningStatisticsData
@@ -184,6 +188,10 @@ export class VocabularyLearningRecord {
     return this.data.learningScore
   }
 
+  get successfulExercises(): ExercisePass[] {
+    return normalizeExercisePasses(this.data.successfulExercises)
+  }
+
   get learningStatistics(): LearningStatisticsData {
     return { ...this.data.learningStatistics }
   }
@@ -235,6 +243,7 @@ export class VocabularyLearningRecord {
       wordState,
       lastUpdatedAt: wordState === this.data.wordState ? this.data.lastUpdatedAt : changedAt,
       learningScore: wordState === wordStates.new ? 0 : this.data.learningScore,
+      successfulExercises: wordState === wordStates.new || wordState === wordStates.learning && this.data.wordState !== wordStates.learning ? [] : this.successfulExercises,
     })
   }
 
@@ -278,10 +287,10 @@ export class VocabularyLearningRecord {
     })
   }
 
-  withSessionOutcome(sessionType: SessionType, selfAssessment: SelfAssessment, learningScoreThreshold: number): VocabularyLearningRecord {
+  withSessionOutcome(sessionType: SessionType, selfAssessment: SelfAssessment, learningScoreThreshold: number, exercise: ExercisePass = 'flashcards:de', successfulExercise = true): VocabularyLearningRecord {
     return new VocabularyLearningRecord({
       ...this.data,
-      ...applyAutomaticStateTransition(this.data, sessionType, selfAssessment, learningScoreThreshold),
+      ...applyAutomaticStateTransition(this.data, sessionType, selfAssessment, learningScoreThreshold, exercise, successfulExercise),
     })
   }
 
@@ -355,6 +364,7 @@ export class ResolvedVocabularyItem {
       translations: recordData?.translations ?? resolvedItemData.translations,
       wordState: recordData?.wordState ?? wordStates.new,
       learningScore: recordData?.learningScore ?? 0,
+      successfulExercises: normalizeExercisePasses(recordData?.successfulExercises),
       learningStatistics: recordData?.learningStatistics ?? createEmptyLearningStatistics(),
       isFavourite: recordData?.isFavourite ?? false,
       lastUpdatedAt: recordData?.lastUpdatedAt,
@@ -384,6 +394,7 @@ export class ResolvedVocabularyItem {
       categoryIds: [...(this.data.categoryIds ?? [])],
       translations: [...this.data.translations],
       learningStatistics: { ...this.data.learningStatistics },
+      successfulExercises: normalizeExercisePasses(this.data.successfulExercises),
     }
   }
 }
@@ -397,33 +408,40 @@ function applyAutomaticStateTransition(
   sessionType: SessionType,
   selfAssessment: SelfAssessment,
   learningScoreThreshold: number,
-): Pick<VocabularyLearningRecordData, 'wordState' | 'learningScore'> {
+  exercise: ExercisePass,
+  successfulExercise: boolean,
+): Pick<VocabularyLearningRecordData, 'wordState' | 'learningScore' | 'successfulExercises'> {
+  const successfulExercises = normalizeExercisePasses(data.successfulExercises)
   if (selfAssessment === wordStates.excluded) {
     return { wordState: wordStates.excluded, learningScore: data.learningScore }
   }
 
   if (sessionType === sessionTypes.knowledgeCheck) {
     if (selfAssessment === wordStates.learning) {
-      return { wordState: wordStates.learning, learningScore: data.learningScore + 1 }
+      return { wordState: wordStates.learning, learningScore: data.learningScore + 1, successfulExercises: [] }
     }
     if (selfAssessment === wordStates.known) {
       return { wordState: wordStates.known, learningScore: data.learningScore }
     }
-    return { wordState: wordStates.learning, learningScore: 0 }
+    return { wordState: wordStates.learning, learningScore: 0, successfulExercises: [] }
   }
 
   if (selfAssessment === recallSelfAssessments.correct) {
     const learningScore =
       sessionType === sessionTypes.learning ? data.learningScore + 1 : data.learningScore
+    const coverage = sessionType === sessionTypes.learning && successfulExercise
+      ? normalizeExercisePasses([...successfulExercises, exercise]) : successfulExercises
     return {
-      wordState: learningScore >= learningScoreThreshold ? wordStates.known : data.wordState,
+      wordState: sessionType === sessionTypes.learning && learningScore >= learningScoreThreshold && hasCompleteExerciseCoverage(coverage) ? wordStates.known : data.wordState,
       learningScore,
+      successfulExercises: coverage,
     }
   }
 
   return {
     wordState: wordStates.learning,
     learningScore: 0,
+    successfulExercises: sessionType === sessionTypes.repetition ? [] : successfulExercises.filter(pass => pass !== exercise),
   }
 }
 
@@ -492,6 +510,7 @@ function copyVocabularyLearningRecordData(
   return {
     ...data,
     learningStatistics: { ...data.learningStatistics },
+    successfulExercises: data.successfulExercises === undefined ? undefined : normalizeExercisePasses(data.successfulExercises),
     germanText: data.germanText === undefined ? undefined : { ...data.germanText, ...(data.germanText.senses === undefined ? {} : { senses: copySenses(data.germanText.senses) }) },
     translations: data.translations === undefined ? undefined : [...data.translations],
     addedCategoryIds: normalizeCategoryIds(data.addedCategoryIds),
