@@ -186,6 +186,32 @@ body {
   min-height: 100vh;
 }
 
+.app-startup {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 1.5rem;
+  text-align: center;
+  line-height: 1.55;
+}
+
+.app-startup p { max-width: 40ch; margin: 0; }
+#app-startup-error,
+#root:empty,
+:root[data-app-state="ready"] #app-startup,
+:root[data-app-state="error"] #root,
+:root[data-app-state="error"] #app-startup-loading { display: none; }
+:root[data-app-state="error"] #app-startup-error { display: block; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-colour-scheme]) {
+    color-scheme: dark;
+    --color-slate-50: #101b15;
+    --color-slate-950: #eef6f1;
+  }
+}
+
 [data-accent="excluded"] {
   --assessment-color: #000000;
   --assessment-tint: #ededed;

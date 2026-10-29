@@ -3,6 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script>
+      (() => {
+        const root = document.documentElement
+        const fail = () => { root.dataset.appState = 'error' }
+        const onError = (event) => {
+          if (event instanceof ErrorEvent || event.target instanceof HTMLScriptElement) fail()
+        }
+        window.addEventListener('error', onError, { capture: true })
+        window.addEventListener('unhandledrejection', fail)
+        window.addEventListener('app-error', fail)
+        window.addEventListener('app-ready', () => {
+          window.removeEventListener('error', onError, { capture: true })
+          window.removeEventListener('unhandledrejection', fail)
+          if (root.dataset.appState !== 'error') root.dataset.appState = 'ready'
+        }, { once: true })
+      })()
+    </script>
     <meta name="theme-color" content="#165b41" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
@@ -15,11 +33,15 @@
     <title>Learn German</title>
   </head>
   <body>
-    <div id="root">
-      <h1>Learn German</h1>
-      <p>Practise German vocabulary with flashcards, typing and multiple-choice exercises. Keep your progress in this browser, with optional Google Drive sync.</p>
-      <p><a href="%BASE_URL%privacy.html">Privacy policy</a></p>
+    <div class="app-startup" id="app-startup" role="status">
+      <p id="app-startup-loading">Loading…</p>
+      <p id="app-startup-error" role="alert">Sorry, something went wrong. Please reload the page.</p>
     </div>
+    <noscript>
+      <style>#app-startup { display: none; }</style>
+      <main class="app-startup"><p>This app requires JavaScript. Please enable it.</p></main>
+    </noscript>
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
