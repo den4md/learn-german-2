@@ -174,7 +174,16 @@ export class LocalFirstSync implements DataDocumentStore {
     const run = this.operation.then(async () => {
       if (generation !== this.generation) return
       try { await action() } catch (error) {
-        if (generation === this.generation) this.publish({ status: 'error', error: error instanceof CloudSyncError ? error.code : 'network' })
+        if (generation === this.generation) {
+          const code = error instanceof CloudSyncError ? error.code : 'network'
+          if (['access', 'expired', 'unauthenticated'].includes(code)) {
+            this.cloud?.disconnect?.()
+            this.cloud = undefined; this.observed = undefined
+            if (this.timer) clearTimeout(this.timer)
+            this.publish({ connected: false })
+          }
+          this.publish({ status: 'error', error: code })
+        }
       } finally { if (generation === this.generation && this.state.replacing) this.publish({ replacing: false }) }
     })
     this.operation = run.catch(() => {})

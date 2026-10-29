@@ -29,6 +29,7 @@ import { CategoriesView } from '../views/categories-view'
 import type { CategoryId } from '../domain/categories'
 import { LocalFirstSync } from './local-first-sync'
 import { GoogleDriveAccess } from './google-drive-access'
+import { GoogleDriveCopyStore } from '../storage/google-drive-copy-store'
 import { GoogleSyncChoices, GoogleSyncPanel } from '../components/google-sync'
 import { PwaCoordinator } from './pwa'
 import { OfflineAppNotice, OfflineAppPanel } from '../components/offline-app'
@@ -96,7 +97,7 @@ export function App() {
     const check = () => { if (document.visibilityState === 'visible' && navigator.onLine) void dataDocumentStore.check() }
     const timer = window.setInterval(check, 30000)
     window.addEventListener('focus', check); window.addEventListener('online', check)
-    return () => { window.clearInterval(timer); window.removeEventListener('focus', check); window.removeEventListener('online', check); googleAccess.disconnect(); dataDocumentStore.disconnect() }
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', check); window.removeEventListener('online', check); googleAccess.release(); dataDocumentStore.disconnect() }
   }, [dataDocumentStore, googleAccess])
 
   useEffect(() => {
@@ -134,6 +135,10 @@ export function App() {
       isMounted = false
     }
   }, [dataDocumentStore, initialDataDocument])
+
+  useEffect(() => {
+    if (isLoaded && googleAccess.restore()) void dataDocumentStore.connect(new GoogleDriveCopyStore(googleAccess.accessToken, fetch, googleAccess.rejectToken))
+  }, [isLoaded, dataDocumentStore, googleAccess])
 
   const setInterfaceLanguage = (interfaceLanguage: InterfaceLanguage) => {
     const nextLearningData = learningData.withPreferences(

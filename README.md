@@ -33,7 +33,7 @@ Clearing data removes the local Learning data and Preferences after confirmation
 
 ## Planned and retired scope
 
-Optional Google Drive sync is implemented. [Setup and privacy notes](docs/google-drive-sync.md) describe the OAuth client configuration and the data sent. The app saves locally first, uses only the hidden app-data folder and keeps access tokens in memory. Copies are replaced in full with explicit direction controls; there is no merging or app account. Real Google authorization still requires the deployment owner’s OAuth client.
+Optional Google Drive sync is implemented. [Setup and privacy notes](docs/google-drive-sync.md) describe the OAuth client configuration and the data sent. The app saves locally first, uses only the hidden app-data folder and keeps short-lived access tokens in the current tab's session storage so a refresh can resume sync. Copies are replaced in full with explicit direction controls; there is no merging or app account. Real Google authorization still requires the deployment owner’s OAuth client.
 
 Selectable grammar fields remain retired. The stage 2 corpus update adds validation and curated expansion, superseding the earlier deferral of vocabulary-generation checks. Duplicate-headword warning and allowed-save behavior are retained.
 

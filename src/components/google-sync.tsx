@@ -36,13 +36,13 @@ export function GoogleSyncPanel({ state, sync, access, configured, allowReplacem
   const busy = ['checking', 'saving'].includes(state.status) || authorizing
   const connect = () => {
     setAuthorizing(true); setAccessFailed(false)
-    void access.authorize().then(async (authorized) => { if (authorized) await sync.connect(new GoogleDriveCopyStore(access.accessToken)) }).catch(() => setAccessFailed(true)).finally(() => setAuthorizing(false))
+    void access.authorize().then(async (authorized) => { if (authorized) await sync.connect(new GoogleDriveCopyStore(access.accessToken, fetch, access.rejectToken)) }).catch(() => setAccessFailed(true)).finally(() => setAuthorizing(false))
   }
   return <section aria-label={t('googleSync')} className="mt-8 border-t border-slate-100 pt-6">
     <h3 className="text-lg font-bold text-slate-950">{t('googleSync')}</h3>
     <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">{t('syncPrivacy')} <a className="font-semibold text-blue-700 underline" href={`${import.meta.env.BASE_URL}privacy.html`} rel="noreferrer" target="_blank">{t('privacyPolicy')}</a> · <a className="font-semibold text-blue-700 underline" href="https://policies.google.com/privacy" rel="noreferrer" target="_blank">{t('syncGooglePrivacy')}</a></p>
     {!configured ? <p className="mt-3 text-sm text-slate-600">{t('syncNotConfigured')}</p> : <>
-      <p aria-live="polite" className="mt-3 font-medium text-slate-700">{t(state.status === 'error' ? state.error === 'access' ? 'syncAccessExpired' : state.error === 'document' ? 'syncInvalidDocument' : state.error === 'duplicates' ? 'syncDuplicateCopies' : 'syncNetworkError' : state.status === 'ready' ? 'syncReady' : state.status === 'saving' ? 'syncSaving' : state.status === 'checking' ? 'syncChecking' : state.status === 'choice' || state.status === 'conflict' ? 'syncWaiting' : 'syncDisconnected')}</p>
+      <p aria-live="polite" className="mt-3 font-medium text-slate-700">{t(state.status === 'error' ? state.error === 'expired' ? 'syncTokenExpired' : state.error === 'unauthenticated' ? 'syncTokenRejected' : state.error === 'forbidden' ? 'syncRequestForbidden' : state.error === 'access' ? 'syncAccessExpired' : state.error === 'document' ? 'syncInvalidDocument' : state.error === 'duplicates' ? 'syncDuplicateCopies' : 'syncNetworkError' : state.status === 'ready' ? 'syncReady' : state.status === 'saving' ? 'syncSaving' : state.status === 'checking' ? 'syncChecking' : state.status === 'choice' || state.status === 'conflict' ? 'syncWaiting' : 'syncDisconnected')}</p>
       {state.lastSyncedAt ? <p className="mt-1 text-sm text-slate-600">{t('syncLastSaved')}: {new Date(state.lastSyncedAt).toLocaleString()}</p> : null}
       {accessFailed || preparationFailed ? <p className="mt-3 text-sm text-red-700" role="alert">{t('syncConnectionFailed')}</p> : null}
       <div className="mt-4 flex flex-wrap gap-3">

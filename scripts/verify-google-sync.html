@@ -10,6 +10,8 @@ import { InterfaceLanguageProvider } from '../src/i18n/interface-language-contex
 import { AppPopupProvider } from '../src/components/app-popup'
 import { createEmptyDataDocument } from '../src/domain/data-document'
 import { LearningData } from '../src/domain/learning-data'
+import { GoogleDriveCopyStore } from '../src/storage/google-drive-copy-store'
+import { CloudSyncError } from '../src/storage/cloud-copy-store'
 import '../src/styles.css'
 globalThis.IS_REACT_ACT_ENVIRONMENT=true
 const noop=()=>{}, container=document.getElementById('preview'), now='2026-10-28T12:00:00.000Z'
@@ -22,6 +24,10 @@ function Harness(){const state=useSyncExternalStore(sync.subscribe,sync.snapshot
 const assert=(value,message)=>{if(!value)throw Error(message)}, buttons=(scope=document)=>[...scope.querySelectorAll('button')]
 const click=async(text,scope=document)=>{const target=buttons(scope).find(button=>button.textContent===text);assert(target,`Missing ${text}`);await act(()=>target.click())}
 try {
+// Use the browser's native fetch with the receiver supplied by the real adapter.
+// The request stays on this local fixture, without a Google token or Drive access.
+const browserTransport=new GoogleDriveCopyStore(()=>'fixture-token',function(){return Reflect.apply(window.fetch,this,[location.href]).then(response=>{assert(response.ok,'Local transport fixture is available');return Response.json({files:[]})})})
+assert(await browserTransport.read()===undefined,'Native browser fetch must not receive the adapter as its receiver');browserTransport.disconnect()
 await sync.load();await sync.connect(cloud);const root=createRoot(container);await act(()=>root.render(h(Harness)))
 assert(container.textContent.includes('Choose which copy to keep')&&writes===0,'Connection never silently picks differing documents')
 await click('Keep local → Google');assert(document.querySelector('[role=dialog]'),'Overwrite requires app confirmation')
@@ -30,6 +36,9 @@ await click('Keep local → Google');await click('Keep local → Google',documen
 remote={document:make(7),revision:'parallel'};await act(()=>sync.check());assert(container.textContent.includes('The Google copy changed elsewhere'),'Parallel change notification')
 await click('Load from Google');await click('Load from Google',document.querySelector('[role=dialog]'));assert(local.learningData.preferences.learningScoreThreshold===7,'Explicit download replaces local copy')
 await click('Disconnect');assert(!sync.snapshot().connected&&container.textContent.includes('Disconnected'),'Disconnect leaves local data')
-document.getElementById('result').textContent='PASS: differing-copy choice, overwrite confirmation/cancel, explicit upload/download, parallel change notice and disconnect. Google was not contacted; no browser Learning data changed.'
+await act(()=>sync.connect({read:async()=>{throw new CloudSyncError('unauthenticated')},write:cloud.write}));assert(container.textContent.includes('Google no longer accepts this connection (401)')&&!sync.snapshot().connected,'401 has a reconnect message and stops the connection');assert(buttons(container).some(button=>button.textContent==='Connect Google')&&!buttons(container).some(button=>button.textContent==='Sync now'),'401 offers reconnect without retrying a rejected token')
+await act(()=>sync.connect({read:async()=>{throw new CloudSyncError('expired')},write:cloud.write}));assert(container.textContent.includes('Your Google access token expired.'),'Local expiry has a separate message')
+await act(()=>sync.connect({read:async()=>{throw new CloudSyncError('forbidden')},write:cloud.write}));assert(container.textContent.includes('Google rejected this request (403)')&&sync.snapshot().connected,'403 explains permissions, settings and limits while allowing retry')
+document.getElementById('result').textContent='PASS: native browser fetch transport, differing-copy choice, overwrite confirmation/cancel, explicit upload/download, parallel change notice, disconnect and distinct expiry/401/403 messages and controls. Google was not contacted; no browser Learning data changed.'
 }catch(error){document.getElementById('result').textContent=`FAIL: ${error.stack}`}
 </script></body></html>

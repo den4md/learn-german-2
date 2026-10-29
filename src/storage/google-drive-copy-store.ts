@@ -28,7 +28,8 @@ export class GoogleDriveCopyStore implements CloudCopyStore {
   private readonly abort = new AbortController()
   private readonly token: () => string
   private readonly request: typeof fetch
-  constructor(token: () => string, request: typeof fetch = fetch) { this.token = token; this.request = request }
+  private readonly rejectToken: ((token: string) => void) | undefined
+  constructor(token: () => string, request: typeof fetch = fetch, rejectToken?: (token: string) => void) { this.token = token; this.request = request; this.rejectToken = rejectToken }
 
   async read(): Promise<CloudCopy | undefined> {
     const query = new URLSearchParams({ spaces: 'appDataFolder', q: `name = '${fileName}' and trashed = false`, fields: 'files(id),nextPageToken', pageSize: '2' })
@@ -62,9 +63,12 @@ export class GoogleDriveCopyStore implements CloudCopyStore {
 
   private async send(url: string, options: RequestInit = {}): Promise<Response> {
     const token = this.token()
+    const request = this.request
     let response: Response
-    try { response = await this.request(url, { ...options, cache: 'no-store', headers: { ...options.headers, Authorization: `Bearer ${token}` }, signal: AbortSignal.any([this.abort.signal, AbortSignal.timeout(30000)]) }) } catch { throw new CloudSyncError('network') }
-    if (!response.ok) throw new CloudSyncError(response.status === 401 || response.status === 403 ? 'access' : 'network')
+    try { response = await request(url, { ...options, cache: 'no-store', headers: { ...options.headers, Authorization: `Bearer ${token}` }, signal: AbortSignal.any([this.abort.signal, AbortSignal.timeout(30000)]) }) } catch { throw new CloudSyncError('network') }
+    if (response.status === 401) { this.rejectToken?.(token); throw new CloudSyncError('unauthenticated') }
+    if (response.status === 403) throw new CloudSyncError('forbidden')
+    if (!response.ok) throw new CloudSyncError('network')
     return response
   }
 }

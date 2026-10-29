@@ -48,7 +48,7 @@
       <ul>
         <li>The only requested Google API permission is <code>https://www.googleapis.com/auth/drive.appdata</code>. It allows access to this app's hidden application-data folder, not your ordinary Drive files.</li>
         <li>The app stores one JSON document named <code>learn-german-data.json</code>. It contains the learning data described above, including your saved answers and personal vocabulary. The built-in vocabulary is not uploaded.</li>
-        <li>The app receives a short-lived Google access token. It stays in memory until you disconnect, it expires, or the page reloads. The app does not save access tokens in browser storage or obtain refresh tokens.</li>
+        <li>The app receives a short-lived Google access token. It keeps the token in memory and in this tab's session storage so a page refresh can resume sync while the token is valid. Disconnect, expiry or the end of the browser tab session removes this access. When session storage is blocked, the token stays only in memory until reload. The app does not obtain refresh tokens or store access tokens in your learning data or its Google Drive copy.</li>
         <li>The Google authorization script loads when you open Settings in a deployment with Google sync configured, even before you connect. Uploading or downloading learning data requires your authorization.</li>
       </ul>
       <p>Google user data is used only to provide the app's sync and data-management features. The app does not sell that data, use it for advertising, or use it to train AI models. Learning data is not uploaded to the project's GitHub repository.</p>
@@ -62,7 +62,7 @@
       <h2>Retention, disconnection and deletion</h2>
       <ul>
         <li>Local learning data remains until you clear it in the app or remove the site's browser data. Your browser may also remove stored data. There is no automatic retention period.</li>
-        <li>Disconnect stops sync in this browser and removes its in-memory token. It leaves both the local and Google copies in place and does not revoke the Google account permission.</li>
+        <li>Disconnect stops sync in this tab and removes its token from memory and session storage. It leaves both the local and Google copies in place and does not revoke the Google account permission. Other already connected tabs keep their own connections.</li>
         <li>Clear data in Settings clears this browser's learning data and preferences and disconnects Google. It keeps the Google copy and the built-in vocabulary.</li>
         <li>While connected, Clear local and Google copies replaces both copies with empty learning data after confirmation. If Google cannot be reached, the local clear still completes and the app reports the cloud error. Other devices with older copies may upload those copies again.</li>
         <li>You can revoke access through your <a href="https://myaccount.google.com/connections">Google Account connections</a>. To remove the hidden app data, use Google Drive's Settings, Manage apps controls for Learn German. Revoking permission alone does not necessarily delete stored app data.</li>
