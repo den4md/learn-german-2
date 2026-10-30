@@ -23,6 +23,7 @@ import { useAppPopup } from '../components/app-popup'
 import { AppNavigation } from './navigation'
 import { sessionCardIndex, sessionCardRoute } from './session-card-navigation'
 import { SessionFinishingCountdown } from './session-finishing-countdown'
+import { SessionUndoHistory } from './session-undo-history'
 import { PronunciationProvider } from '../components/pronunciation'
 import { CategoryProvider } from '../components/categories'
 import { CategoriesView } from '../views/categories-view'
@@ -54,6 +55,7 @@ export function App() {
   const navigation = useMemo(() => new AppNavigation(window, import.meta.env.BASE_URL), [])
   const [location, setLocation] = useState(navigation.location)
   const [sessionTransitionData, setSessionTransitionData] = useState<LearningData>()
+  const sessionUndo = useMemo(() => new SessionUndoHistory(), [])
   const learningData = LearningData.fromData(dataDocument.learningData)
   const activeSessionId = learningData.activeSession?.id
   const sessionFinishDelaySeconds = learningData.preferences.sessionFinishDelaySeconds
@@ -85,9 +87,9 @@ export function App() {
   useEffect(() => pwa.connect(import.meta.env.BASE_URL, import.meta.env.PROD), [pwa])
 
   useEffect(() => {
-    dataDocumentStore.onReplacement = (document) => { setDataDocument(document); setSessionTransitionData(undefined); navigation.discardChanges(); navigate('/progression') }
+    dataDocumentStore.onReplacement = (document) => { sessionUndo.clear(); setDataDocument(document); setSessionTransitionData(undefined); navigation.discardChanges(); navigate('/progression') }
     return () => { dataDocumentStore.onReplacement = undefined }
-  }, [dataDocumentStore, navigate, navigation])
+  }, [dataDocumentStore, navigate, navigation, sessionUndo])
 
   useEffect(() => {
     navigation.setSaving(syncState.replacing || pwaState.applying)
@@ -141,6 +143,7 @@ export function App() {
   }, [isLoaded, dataDocumentStore, googleAccess])
 
   const setInterfaceLanguage = (interfaceLanguage: InterfaceLanguage) => {
+    sessionUndo.clear()
     const nextLearningData = learningData.withPreferences(
       learningData.preferences.withInterfaceLanguage(interfaceLanguage),
     )
@@ -156,7 +159,8 @@ export function App() {
     })
   }
 
-  const saveLearningData = (nextLearningData: LearningData) => {
+  const saveLearningData = (nextLearningData: LearningData, preserveUndo = false) => {
+    if (!preserveUndo || nextLearningData.activeSession === undefined) sessionUndo.clear()
     const nextDataDocument = {
       ...dataDocument,
       updatedAt: new Date().toISOString(),
@@ -168,44 +172,57 @@ export function App() {
     })
   }
 
+  const saveSessionChange = (nextLearningData: LearningData, entryIndex: number) => {
+    sessionUndo.record(learningData, entryIndex)
+    saveLearningData(nextLearningData, true)
+  }
+
+  const undoSessionChange = () => {
+    const previous = sessionUndo.undo(learningData)
+    if (previous === undefined) return
+    setSessionTransitionData(undefined)
+    saveLearningData(previous.learningData, true)
+    navigate(sessionCardRoute(previous.learningData.activeSession!, previous.entryIndex))
+  }
+
   const startSession = (session: Session) => {
     saveLearningData(learningData.startSession(session))
     navigate(sessionCardRoute(session, 0))
   }
 
   const showActiveSessionEntry = (entryIndex: number) => {
-    saveLearningData(learningData.showActiveSessionEntry(entryIndex, new Date().toISOString()))
+    saveLearningData(learningData.showActiveSessionEntry(entryIndex, new Date().toISOString()), true)
   }
 
   const showActiveSessionCandidate = (vocabularyItemId: VocabularyItemId) => {
-    saveLearningData(learningData.showActiveSessionCandidate(vocabularyItemId, new Date().toISOString()))
+    saveLearningData(learningData.showActiveSessionCandidate(vocabularyItemId, new Date().toISOString()), true)
   }
 
   const revealActiveSessionEntry = (entryIndex: number) => {
-    saveLearningData(learningData.revealActiveSessionEntry(entryIndex, new Date().toISOString()))
+    saveSessionChange(learningData.revealActiveSessionEntry(entryIndex, new Date().toISOString()), entryIndex)
   }
 
   const assessActiveSessionEntry = (entryIndex: number, selfAssessment: Parameters<LearningData['assessActiveSessionEntry']>[1], advance = true) => {
     const nextLearningData = learningData.assessActiveSessionEntry(entryIndex, selfAssessment, new Date().toISOString())
-    saveLearningData(nextLearningData)
+    saveSessionChange(nextLearningData, entryIndex)
     if (advance) navigate(sessionCardRoute(nextLearningData.activeSession!, nextLearningData.activeSession!.toData().currentEntryIndex))
   }
 
   const submitTypedAnswer = (entryIndex: number, input: string, item: VocabularyItemData, reveal: boolean) => {
-    saveLearningData(learningData.submitActiveTypedAnswer(entryIndex, input, item, new Date().toISOString(), reveal))
+    saveSessionChange(learningData.submitActiveTypedAnswer(entryIndex, input, item, new Date().toISOString(), reveal), entryIndex)
   }
 
   const prepareMultipleChoice = (entryIndex: number, item: VocabularyItemData, pool: VocabularyItemData[]) => {
-    saveLearningData(learningData.prepareActiveMultipleChoice(entryIndex, item, pool))
+    saveLearningData(learningData.prepareActiveMultipleChoice(entryIndex, item, pool), true)
   }
 
   const submitMultipleChoice = (entryIndex: number, selectedOptionIndex: number | undefined) => {
-    saveLearningData(learningData.submitActiveMultipleChoice(entryIndex, selectedOptionIndex, new Date().toISOString()))
+    saveSessionChange(learningData.submitActiveMultipleChoice(entryIndex, selectedOptionIndex, new Date().toISOString()), entryIndex)
   }
 
   const selectNextActiveSessionCandidatePage = (vocabularyItemIds: VocabularyItemId[]) => {
     const nextLearningData = learningData.selectNextActiveSessionCandidatePage(vocabularyItemIds, new Date().toISOString())
-    saveLearningData(nextLearningData)
+    saveLearningData(nextLearningData, true)
     if (nextLearningData.activeSession === undefined && sessionTransitionData === undefined) {
       navigate('/progression')
     }
@@ -213,7 +230,7 @@ export function App() {
 
   const manuallySetActiveSessionEntryWordState = (entryIndex: number, wordState: Parameters<LearningData['manuallySetActiveSessionEntryWordState']>[1]) => {
     const nextLearningData = learningData.manuallySetActiveSessionEntryWordState(entryIndex, wordState, new Date().toISOString())
-    saveLearningData(nextLearningData)
+    saveSessionChange(nextLearningData, entryIndex)
     navigate(sessionCardRoute(nextLearningData.activeSession!, nextLearningData.activeSession!.toData().currentEntryIndex))
   }
 
@@ -245,7 +262,9 @@ export function App() {
   }
 
   const changeVocabularyItemFavouriteStatus = (vocabularyItemId: VocabularyItemId, isFavourite: boolean) => {
-    saveLearningData(learningData.withVocabularyItemFavouriteStatus(vocabularyItemId, isFavourite))
+    const next = learningData.withVocabularyItemFavouriteStatus(vocabularyItemId, isFavourite)
+    if (location.path === '/session/active' && activeSession !== undefined) saveSessionChange(next, sessionCardIndex(activeSession, location.search))
+    else saveLearningData(next)
   }
 
   const saveVocabularyItem = async (
@@ -267,6 +286,7 @@ export function App() {
     navigation.setSaving(true)
     try {
       await dataDocumentStore.save(nextDataDocument)
+      sessionUndo.clear()
       setDataDocument(nextDataDocument)
       navigation.discardChanges()
     } finally {
@@ -286,6 +306,7 @@ export function App() {
     try {
       const nextDataDocument = { ...dataDocument, updatedAt: new Date().toISOString(), learningData: nextLearningData.toData() }
       await dataDocumentStore.save(nextDataDocument)
+      sessionUndo.clear()
       setDataDocument(nextDataDocument)
     } finally {
       categorySavePending.current = false
@@ -310,6 +331,7 @@ export function App() {
     } finally {
       navigation.setSaving(false)
     }
+    sessionUndo.clear()
     setDataDocument(nextDataDocument)
     navigation.discardChanges()
     navigate(`/vocabulary?item=${id}`)
@@ -317,6 +339,7 @@ export function App() {
   }
 
   const clearData = () => {
+    sessionUndo.clear()
     googleAccess.disconnect()
     dataDocumentStore.disconnect()
     const nextDataDocument = createEmptyDataDocument(dataDocument.documentId, new Date().toISOString())
@@ -395,8 +418,11 @@ export function App() {
             <SettingsView onChangeAppearance={(preferences) => saveLearningData(learningData.withPreferences(preferences))} offlinePanel={<OfflineAppPanel state={pwaState} pwa={pwa} />} onChangeVisualStyle={(style) => saveLearningData(learningData.withPreferences(learningData.preferences.withVisualStyle(style)))} syncPanel={<GoogleSyncPanel state={syncState} sync={dataDocumentStore} access={googleAccess} configured={Boolean(googleClientId)} allowReplacement={() => navigation.allowNavigation()} onClearBoth={() => dataDocumentStore.clearBoth(createEmptyDataDocument(dataDocument.documentId, new Date().toISOString()))} />} onChangePronunciationRates={(rates) => saveLearningData(learningData.withPreferences(learningData.preferences.withPronunciationRates(rates)))} onClearData={clearData} preferences={learningData.preferences} onChangeSessionFinishDelay={(seconds) => saveLearningData(learningData.withPreferences(learningData.preferences.withSessionFinishDelaySeconds(seconds)))} onChangeLearningScoreThreshold={(threshold) => saveLearningData(learningData.withPreferences(learningData.preferences.withLearningScoreThreshold(threshold)))} />
           ) : (
             <ActiveSessionView
+              canUndo={sessionUndo.canUndo}
+              onUndo={undoSessionChange}
+              shortcutsDisabled={isSavingCategories || syncState.replacing || pwaState.applying}
               finishingCountdown={finishingCountdown}
-              onSelectFinishingPosition={() => saveLearningData(learningData.selectActiveSessionFinishingPosition(new Date().toISOString()))}
+              onSelectFinishingPosition={() => saveLearningData(learningData.selectActiveSessionFinishingPosition(new Date().toISOString()), true)}
               locationSearch={location.search}
               onNavigateCard={(index, replace = false) => { if (learningData.activeSession !== undefined) navigate(sessionCardRoute(learningData.activeSession, index), replace) }}
               isSessionComplete={learningData.activeSession === undefined}

@@ -14,12 +14,13 @@ import { resolveVocabularyItems } from '../domain/vocabulary'
 import { useDefaultVocabularySet } from '../default-vocabulary-set/use-default-vocabulary-set'
 import { selectSessionVocabularyItemIds } from '../app/select-session-vocabulary-item-ids'
 import { sessionCardIndex, sessionCardRoute } from '../app/session-card-navigation'
+import { useSessionShortcuts } from '../app/use-session-shortcuts'
 import type { SessionFinishingCountdown } from '../app/session-finishing-countdown'
 import { SessionFinishingView } from './session-finishing-view'
 import { KeyboardHint } from '../components/keyboard-hint'
 import { assessmentAccent as accentForAssessment } from '../components/assessment-accent'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
-import { PopupMenu } from '../components/popup-menu'
+import { PopupMenu, useIsPopupMenuOpen } from '../components/popup-menu'
 import { useAppPopup } from '../components/app-popup'
 import { PronunciationButton, usePronunciation } from '../components/pronunciation'
 import { VocabularyOriginBadge } from '../components/vocabulary-origin-badge'
@@ -28,6 +29,9 @@ import { MultipleChoiceCard } from '../components/multiple-choice-card'
 import { ExerciseCoverage } from '../components/exercise-coverage'
 
 interface ActiveSessionViewProps {
+  canUndo?: boolean
+  onUndo?(): void
+  shortcutsDisabled?: boolean
   finishingCountdown: SessionFinishingCountdown
   onSelectFinishingPosition(): void
   locationSearch: string
@@ -54,7 +58,7 @@ interface ActiveSessionViewProps {
   onSelectNextCandidatePage(vocabularyItemIds: VocabularyItemId[]): void
 }
 
-export function ActiveSessionView({ finishingCountdown, onSelectFinishingPosition, locationSearch, onNavigateCard, isSessionComplete, learningData, onAssessmentTransitionChange, onShowEntry, onShowCandidate, onRevealEntry, onAssessEntry, onSubmitTypedAnswer, onPrepareMultipleChoice, onSubmitMultipleChoice, onChangeFavouriteStatus, onCompleteSession, onEndSession, onEditVocabularyItem, onManuallySetWordState, onOpenProgression, onOpenSessionSetup, onOpenSettings, onOpenVocabulary, onSelectNextCandidatePage }: ActiveSessionViewProps) {
+export function ActiveSessionView({ canUndo = false, onUndo, shortcutsDisabled = false, finishingCountdown, onSelectFinishingPosition, locationSearch, onNavigateCard, isSessionComplete, learningData, onAssessmentTransitionChange, onShowEntry, onShowCandidate, onRevealEntry, onAssessEntry, onSubmitTypedAnswer, onPrepareMultipleChoice, onSubmitMultipleChoice, onChangeFavouriteStatus, onCompleteSession, onEndSession, onEditVocabularyItem, onManuallySetWordState, onOpenProgression, onOpenSessionSetup, onOpenSettings, onOpenVocabulary, onSelectNextCandidatePage }: ActiveSessionViewProps) {
   const { t } = useInterfaceLanguage()
   const { confirmAction, isPopupOpen } = useAppPopup()
   const { defaultVocabularySet, hasLoadError } = useDefaultVocabularySet()
@@ -63,6 +67,8 @@ export function ActiveSessionView({ finishingCountdown, onSelectFinishingPositio
   const vocabularyItemsById = useMemo(() => new Map(resolvedVocabularyItems.map((item) => [item.id, item.toData()])), [resolvedVocabularyItems])
   const activeEntryIndex = activeSession === undefined ? 0 : sessionCardIndex(activeSession, locationSearch)
   const activeEntry = activeSession?.entries[activeEntryIndex]
+  const isMenuOpen = useIsPopupMenuOpen()
+  const [undoRevision, setUndoRevision] = useState(0)
   useEffect(() => {
     const item = activeEntry === undefined ? undefined : vocabularyItemsById.get(activeEntry.vocabularyItemId)
     if (activeSession?.toData().settings.exerciseMode !== exerciseModes.multipleChoice || item === undefined || activeEntry?.shownAt === undefined || activeEntry.toData().multipleChoice !== undefined || isPopupOpen || isSessionComplete) return
@@ -71,6 +77,21 @@ export function ActiveSessionView({ finishingCountdown, onSelectFinishingPositio
   const [assessmentFeedback, setAssessmentFeedback] = useState<{ action: AssessmentAction; learningData: LearningData; entryIndex: number }>()
   const [isShowingNextCard, setIsShowingNextCard] = useState(false)
   const feedbackTimeouts = useRef<number[]>([])
+
+  const undo = () => {
+    feedbackTimeouts.current.forEach((timeout) => window.clearTimeout(timeout))
+    setAssessmentFeedback(undefined)
+    setIsShowingNextCard(false)
+    onAssessmentTransitionChange(undefined)
+    setUndoRevision((revision) => revision + 1)
+    onUndo?.()
+  }
+  useSessionShortcuts({
+    enabled: activeSession !== undefined && !isSessionComplete && !isPopupOpen && !isMenuOpen && !shortcutsDisabled,
+    onBack: assessmentFeedback === undefined && activeEntryIndex > 0 ? () => onNavigateCard(activeEntryIndex - 1) : undefined,
+    onNext: assessmentFeedback === undefined && activeEntry !== undefined ? () => onNavigateCard(activeSession!.nextEntryIndexAfter(activeEntryIndex)) : undefined,
+    onUndo: canUndo ? undo : undefined,
+  })
 
   const startAssessmentFeedback = (action: AssessmentAction) => {
     setAssessmentFeedback({ action, learningData, entryIndex: activeEntryIndex })
@@ -162,13 +183,14 @@ export function ActiveSessionView({ finishingCountdown, onSelectFinishingPositio
       {hasLoadError ? <p className="mt-8 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-800">{t('cardCouldNotLoad')}</p> : null}
       {!activeSession.isUnlimited && activeEntryIndex === activeSession.entries.length && activeSession.isComplete && assessmentFeedback === undefined ? (
         <SessionFinishingView countdown={finishingCountdown} onFinish={onCompleteSession} />
-      ) : vocabularyItem === undefined ? <p className="mt-8 rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center text-slate-600">{t('loadingCard')}</p> : displayedEntry === undefined ? null : activeSession.toData().settings.exerciseMode === exerciseModes.multipleChoice ? <MultipleChoiceCard key={`${activeSession.id}:${displayedEntryIndex}`} item={vocabularyItem} entry={displayedEntry.toData()} sessionType={assessmentType} requestedCount={activeSession.toData().settings.multipleChoiceOptionCount ?? 4} disabled={isSessionComplete || isPopupOpen} answerDetails={<GermanCardSide vocabularyItem={vocabularyItem} />} actionMenu={<MoreActions disabled={isSessionComplete} isRevealed={displayedEntry.toData().multipleChoice?.verdict !== undefined} onChangeWordState={(state) => onManuallySetWordState(displayedEntryIndex, state)} onEdit={() => onEditVocabularyItem(vocabularyItem.id)} />} onSubmit={(index) => onSubmitMultipleChoice?.(displayedEntryIndex, index)} onAssess={(value, advance) => onAssessEntry(displayedEntryIndex, value, advance)} onContinue={() => onNavigateCard(activeSession.nextEntryIndexAfter(displayedEntryIndex))} onChangeFavouriteStatus={() => onChangeFavouriteStatus(vocabularyItem.id, !vocabularyItem.isFavourite)} /> : activeSession.toData().settings.exerciseMode === exerciseModes.typingGerman ? <TypedAnswerCard firstCardSide={activeSession.toData().settings.firstCardSide} key={`${activeSession.id}:${displayedEntryIndex}`} item={vocabularyItem} entry={displayedEntry.toData()} sessionType={assessmentType} answerDetails={<GermanCardSide vocabularyItem={vocabularyItem} />} actionMenu={<MoreActions disabled={isSessionComplete} isRevealed={displayedEntry.toData().typedAnswer !== undefined} onChangeWordState={(state) => onManuallySetWordState(displayedEntryIndex, state)} onEdit={() => onEditVocabularyItem(vocabularyItem.id)} />} onSubmit={(input, reveal) => onSubmitTypedAnswer?.(displayedEntryIndex, input, vocabularyItem, reveal)} onAssess={(value, advance) => onAssessEntry(displayedEntryIndex, value, advance)} onContinue={() => onNavigateCard(activeSession.nextEntryIndexAfter(displayedEntryIndex))} onChangeFavouriteStatus={() => onChangeFavouriteStatus(vocabularyItem.id, !vocabularyItem.isFavourite)} /> : <Flashcard key={`${activeSession.id}:${displayedEntryIndex}`} savedDecision={displayedEntry.manualWordState ?? displayedEntry.selfAssessment} activeEntryIndex={displayedEntryIndex} assessmentFeedback={assessmentFeedback?.action} isShowingNextCard={isShowingNextCard} isRevealed={displayedEntry.revealedAt !== undefined} isWaitingForNextEntry={isSessionComplete || activeEntry === undefined} sessionType={assessmentType} settings={activeSession.toData().settings} vocabularyItem={vocabularyItem} onAssessmentFeedback={startAssessmentFeedback} onAssessEntry={onAssessEntry} onChangeFavouriteStatus={onChangeFavouriteStatus} onEditVocabularyItem={onEditVocabularyItem} onManuallySetWordState={onManuallySetWordState} onRevealEntry={onRevealEntry} />}
+      ) : vocabularyItem === undefined ? <p className="mt-8 rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center text-slate-600">{t('loadingCard')}</p> : displayedEntry === undefined ? null : activeSession.toData().settings.exerciseMode === exerciseModes.multipleChoice ? <MultipleChoiceCard key={`${activeSession.id}:${displayedEntryIndex}:${undoRevision}`} item={vocabularyItem} entry={displayedEntry.toData()} sessionType={assessmentType} requestedCount={activeSession.toData().settings.multipleChoiceOptionCount ?? 4} disabled={isSessionComplete || isPopupOpen} answerDetails={<GermanCardSide vocabularyItem={vocabularyItem} />} actionMenu={<MoreActions disabled={isSessionComplete} isRevealed={displayedEntry.toData().multipleChoice?.verdict !== undefined} onChangeWordState={(state) => onManuallySetWordState(displayedEntryIndex, state)} onEdit={() => onEditVocabularyItem(vocabularyItem.id)} />} onSubmit={(index) => onSubmitMultipleChoice?.(displayedEntryIndex, index)} onAssess={(value, advance) => onAssessEntry(displayedEntryIndex, value, advance)} onContinue={() => onNavigateCard(activeSession.nextEntryIndexAfter(displayedEntryIndex))} onChangeFavouriteStatus={() => onChangeFavouriteStatus(vocabularyItem.id, !vocabularyItem.isFavourite)} /> : activeSession.toData().settings.exerciseMode === exerciseModes.typingGerman ? <TypedAnswerCard firstCardSide={activeSession.toData().settings.firstCardSide} key={`${activeSession.id}:${displayedEntryIndex}:${undoRevision}`} item={vocabularyItem} entry={displayedEntry.toData()} sessionType={assessmentType} answerDetails={<GermanCardSide vocabularyItem={vocabularyItem} />} actionMenu={<MoreActions disabled={isSessionComplete} isRevealed={displayedEntry.toData().typedAnswer !== undefined} onChangeWordState={(state) => onManuallySetWordState(displayedEntryIndex, state)} onEdit={() => onEditVocabularyItem(vocabularyItem.id)} />} onSubmit={(input, reveal) => onSubmitTypedAnswer?.(displayedEntryIndex, input, vocabularyItem, reveal)} onAssess={(value, advance) => onAssessEntry(displayedEntryIndex, value, advance)} onContinue={() => onNavigateCard(activeSession.nextEntryIndexAfter(displayedEntryIndex))} onChangeFavouriteStatus={() => onChangeFavouriteStatus(vocabularyItem.id, !vocabularyItem.isFavourite)} /> : <Flashcard key={`${activeSession.id}:${displayedEntryIndex}:${undoRevision}`} savedDecision={displayedEntry.manualWordState ?? displayedEntry.selfAssessment} activeEntryIndex={displayedEntryIndex} assessmentFeedback={assessmentFeedback?.action} isShowingNextCard={isShowingNextCard} isRevealed={displayedEntry.revealedAt !== undefined} isWaitingForNextEntry={isSessionComplete || activeEntry === undefined} sessionType={assessmentType} settings={activeSession.toData().settings} vocabularyItem={vocabularyItem} onAssessmentFeedback={startAssessmentFeedback} onAssessEntry={onAssessEntry} onChangeFavouriteStatus={onChangeFavouriteStatus} onEditVocabularyItem={onEditVocabularyItem} onManuallySetWordState={onManuallySetWordState} onRevealEntry={onRevealEntry} />}
       {vocabularyItem?.wordState === wordStates.learning ? <ExerciseCoverage compact deferred successfulExercises={vocabularyItem.successfulExercises} scoreReady={vocabularyItem.learningScore >= learningData.preferences.learningScoreThreshold} /> : null}
       <nav aria-label={t('cardNavigation')} className="mt-5 flex items-center justify-between gap-3" inert={assessmentFeedback !== undefined || isPopupOpen}>
-        <button className="rounded-xl border border-slate-300 bg-white px-4 py-3 font-semibold text-slate-700 disabled:opacity-45 focus:outline-none focus:ring-4 focus:ring-blue-100" disabled={activeEntryIndex === 0} onClick={() => onNavigateCard(activeEntryIndex - 1)} type="button">{t('previousCard')}</button>
+        <button aria-keyshortcuts="Shift+ArrowLeft" title="Shift+←" className="rounded-xl border border-slate-300 bg-white px-4 py-3 font-semibold text-slate-700 disabled:opacity-45 focus:outline-none focus:ring-4 focus:ring-blue-100" disabled={activeEntryIndex === 0} onClick={() => onNavigateCard(activeEntryIndex - 1)} type="button">{t('previousCard')}<span aria-hidden="true" className="mt-1 hidden text-xs font-normal sm:block">Shift+←</span></button>
         <span className="text-sm text-slate-600">{activeEntryIndex < activeSession.entries.length ? `${activeEntryIndex + 1} / ${activeSession.isUnlimited ? activeSession.entries.length + activeSession.candidateVocabularyItemIds.length : totalEntryCount}` : t('finishSession')}</span>
-        <button className="rounded-xl border border-slate-300 bg-white px-4 py-3 font-semibold text-slate-700 disabled:opacity-45 focus:outline-none focus:ring-4 focus:ring-blue-100" disabled={activeEntry === undefined} onClick={() => onNavigateCard(activeSession.nextEntryIndexAfter(activeEntryIndex))} type="button">{t('nextCard')}</button>
+        <button aria-keyshortcuts="Shift+ArrowRight" title="Shift+→" className="rounded-xl border border-slate-300 bg-white px-4 py-3 font-semibold text-slate-700 disabled:opacity-45 focus:outline-none focus:ring-4 focus:ring-blue-100" disabled={activeEntry === undefined} onClick={() => onNavigateCard(activeSession.nextEntryIndexAfter(activeEntryIndex))} type="button">{t('nextCard')}<span aria-hidden="true" className="mt-1 hidden text-xs font-normal sm:block">Shift+→</span></button>
       </nav>
+      <div className="mt-3 text-center"><button aria-keyshortcuts="Control+z" className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 underline decoration-slate-300 underline-offset-4 disabled:opacity-45 focus:outline-none focus:ring-4 focus:ring-blue-100" disabled={!canUndo || isSessionComplete || isPopupOpen || isMenuOpen || shortcutsDisabled} onClick={undo} type="button">{t('undoSessionChange')}<span aria-hidden="true" className="ml-2 text-xs font-normal">Ctrl+Z</span></button></div>
     </section>
   )
 }
@@ -241,6 +263,7 @@ function Flashcard({ savedDecision, activeEntryIndex, assessmentFeedback, isShow
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey || event.repeat || event.isComposing) return
       if (event.target instanceof Element && event.target.closest('a, input, button, select, textarea, summary, [role="menu"], [role="menuitem"]')) {
         return
       }
