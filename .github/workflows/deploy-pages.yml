@@ -34,9 +34,11 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      - run: pnpm check:google-sync
       - run: pnpm build
         env:
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+          VITE_GOOGLE_TOKEN_BROKER_URL: ${{ vars.VITE_GOOGLE_TOKEN_BROKER_URL }}
 
       - uses: actions/upload-pages-artifact@v5
         with:

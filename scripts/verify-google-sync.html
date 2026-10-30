@@ -12,6 +12,7 @@ import { createEmptyDataDocument } from '../src/domain/data-document'
 import { LearningData } from '../src/domain/learning-data'
 import { GoogleDriveCopyStore } from '../src/storage/google-drive-copy-store'
 import { CloudSyncError } from '../src/storage/cloud-copy-store'
+import { GoogleTokenBrokerError } from '../src/app/google-drive-access'
 import '../src/styles.css'
 globalThis.IS_REACT_ACT_ENVIRONMENT=true
 const noop=()=>{}, container=document.getElementById('preview'), now='2026-10-28T12:00:00.000Z'
@@ -39,6 +40,33 @@ await click('Disconnect');assert(!sync.snapshot().connected&&container.textConte
 await act(()=>sync.connect({read:async()=>{throw new CloudSyncError('unauthenticated')},write:cloud.write}));assert(container.textContent.includes('Google no longer accepts this connection (401)')&&!sync.snapshot().connected,'401 has a reconnect message and stops the connection');assert(buttons(container).some(button=>button.textContent==='Connect Google')&&!buttons(container).some(button=>button.textContent==='Sync now'),'401 offers reconnect without retrying a rejected token')
 await act(()=>sync.connect({read:async()=>{throw new CloudSyncError('expired')},write:cloud.write}));assert(container.textContent.includes('Your Google access token expired.'),'Local expiry has a separate message')
 await act(()=>sync.connect({read:async()=>{throw new CloudSyncError('forbidden')},write:cloud.write}));assert(container.textContent.includes('Google rejected this request (403)')&&sync.snapshot().connected,'403 explains permissions, settings and limits while allowing retry')
-document.getElementById('result').textContent='PASS: native browser fetch transport, differing-copy choice, overwrite confirmation/cancel, explicit upload/download, parallel change notice, disconnect and distinct expiry/401/403 messages and controls. Google was not contacted; no browser Learning data changed.'
+await act(()=>sync.disconnect())
+const authorizations=[]
+access.authorize=async(temporary=false)=>{
+  authorizations.push(temporary)
+  if(!temporary)throw new GoogleTokenBrokerError('Fixture broker unavailable')
+  let activation=document.getElementById('activation')
+  if(!activation){activation=document.createElement('p');activation.id='activation';document.body.append(activation)}
+  activation.textContent=`Temporary Google flow called; user activation: ${navigator.userActivation.isActive}`
+  return false
+}
+await click('Connect Google')
+assert(document.querySelector('[role=dialog]')?.textContent.includes('about an hour'),'Broker exchange failure offers explicit temporary access')
+assert(authorizations.join(',')==='false','No direct popup starts before confirmation')
+await click('Cancel',document.querySelector('[role=dialog]'))
+assert(authorizations.length===1&&!sync.snapshot().connected,'Cancelling temporary access keeps the app disconnected')
+await click('Connect Google')
+assert(authorizations.join(',')==='false,false','Connect retries the broker after dialog cancellation')
+await click('Connect temporarily',document.querySelector('[role=dialog]'))
+assert(authorizations.join(',')==='false,false,true','Only the dialog action starts direct Google authorization')
+await click('Connect Google')
+assert(authorizations.join(',')==='false,false,true,false','Temporary access never changes the next normal Connect')
+await click('Cancel',document.querySelector('[role=dialog]'))
+const brokerAuthorization=access.authorize
+access.authorize=async()=>{throw new CloudSyncError('access')}
+await click('Connect Google')
+assert(!document.querySelector('[role=dialog]'),'Google authorization denial must not offer a broker fallback')
+access.authorize=brokerAuthorization
+document.getElementById('result').textContent='PASS: native browser fetch, explicit copy replacement, expiry/401/403 controls, temporary-access dialog, cancellation, broker retry and Google-denial handling. Google was not contacted; no browser Learning data changed. Connect Google below previews the fallback dialog.'
 }catch(error){document.getElementById('result').textContent=`FAIL: ${error.stack}`}
 </script></body></html>

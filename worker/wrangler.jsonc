@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "learn-german-auth",
+  "main": "index.mjs",
+  "compatibility_date": "2026-10-29",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "GOOGLE_CLIENT_ID": "911930015095-l3niogj2cq018pelt5hclpp364p3om75.apps.googleusercontent.com",
+    "ALLOWED_ORIGINS": "https://den4md.github.io,http://127.0.0.1:4177,http://localhost:4177,http://127.0.0.1:5173,http://localhost:5173"
+  },
+  "observability": { "enabled": true, "redact_query_string": true, "traces": { "enabled": true, "head_sampling_rate": 0.01 } }
+}

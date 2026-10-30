@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { GoogleDriveAccess } from '../app/google-drive-access'
+import { GoogleTokenBrokerError } from '../app/google-drive-access'
 import type { LocalFirstSync, SyncState } from '../app/local-first-sync'
 import { GoogleDriveCopyStore } from '../storage/google-drive-copy-store'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
@@ -36,7 +37,11 @@ export function GoogleSyncPanel({ state, sync, access, configured, allowReplacem
   const busy = ['checking', 'saving'].includes(state.status) || authorizing
   const connect = () => {
     setAuthorizing(true); setAccessFailed(false)
-    void access.authorize().then(async (authorized) => { if (authorized) await sync.connect(new GoogleDriveCopyStore(access.accessToken, fetch, access.rejectToken)) }).catch(() => setAccessFailed(true)).finally(() => setAuthorizing(false))
+    void access.authorize().catch(async (error: unknown) => {
+      if (!(error instanceof GoogleTokenBrokerError)) throw error
+      if (!await confirmAction({ title: t('syncTemporaryTitle'), description: t('syncTemporaryDescription'), actionLabel: t('syncTemporaryConnect'), cancelLabel: t('cancel') })) return false
+      return access.authorize(true)
+    }).then(async (authorized) => { if (authorized) await sync.connect(new GoogleDriveCopyStore(access.getToken, fetch, access.rejectToken)) }).catch(() => setAccessFailed(true)).finally(() => setAuthorizing(false))
   }
   return <section aria-label={t('googleSync')} className="mt-8 border-t border-slate-100 pt-6">
     <h3 className="text-lg font-bold text-slate-950">{t('googleSync')}</h3>

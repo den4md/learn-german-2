@@ -16,3 +16,6 @@ scripts/generate-default-vocabulary-set.mjs
 # Local environment configuration
 .env.local
 .env.*.local
+.dev.vars
+.dev.vars.*
+.wrangler/

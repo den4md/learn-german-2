@@ -48,7 +48,8 @@
       <ul>
         <li>The only requested Google API permission is <code>https://www.googleapis.com/auth/drive.appdata</code>. It allows access to this app's hidden application-data folder, not your ordinary Drive files.</li>
         <li>The app stores one JSON document named <code>learn-german-data.json</code>. It contains the learning data described above, including your saved answers and personal vocabulary. The built-in vocabulary is not uploaded.</li>
-        <li>The app receives a short-lived Google access token. It keeps the token in memory and in this tab's session storage so a page refresh can resume sync while the token is valid. Disconnect, expiry or the end of the browser tab session removes this access. When session storage is blocked, the token stays only in memory until reload. The app does not obtain refresh tokens or store access tokens in your learning data or its Google Drive copy.</li>
+        <li>The app keeps a short-lived Google access token in memory and this tab's session storage. When automatic renewal is configured, an optional Cloudflare Worker exchanges the Google authorization code for tokens. It encrypts the refresh token inside a connection credential stored in this browser's local storage for up to 30 days after Connect. The Worker decrypts that credential only to renew access; it has no database and does not receive your learning data. Tokens and connection credentials are never included in your learning data or its Drive copy.</li>
+        <li>The connection credential is accessible to the app's JavaScript and allows token renewal despite hiding the refresh token. Do not share it. Google may revoke access before 30 days. If connection setup through the renewal service fails, the app offers a temporary direct Google connection for about an hour. This starts only if you choose it in the app's dialog.</li>
         <li>The Google authorization script loads when you open Settings in a deployment with Google sync configured, even before you connect. Uploading or downloading learning data requires your authorization.</li>
       </ul>
       <p>Google user data is used only to provide the app's sync and data-management features. The app does not sell that data, use it for advertising, or use it to train AI models. Learning data is not uploaded to the project's GitHub repository.</p>
@@ -56,18 +57,19 @@
       <h2>Hosting and other service providers</h2>
       <p>The public website is hosted on GitHub Pages. GitHub receives the network requests needed to deliver the site and may process technical information such as IP addresses and request details. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
       <p>Google processes requests for its authorization script, account authorization and Google Drive storage under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. The app does not add its own encryption to the JSON document stored in Drive.</p>
+      <p>When automatic renewal is configured, Cloudflare hosts the token service and processes its network requests, including technical information such as IP addresses. The service handles authorization codes and tokens, without sending learning data through Cloudflare. Its application code does not log request bodies, codes, tokens or connection credentials. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</p>
       <p>If you use pronunciation playback, the selected browser or operating-system voice processes the German text being spoken. Some voices use an online service and may send that text to their provider. Availability and data handling depend on your browser, operating system and voice provider.</p>
       <p>This privacy page itself loads no application scripts, Google scripts, external fonts or analytics.</p>
 
       <h2>Retention, disconnection and deletion</h2>
       <ul>
         <li>Local learning data remains until you clear it in the app or remove the site's browser data. Your browser may also remove stored data. There is no automatic retention period.</li>
-        <li>Disconnect stops sync in this tab and removes its token from memory and session storage. It leaves both the local and Google copies in place and does not revoke the Google account permission. Other already connected tabs keep their own connections.</li>
+        <li>Disconnect stops sync in this tab, removes its access token and deletes the browser's stored renewal credential. It leaves both data copies in place and does not revoke the Google account permission. Other open tabs may retain in-memory access. Clearing the site's browser data also removes its stored credentials.</li>
         <li>Clear data in Settings clears this browser's learning data and preferences and disconnects Google. It keeps the Google copy and the built-in vocabulary.</li>
         <li>While connected, Clear local and Google copies replaces both copies with empty learning data after confirmation. If Google cannot be reached, the local clear still completes and the app reports the cloud error. Other devices with older copies may upload those copies again.</li>
         <li>You can revoke access through your <a href="https://myaccount.google.com/connections">Google Account connections</a>. To remove the hidden app data, use Google Drive's Settings, Manage apps controls for Learn German. Revoking permission alone does not necessarily delete stored app data.</li>
       </ul>
-      <p>The maintainer has no app backend for reading or recovering your local or Google copy. Sync replaces whole copies rather than merging them, so parallel edits on different devices can be overwritten.</p>
+      <p>The token service does not keep learning data or recovery copies. Sync replaces whole copies rather than merging them, so parallel edits on different devices can be overwritten.</p>
 
       <h2>Changes to this policy</h2>
       <p>This page will be updated when the app's data handling changes. The date above identifies the latest revision.</p>

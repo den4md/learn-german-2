@@ -41,7 +41,8 @@ export function App() {
   const dataDocumentStore = useMemo(() => new LocalFirstSync(new IndexedDbDataDocumentStore()), [])
   const syncState = useSyncExternalStore(dataDocumentStore.subscribe, dataDocumentStore.snapshot)
   const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID ?? ''
-  const googleAccess = useMemo(() => new GoogleDriveAccess(googleClientId), [googleClientId])
+  const googleBrokerUrl = import.meta.env.VITE_GOOGLE_TOKEN_BROKER_URL ?? ''
+  const googleAccess = useMemo(() => new GoogleDriveAccess(googleClientId, undefined, { url: googleBrokerUrl }), [googleClientId, googleBrokerUrl])
   const pwa = useMemo(() => new PwaCoordinator(), [])
   const pwaState = useSyncExternalStore(pwa.subscribe, pwa.snapshot)
   const initialDataDocument = useMemo(
@@ -139,7 +140,7 @@ export function App() {
   }, [dataDocumentStore, initialDataDocument])
 
   useEffect(() => {
-    if (isLoaded && googleAccess.restore()) void dataDocumentStore.connect(new GoogleDriveCopyStore(googleAccess.accessToken, fetch, googleAccess.rejectToken))
+    if (isLoaded && googleAccess.restore()) void dataDocumentStore.connect(new GoogleDriveCopyStore(googleAccess.getToken, fetch, googleAccess.rejectToken))
   }, [isLoaded, dataDocumentStore, googleAccess])
 
   const setInterfaceLanguage = (interfaceLanguage: InterfaceLanguage) => {
