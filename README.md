@@ -109,6 +109,8 @@ Production builds are installable PWAs where supported. The app downloads and ve
 
 Use Node.js 24 and the package's pinned pnpm version. Install dependencies with `pnpm install`, start the app with `pnpm dev`, and create a production build with `pnpm build`. The build runs oxlint, TypeScript, and Vite. `pnpm lint` runs the source checks separately. Focused runtime checks live in `scripts/verify-*` and use the existing Vite module runner rather than a separate test framework.
 
+To run the app with a local Google token broker, install its dependencies with `pnpm --dir worker install` and run `pnpm dev --with-worker`. See [Worker setup](worker/README.md) for secrets and port options.
+
 Pronunciation checks are in `scripts/verify-pronunciation.ts`. With the dev server running, open `/learn-german-2/scripts/verify-pronunciation.html` for browser checks of shared counters, lifecycle cleanup, button interactions, and mobile sizing. These use an injected speech engine; actual voice quality requires listening on the target device. [Browser speech notes](docs/research/pronunciation.md) record the platform constraints.
 
 ## Project decisions
