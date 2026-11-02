@@ -23,6 +23,7 @@ export class GoogleDriveAccess {
   private preparation: Promise<void> | undefined
   private generation = 0
   private refresh: Promise<string> | undefined
+  private brokerRetryAt = 0
   private connection: { credential: string; expiresAt: number } | undefined
   private readonly brokerUrl: string
   private readonly connectionKey: string
@@ -81,6 +82,7 @@ export class GoogleDriveAccess {
   // Called by Connect or the explicit temporary-access confirmation, keeping popups user-driven.
   authorize(temporary = false): Promise<boolean> {
     if (!this.identity || this.pending) return Promise.reject(new CloudSyncError('access'))
+    if (this.brokerUrl && !temporary && Date.now() < this.brokerRetryAt) return Promise.reject(new CloudSyncError('rateLimited'))
     const generation = ++this.generation
     this.refresh = undefined
     return new Promise<void>((resolve, reject) => {
@@ -99,8 +101,8 @@ export class GoogleDriveAccess {
               this.saveBrokerTokens(tokens)
               this.pending = undefined
               resolve()
-            }).catch(() => {
-              if (this.pending === pending) fail(new GoogleTokenBrokerError('Google token broker exchange failed'))
+            }).catch((error: unknown) => {
+              if (this.pending === pending) fail(new GoogleTokenBrokerError('Google token broker exchange failed', { cause: error }))
             })
           },
           error_callback: () => fail(),
@@ -165,10 +167,15 @@ export class GoogleDriveAccess {
   }
 
   private async brokerRequest(path: string, body: { code: string } | { credential: string }): Promise<BrokerResponse> {
+    if (Date.now() < this.brokerRetryAt) throw new CloudSyncError('rateLimited')
     let response: Response
     try {
       response = await fetch(`${this.brokerUrl}${path}`, { method: 'POST', credentials: 'omit', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XmlHttpRequest' }, body: JSON.stringify(body), signal: AbortSignal.timeout(20000) })
     } catch { throw new CloudSyncError('expired') }
+    if (response.status === 429) {
+      this.brokerRetryAt = Date.now() + 60000
+      throw new CloudSyncError('rateLimited')
+    }
     if (response.status === 401) throw new CloudSyncError('unauthenticated')
     if (!response.ok) throw new CloudSyncError('expired')
     return response.json() as Promise<BrokerResponse>

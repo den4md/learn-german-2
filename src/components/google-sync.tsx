@@ -3,6 +3,7 @@ import type { GoogleDriveAccess } from '../app/google-drive-access'
 import { GoogleTokenBrokerError } from '../app/google-drive-access'
 import type { LocalFirstSync, SyncState } from '../app/local-first-sync'
 import { GoogleDriveCopyStore } from '../storage/google-drive-copy-store'
+import { CloudSyncError } from '../storage/cloud-copy-store'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
 import { useAppPopup } from './app-popup'
 
@@ -31,25 +32,26 @@ export function GoogleSyncPanel({ state, sync, access, configured, allowReplacem
   const [prepared, setPrepared] = useState(false)
   const [preparationFailed, setPreparationFailed] = useState(false)
   const [authorizing, setAuthorizing] = useState(false)
-  const [accessFailed, setAccessFailed] = useState(false)
+  const [accessFailed, setAccessFailed] = useState<'connection' | 'rateLimited'>()
   const prepare = () => { setPreparationFailed(false); void access.prepare().then(() => setPrepared(true)).catch(() => setPreparationFailed(true)) }
   useEffect(() => { if (configured) prepare() }, [access, configured])
   const busy = ['checking', 'saving'].includes(state.status) || authorizing
   const connect = () => {
-    setAuthorizing(true); setAccessFailed(false)
+    setAuthorizing(true); setAccessFailed(undefined)
     void access.authorize().catch(async (error: unknown) => {
       if (!(error instanceof GoogleTokenBrokerError)) throw error
+      if (error.cause instanceof CloudSyncError && error.cause.code === 'rateLimited') setAccessFailed('rateLimited')
       if (!await confirmAction({ title: t('syncTemporaryTitle'), description: t('syncTemporaryDescription'), actionLabel: t('syncTemporaryConnect'), cancelLabel: t('cancel') })) return false
       return access.authorize(true)
-    }).then(async (authorized) => { if (authorized) await sync.connect(new GoogleDriveCopyStore(access.getToken, fetch, access.rejectToken)) }).catch(() => setAccessFailed(true)).finally(() => setAuthorizing(false))
+    }).then(async (authorized) => { if (authorized) { setAccessFailed(undefined); await sync.connect(new GoogleDriveCopyStore(access.getToken, fetch, access.rejectToken)) } }).catch((error: unknown) => setAccessFailed(error instanceof CloudSyncError && error.code === 'rateLimited' ? 'rateLimited' : 'connection')).finally(() => setAuthorizing(false))
   }
   return <section aria-label={t('googleSync')} className="mt-8 border-t border-slate-100 pt-6">
     <h3 className="text-lg font-bold text-slate-950">{t('googleSync')}</h3>
     <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">{t('syncPrivacy')} <a className="font-semibold text-blue-700 underline" href={`${import.meta.env.BASE_URL}privacy.html`} rel="noreferrer" target="_blank">{t('privacyPolicy')}</a> · <a className="font-semibold text-blue-700 underline" href="https://policies.google.com/privacy" rel="noreferrer" target="_blank">{t('syncGooglePrivacy')}</a></p>
     {!configured ? <p className="mt-3 text-sm text-slate-600">{t('syncNotConfigured')}</p> : <>
-      <p aria-live="polite" className="mt-3 font-medium text-slate-700">{t(state.status === 'error' ? state.error === 'expired' ? 'syncTokenExpired' : state.error === 'unauthenticated' ? 'syncTokenRejected' : state.error === 'forbidden' ? 'syncRequestForbidden' : state.error === 'access' ? 'syncAccessExpired' : state.error === 'document' ? 'syncInvalidDocument' : state.error === 'duplicates' ? 'syncDuplicateCopies' : 'syncNetworkError' : state.status === 'ready' ? 'syncReady' : state.status === 'saving' ? 'syncSaving' : state.status === 'checking' ? 'syncChecking' : state.status === 'choice' || state.status === 'conflict' ? 'syncWaiting' : 'syncDisconnected')}</p>
+      <p aria-live="polite" className="mt-3 font-medium text-slate-700">{t(state.status === 'error' ? state.error === 'rateLimited' ? 'syncRateLimited' : state.error === 'expired' ? 'syncTokenExpired' : state.error === 'unauthenticated' ? 'syncTokenRejected' : state.error === 'forbidden' ? 'syncRequestForbidden' : state.error === 'access' ? 'syncAccessExpired' : state.error === 'document' ? 'syncInvalidDocument' : state.error === 'duplicates' ? 'syncDuplicateCopies' : 'syncNetworkError' : state.status === 'ready' ? 'syncReady' : state.status === 'saving' ? 'syncSaving' : state.status === 'checking' ? 'syncChecking' : state.status === 'choice' || state.status === 'conflict' ? 'syncWaiting' : 'syncDisconnected')}</p>
       {state.lastSyncedAt ? <p className="mt-1 text-sm text-slate-600">{t('syncLastSaved')}: {new Date(state.lastSyncedAt).toLocaleString()}</p> : null}
-      {accessFailed || preparationFailed ? <p className="mt-3 text-sm text-red-700" role="alert">{t('syncConnectionFailed')}</p> : null}
+      {accessFailed || preparationFailed ? <p className="mt-3 text-sm text-red-700" role="alert">{t(accessFailed === 'rateLimited' ? 'syncRateLimited' : 'syncConnectionFailed')}</p> : null}
       <div className="mt-4 flex flex-wrap gap-3">
         {!state.connected || state.error === 'access' ? preparationFailed ? <button className={button} onClick={prepare} type="button">{t('syncRetry')}</button> : <button className={button} disabled={!prepared || busy} onClick={connect} type="button">{t(!prepared ? 'syncPreparing' : 'syncConnect')}</button> : null}
         {state.connected ? <><button className={button} disabled={busy} onClick={() => { access.disconnect(); sync.disconnect() }} type="button">{t('syncDisconnect')}</button><button className={button} disabled={busy || ['choice', 'conflict'].includes(state.status)} onClick={() => void sync.check()} type="button">{t('syncCheckNow')}</button></> : null}

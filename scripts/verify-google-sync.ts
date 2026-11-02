@@ -13,9 +13,9 @@ const empty = createEmptyDataDocument(documentId('sync-test'), now)
 const document = (threshold: number) => ({ ...empty, learningData: LearningData.createEmpty().withPreferences(LearningData.createEmpty().preferences.withLearningScoreThreshold(threshold)).toData() })
 let local = document(5), rejectLocal = false
 const localStore = { load: async () => local, save: async (value: typeof empty) => { if (rejectLocal) throw new Error('local failure'); local = structuredClone(value) } }
-let remote: CloudCopy | undefined, uploads = 0, rejectCloud = false, delayedWrite: (() => void) | undefined, delay = false
+let remote: CloudCopy | undefined, uploads = 0, rejectCloud = false, rateLimited = false, delayedWrite: (() => void) | undefined, delay = false
 const cloud: CloudCopyStore = {
-  read: async () => { if (rejectCloud) throw new CloudSyncError('network'); return structuredClone(remote) },
+  read: async () => { if (rateLimited) throw new CloudSyncError('rateLimited'); if (rejectCloud) throw new CloudSyncError('network'); return structuredClone(remote) },
   write: async (value) => {
     uploads++
     assert.deepEqual(local, value, 'Cloud upload only follows a successful local save')
@@ -33,6 +33,10 @@ rejectCloud = true; await sync.check()
 assert.equal(local.learningData.preferences.learningScoreThreshold, 6)
 assert.equal(sync.snapshot().error, 'network')
 rejectCloud = false; await sync.check(); assert.equal(remote!.document.learningData.preferences.learningScoreThreshold, 6)
+rateLimited = true; await sync.check()
+assert.equal(sync.snapshot().error, 'rateLimited'); assert.equal(sync.snapshot().connected, true, 'A rate limit must not disconnect sync')
+await sync.save(document(6)); assert.equal(local.learningData.preferences.learningScoreThreshold, 6, 'Local saves continue during a rate limit')
+rateLimited = false; await sync.check(); assert.equal(sync.snapshot().status, 'ready')
 // Multiple queued focus/poll calls must never acknowledge a conflict for the user.
 remote = { document: document(7), revision: 'elsewhere' }
 await sync.save(document(8)); const count = uploads

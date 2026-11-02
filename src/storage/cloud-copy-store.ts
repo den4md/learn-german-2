@@ -8,6 +8,6 @@ export interface CloudCopyStore {
 }
 
 export class CloudSyncError extends Error {
-  readonly code: 'access' | 'expired' | 'unauthenticated' | 'forbidden' | 'network' | 'document' | 'duplicates'
+  readonly code: 'access' | 'expired' | 'unauthenticated' | 'forbidden' | 'network' | 'document' | 'duplicates' | 'rateLimited'
   constructor(code: CloudSyncError['code']) { super(`Cloud sync: ${code}`); this.code = code }
 }

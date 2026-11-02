@@ -3,6 +3,7 @@ import { interfaceLanguages } from '../domain/constants'
 
 const englishMessages = {
   syncTokenExpired: 'Your Google access token expired. Connect Google again to resume sync. Your local data is saved.',
+  syncRateLimited: 'Too many connection requests. Wait one minute before trying again. Your local data and saved connection are kept.',
   syncTokenRejected: 'Google no longer accepts this connection (401). The saved token was removed. Connect Google again. Your local data is saved.',
   syncRequestForbidden: 'Google rejected this request (403). Check permissions, Drive API settings or usage limits. Your local data is saved.',
   appDescription: 'Practise German vocabulary with flashcards, typing and multiple-choice exercises. Keep your progress in this browser, with optional Google Drive sync.',
@@ -103,6 +104,7 @@ export const messages: Record<InterfaceLanguage, Messages> = {
   [interfaceLanguages.english]: englishMessages,
   [interfaceLanguages.german]: {
   syncTokenExpired: 'Dein Google-Zugriffstoken ist abgelaufen. Verbinde Google erneut, um weiter zu synchronisieren. Deine lokalen Daten sind gespeichert.',
+  syncRateLimited: 'Zu viele Verbindungsanfragen. Warte eine Minute und versuche es erneut. Deine lokalen Daten und die gespeicherte Verbindung bleiben erhalten.',
   syncTokenRejected: 'Google akzeptiert diese Verbindung nicht mehr (401). Das gespeicherte Token wurde entfernt. Verbinde Google erneut. Deine lokalen Daten sind gespeichert.',
   syncRequestForbidden: 'Google hat diese Anfrage abgelehnt (403). Prüfe Berechtigungen, Drive-API-Einstellungen oder Nutzungslimits. Deine lokalen Daten sind gespeichert.',
   appDescription: 'Übe deutsche Vokabeln mit Karteikarten, Schreibübungen und Auswahlfragen. Dein Fortschritt bleibt in diesem Browser, auf Wunsch mit Google Drive synchronisiert.',
@@ -197,6 +199,7 @@ export const messages: Record<InterfaceLanguage, Messages> = {
   },
   [interfaceLanguages.russian]: {
   syncTokenExpired: 'Срок действия токена Google истёк. Подключите Google заново для синхронизации. Локальные данные сохранены.',
+  syncRateLimited: 'Слишком много запросов на подключение. Подождите минуту перед повторной попыткой. Локальные данные и сохранённое подключение сохранены.',
   syncTokenRejected: 'Google больше не принимает это подключение (401). Сохранённый токен удалён. Подключите Google заново. Локальные данные сохранены.',
   syncRequestForbidden: 'Google отклонил запрос (403). Проверьте разрешения, настройки Drive API или лимиты использования. Локальные данные сохранены.',
   appDescription: 'Учите немецкие слова с помощью карточек, ввода ответов и выбора перевода. Прогресс хранится в этом браузере; синхронизацию с Google Drive можно включить по желанию.',

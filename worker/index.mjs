@@ -44,9 +44,19 @@ export default {
     headers['Access-Control-Allow-Origin'] = origin
     headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
     headers['Access-Control-Allow-Headers'] = 'Content-Type, X-Requested-With'
+    headers['Access-Control-Expose-Headers'] = 'Retry-After'
     const path = new URL(request.url).pathname
     if (!['/health', '/exchange', '/refresh'].includes(path)) return reply({ error: 'route' }, 404)
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers })
+    try {
+      const ip = request.headers.get('CF-Connecting-IP')
+      if (!ip || !env.REQUEST_RATE_LIMITER || !env.EXCHANGE_RATE_LIMITER) throw new Error('configuration')
+      // shortcut: counts are approximate and local to each Cloudflare location; use edge rules for pre-Worker protection.
+      if (!(await env.REQUEST_RATE_LIMITER.limit({ key: ip })).success || path === '/exchange' && request.method === 'POST' && !(await env.EXCHANGE_RATE_LIMITER.limit({ key: ip })).success) {
+        headers['Retry-After'] = '60'
+        return reply({ error: 'rate_limited' }, 429)
+      }
+    } catch { return reply({ error: 'unavailable' }, 503) }
     let key
     try {
       const raw = decode(env.CONNECTION_KEY ?? '')

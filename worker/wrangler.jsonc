@@ -5,6 +5,10 @@
   "compatibility_date": "2026-10-29",
   "workers_dev": true,
   "preview_urls": false,
+  "ratelimits": [
+    { "name": "REQUEST_RATE_LIMITER", "namespace_id": "2026110201", "simple": { "limit": 30, "period": 60 } },
+    { "name": "EXCHANGE_RATE_LIMITER", "namespace_id": "2026110202", "simple": { "limit": 5, "period": 60 } }
+  ],
   "vars": {
     "GOOGLE_CLIENT_ID": "911930015095-l3niogj2cq018pelt5hclpp364p3om75.apps.googleusercontent.com",
     "ALLOWED_ORIGINS": "https://den4md.github.io,http://127.0.0.1:4177,http://localhost:4177,http://127.0.0.1:5173,http://localhost:5173"

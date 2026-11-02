@@ -72,7 +72,10 @@ export class GoogleDriveCopyStore implements CloudCopyStore {
       this.rejectToken?.(token)
       if (attempt === 1 || !this.rejectToken) throw new CloudSyncError('unauthenticated')
       const rejected = token
-      try { token = await this.token() } catch { throw new CloudSyncError('unauthenticated') }
+      try { token = await this.token() } catch (error) {
+        if (error instanceof CloudSyncError && error.code === 'rateLimited') throw error
+        throw new CloudSyncError('unauthenticated')
+      }
       if (token === rejected) throw new CloudSyncError('unauthenticated')
     }
     if (response.status === 403) throw new CloudSyncError('forbidden')

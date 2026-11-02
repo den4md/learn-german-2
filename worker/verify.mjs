@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import worker from './index.mjs'
 
 const origin = 'https://app.example'
-const env = { GOOGLE_CLIENT_ID: 'test-client', GOOGLE_CLIENT_SECRET: 'test-secret', CONNECTION_KEY: btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))), ALLOWED_ORIGINS: `${origin},https://other.example` }
+const ip = '203.0.113.1'
+const env = { GOOGLE_CLIENT_ID: 'test-client', GOOGLE_CLIENT_SECRET: 'test-secret', CONNECTION_KEY: btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))), ALLOWED_ORIGINS: `${origin},https://other.example`, REQUEST_RATE_LIMITER: { limit: async () => ({ success: true }) }, EXCHANGE_RATE_LIMITER: { limit: async () => ({ success: true }) } }
 const scope = 'https://www.googleapis.com/auth/drive.appdata'
 const originalFetch = globalThis.fetch
 const originalNow = Date.now
@@ -16,7 +18,7 @@ globalThis.fetch = async (url, options) => {
   if (failure) return Response.json({ error: failure }, { status: 400 })
   return Response.json({ access_token: 'access-only', expires_in: 3600, token_type: 'Bearer', scope, ...(lastParameters.get('grant_type') === 'authorization_code' || rotated ? { refresh_token: rotated ? 'rotated-refresh-secret' : 'refresh-secret' } : {}) })
 }
-const request = (path, body, overrides = {}) => worker.fetch(new Request(`https://worker.example${path}`, { method: body === undefined ? 'GET' : 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', 'X-Requested-With': 'XmlHttpRequest' }, ...(body === undefined ? {} : { body: JSON.stringify(body) }), ...overrides }), env)
+const request = (path, body, overrides = {}, bindings = env) => worker.fetch(new Request(`https://worker.example${path}`, { method: body === undefined ? 'GET' : 'POST', ...(body === undefined ? {} : { body: JSON.stringify(body) }), ...overrides, headers: { 'CF-Connecting-IP': ip, ...(overrides.headers ?? { Origin: origin, 'Content-Type': 'application/json', 'X-Requested-With': 'XmlHttpRequest' }) } }), bindings)
 try {
   const health = await request('/health')
   assert.equal(health.status, 200); assert.equal(health.headers.get('Cache-Control'), 'no-store')
@@ -56,7 +58,50 @@ try {
   failure = 'invalid_grant'; assert.equal((await request('/refresh', { credential: tokens.credential })).status, 401)
   failure = 'invalid_client'; assert.equal((await request('/refresh', { credential: tokens.credential })).status, 503)
   failure = 'network'; assert.equal((await request('/refresh', { credential: tokens.credential })).status, 503)
-  const missing = await worker.fetch(new Request('https://worker.example/health', { headers: { Origin: origin } }), { ...env, GOOGLE_CLIENT_SECRET: undefined })
+  const missing = await request('/health', undefined, {}, { ...env, GOOGLE_CLIENT_SECRET: undefined })
   assert.equal(missing.status, 503)
+  const config = JSON.parse(readFileSync(new URL('./wrangler.jsonc', import.meta.url), 'utf8'))
+  assert.deepEqual(config.ratelimits.map(({ name, simple }) => [name, simple.limit, simple.period]), [['REQUEST_RATE_LIMITER', 30, 60], ['EXCHANGE_RATE_LIMITER', 5, 60]])
+  assert.equal(new Set(config.ratelimits.map(binding => binding.namespace_id)).size, 2)
+  const limited = { ...env }
+  for (const binding of config.ratelimits) {
+    const counts = new Map()
+    limited[binding.name] = { limit: async ({ key }) => {
+      const window = `${key}:${Math.floor(Date.now() / 60000)}`
+      const count = (counts.get(window) ?? 0) + 1
+      counts.set(window, count)
+      return { success: count <= binding.simple.limit }
+    } }
+  }
+  Date.now = () => 180000
+  const callsBeforeLimits = calls
+  for (let index = 0; index < 40; index++) assert.equal((await request('/exchange', undefined, { method: 'OPTIONS' }, limited)).status, 204)
+  for (let index = 0; index < 30; index++) assert.equal((await request('/health', undefined, {}, limited)).status, 200)
+  const blocked = await request('/refresh', { credential: 'bad' }, {}, limited)
+  assert.equal(blocked.status, 429)
+  assert.deepEqual(await blocked.json(), { error: 'rate_limited' })
+  assert.equal(blocked.headers.get('Retry-After'), '60')
+  assert.equal(blocked.headers.get('Access-Control-Allow-Origin'), origin)
+  assert.equal(blocked.headers.get('Access-Control-Expose-Headers'), 'Retry-After')
+  assert.equal((await request('/exchange', undefined, { method: 'OPTIONS' }, limited)).status, 204, 'Preflight works even after the limit')
+  assert.equal((await request('/health', undefined, { headers: { Origin: origin, 'CF-Connecting-IP': '203.0.113.2', 'X-Forwarded-For': ip } }, limited)).status, 200, 'Only the Cloudflare IP selects the counter')
+  Date.now = () => 240000
+  for (let index = 0; index < 5; index++) assert.equal((await request('/exchange', { code: '' }, {}, limited)).status, 400)
+  assert.equal((await request('/exchange', { code: 'blocked' }, {}, limited)).status, 429)
+  assert.equal((await request('/health', undefined, {}, limited)).status, 200, 'The exchange limit does not exhaust the general limit')
+  Date.now = () => 300000
+  assert.equal((await request('/exchange', { code: '' }, {}, limited)).status, 400, 'Exchange can be retried in the next window')
+  assert.equal(calls, callsBeforeLimits, 'Limited and invalid requests never reach Google')
+  for (const name of ['REQUEST_RATE_LIMITER', 'EXCHANGE_RATE_LIMITER']) {
+    assert.equal((await request('/exchange', { code: 'blocked' }, {}, { ...env, [name]: undefined })).status, 503)
+    assert.equal((await request('/exchange', { code: 'blocked' }, {}, { ...env, [name]: { limit: async () => { throw new Error('unavailable') } } })).status, 503)
+  }
+  assert.equal((await request('/health', undefined, { headers: { Origin: origin, 'CF-Connecting-IP': '' } })).status, 503)
+  assert.equal((await worker.fetch(new Request('https://worker.example/health', { headers: { Origin: origin, 'X-Forwarded-For': ip } }), env)).status, 503, 'A client-supplied forwarding header cannot replace the Cloudflare IP')
+  const denied = { ...env, REQUEST_RATE_LIMITER: { limit: async () => ({ success: false }) }, CONNECTION_KEY: undefined }
+  assert.equal((await request('/exchange', {}, { body: '{' }, denied)).status, 429, 'Rate checks precede body parsing and cryptography')
+  assert.equal(calls, callsBeforeLimits, 'Limiter failure never reaches Google')
+  Date.now = originalNow
+  console.log('PASS: per-IP general/exchange limits, independent IPs, next window, preflight, CORS, early rejection and fail-closed configuration/outages')
   console.log('PASS: OAuth exchange, encrypted origin-bound credentials, fixed 30-day expiry, refresh rotation, CSRF/CORS, bounded input, rejection and outage handling; no secrets returned')
 } finally { globalThis.fetch = originalFetch; Date.now = originalNow }

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { GoogleDriveAccess, GoogleTokenBrokerError, driveAppDataScope } from '../src/app/google-drive-access'
 import { GoogleDriveCopyStore } from '../src/storage/google-drive-copy-store'
+import { CloudSyncError } from '../src/storage/cloud-copy-store'
 
 const memory = () => {
   const values = new Map<string, string>()
@@ -11,6 +12,7 @@ const previousWindow = globalThis.window, previousFetch = globalThis.fetch, orig
 let codeCallback: (response: object) => void, tokenCallback: (response: object) => void
 let online = true, permanentFailure = false, refreshes = 0, codePopups = 0, directPopups = 0
 let brokerRequests = 0
+let rateLimitedPath = ''
 let delayed: (() => void) | undefined, delay = false
 const expiresAt = Date.now() + 30 * 86400000
 globalThis.window = { google: { accounts: { oauth2: {
@@ -25,6 +27,7 @@ globalThis.fetch = async (url, options) => {
   assert.equal(options?.credentials, 'omit')
   assert.equal((options?.headers as Record<string, string>)['X-Requested-With'], 'XmlHttpRequest')
   if (permanentFailure) return Response.json({ error: 'reconnect' }, { status: 401 })
+  if (rateLimitedPath && String(url).endsWith(rateLimitedPath)) return Response.json({ error: 'rate_limited' }, { status: 429, headers: { 'Retry-After': '60' } })
   const refreshing = String(url).endsWith('/refresh')
   if (refreshing) refreshes++
   if (delay && refreshing) await new Promise<void>(resolve => { delayed = resolve })
@@ -116,6 +119,46 @@ try {
   assert.equal(create().restore(), false)
   assert.equal(persistent.values.size, 0)
   assert.equal(directPopups, 1, 'Renewal never opens an automatic Google popup')
+  Date.now = originalNow
+  const cooldownStart = originalNow()
+  Date.now = () => cooldownStart
+  const limited = create(); await limited.prepare()
+  const limitedConnect = limited.authorize(); codeCallback!({ code: 'limited-code', scope: driveAppDataScope }); await limitedConnect
+  rateLimitedPath = '/refresh'
+  const savedConnection = [...persistent.values]
+  await assert.rejects(new GoogleDriveCopyStore(limited.getToken, async () => new Response(null, { status: 401 }), limited.rejectToken).read(), (error: unknown) => error instanceof CloudSyncError && error.code === 'rateLimited', 'Drive 401 followed by Worker 429 preserves the rate-limit error')
+  const limitedRequests = brokerRequests, limitedPopups = codePopups
+  assert.deepEqual([...persistent.values], savedConnection, 'Rate limiting keeps the encrypted connection')
+  await assert.rejects(limited.getToken(), (error: unknown) => error instanceof CloudSyncError && error.code === 'rateLimited')
+  await assert.rejects(limited.authorize(), (error: unknown) => error instanceof CloudSyncError && error.code === 'rateLimited')
+  rateLimitedPath = ''
+  Date.now = () => cooldownStart + 59999
+  await assert.rejects(limited.getToken())
+  assert.equal(brokerRequests, limitedRequests, 'No Worker retries during the entire one-minute pause')
+  assert.equal(codePopups, limitedPopups, 'A paused Connect opens no new Google popup')
+  Date.now = () => cooldownStart + 60000
+  assert.match(await limited.getToken(), /^renewed-/, 'The next request can renew at the pause boundary')
+  const exchangeLimited = create(); await exchangeLimited.prepare()
+  assert.equal(exchangeLimited.restore(), true)
+  const usableToken = exchangeLimited.accessToken()
+  rateLimitedPath = '/exchange'
+  const rejectedExchange = exchangeLimited.authorize(); codeCallback!({ code: 'one-use-limited', scope: driveAppDataScope })
+  await assert.rejects(rejectedExchange, (error: unknown) => error instanceof GoogleTokenBrokerError && error.cause instanceof CloudSyncError && error.cause.code === 'rateLimited', 'Limited exchange still offers the explicit temporary-access fallback')
+  const exchangeRequests = brokerRequests
+  await assert.rejects(exchangeLimited.authorize(), (error: unknown) => error instanceof CloudSyncError && error.code === 'rateLimited')
+  assert.equal(brokerRequests, exchangeRequests, 'A rejected one-use code is never retried')
+  assert.equal(await exchangeLimited.getToken(), usableToken, 'Existing valid access remains usable during a pause')
+  assert.deepEqual([...persistent.values], savedConnection)
+  const temporary = exchangeLimited.authorize(true)
+  tokenCallback!({ access_token: 'temporary-after-limit', expires_in: 3600, scope: driveAppDataScope })
+  assert.equal(await temporary, true, 'Explicit temporary access remains available during the pause')
+  assert.equal(await exchangeLimited.getToken(), 'temporary-after-limit')
+  assert.equal(brokerRequests, exchangeRequests)
+  rateLimitedPath = ''
+  Date.now = () => cooldownStart + 120000
+  const laterConnect = exchangeLimited.authorize(); codeCallback!({ code: 'new-code-after-pause', scope: driveAppDataScope }); await laterConnect
+  assert.equal(brokerRequests, exchangeRequests + 1, 'Normal Connect returns to the broker after the pause')
+  console.log('PASS: Worker 429 preserves credentials, blocks renewals and code popups for one minute, propagates through the Drive 401 retry and keeps explicit temporary access')
   console.log('PASS: code popup, persistent connection, single renewal, early 401 retry, outage fallback, account replacement, revocation, disconnect race and expiry')
 } finally { globalThis.fetch = previousFetch; Date.now = originalNow; if (previousWindow === undefined) Reflect.deleteProperty(globalThis, 'window'); else globalThis.window = previousWindow }
 
