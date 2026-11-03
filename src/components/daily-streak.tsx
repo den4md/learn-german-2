@@ -44,8 +44,8 @@ export function DailyStreak({ dailyStreakHistory }: { dailyStreakHistory: DailyS
 
   return (
     <>
-      <button aria-label={`${t('currentStreak')}: ${history.currentLength} ${t('days')}`} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-lg font-bold tabular-nums text-slate-700 active:translate-y-px focus:outline-none focus:ring-4 focus:ring-blue-100" type="button" onClick={() => setIsOpen(true)}>
-        <span aria-hidden="true" className={flameTone === 'yellow' ? undefined : flameTone === 'blue' ? 'inline-block hue-rotate-180 saturate-200' : 'inline-block grayscale opacity-70'}>🔥</span>
+      <button aria-label={`${t('currentStreak')}: ${history.currentLength} ${t('days')}`} className="inline-flex items-center gap-0.5 rounded-lg py-1 text-lg font-bold tabular-nums text-slate-700 active:translate-y-px focus:outline-none focus:ring-4 focus:ring-blue-100" type="button" onClick={() => setIsOpen(true)}>
+        <span aria-hidden="true" className={`inline-block text-[18px] leading-none ${flameTone === 'yellow' ? '' : flameTone === 'blue' ? 'hue-rotate-180 saturate-200' : 'grayscale opacity-70'}`}>🔥</span>
         <span>{history.currentLength}</span>
       </button>
       {isOpen ? (

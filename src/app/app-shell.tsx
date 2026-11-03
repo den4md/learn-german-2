@@ -34,9 +34,9 @@ export function AppShell({ children, syncIndicator, dailyStreakHistory, hasActiv
       {isActiveSessionView ? null : <header className="app-header border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 sm:px-10">
           <div>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h1 className="app-wordmark text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"><button className="rounded-lg text-left focus:outline-none focus:ring-4 focus:ring-blue-100" onClick={onOpenProgression} type="button">{t('title')}</button></h1>
-              <div className="inline-flex shrink-0 items-center gap-1"><DailyStreak dailyStreakHistory={dailyStreakHistory} />{syncIndicator}</div>
+              <div className="inline-flex shrink-0 items-center gap-[14px]"><DailyStreak dailyStreakHistory={dailyStreakHistory} />{syncIndicator}</div>
             </div>
             <p className="mt-1 text-sm font-medium text-blue-700">Made by <a className="underline decoration-blue-300 underline-offset-2 focus:outline-none focus:ring-4 focus:ring-blue-100" href="https://github.com/den4md">@den4md</a> and Codex</p>
             <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">{t('appDescription')}</p>
