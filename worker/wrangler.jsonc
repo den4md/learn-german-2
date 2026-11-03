@@ -3,6 +3,7 @@
   "name": "learn-german-auth",
   "main": "index.mjs",
   "compatibility_date": "2026-10-29",
+  "send_metrics": false,
   "workers_dev": true,
   "preview_urls": false,
   "ratelimits": [
