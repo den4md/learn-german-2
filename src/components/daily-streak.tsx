@@ -1,24 +1,27 @@
 import { useEffect, useState } from 'react'
 import type { DailyStreakHistory } from '../domain/learning-progress'
+import { nextStudyDayAt } from '../domain/study-date'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
 import { AppDialog } from './app-popup'
 import { StreakCalendar } from './streak-calendar'
 import { StreakFlame } from './streak-flame'
 
 export function DailyStreak({ dailyStreakHistory }: { dailyStreakHistory: DailyStreakHistory }) {
-  const { t } = useInterfaceLanguage()
+  const { dateTime, t } = useInterfaceLanguage()
+  const timeZone = dateTime.timeZone
+  const timeZoneLabel = (timeZone === 'auto' ? Intl.DateTimeFormat().resolvedOptions().timeZone : timeZone).replaceAll('_', ' ')
   const [currentTimestamp, setCurrentTimestamp] = useState(() => new Date().toISOString())
   const [isOpen, setIsOpen] = useState(false)
-  const history = dailyStreakHistory.asOf(currentTimestamp)
-  const state = history.stateAt(currentTimestamp)
+  const history = dailyStreakHistory.asOf(currentTimestamp, timeZone)
+  const state = history.stateAt(currentTimestamp, timeZone)
+
+  useEffect(() => setCurrentTimestamp(new Date().toISOString()), [timeZone])
 
   useEffect(() => {
-    const currentDate = new Date()
-    const nextUtcDate = new Date(currentDate)
-    nextUtcDate.setUTCHours(24, 0, 1, 0)
-    const timeout = window.setTimeout(() => setCurrentTimestamp(new Date().toISOString()), nextUtcDate.getTime() - currentDate.getTime())
+    const now = new Date().toISOString()
+    const timeout = window.setTimeout(() => setCurrentTimestamp(new Date().toISOString()), Math.max(1, nextStudyDayAt(now, timeZone) - Date.now()))
     return () => window.clearTimeout(timeout)
-  }, [currentTimestamp])
+  }, [currentTimestamp, timeZone])
 
   useEffect(() => {
     const refresh = () => setCurrentTimestamp(new Date().toISOString())
@@ -43,7 +46,7 @@ export function DailyStreak({ dailyStreakHistory }: { dailyStreakHistory: DailyS
         <div><p className="font-semibold text-slate-950">{t('currentStreak')}: {history.currentLength} {t('days')}</p><p className="mt-1 text-sm text-slate-600">{status}</p></div>
       </div>
       <StreakCalendar history={history} currentTimestamp={currentTimestamp} />
-      <p className="mt-4 text-sm leading-6 text-slate-600">{t('streakGoalHint')} {t('streakUtcNotice')}</p>
+      <p className="mt-4 text-sm leading-6 text-slate-600">{t('streakGoalHint')} {t('streakTimeZoneNotice').replace('{timeZone}', timeZoneLabel)}</p>
       <button className="mt-4 rounded-xl bg-slate-950 px-4 py-2.5 font-semibold text-white focus:outline-none focus:ring-4 focus:ring-slate-300" data-dialog-initial type="button" onClick={() => setIsOpen(false)}>{t('close')}</button>
     </AppDialog> : null}
   </>

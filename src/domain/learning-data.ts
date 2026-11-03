@@ -1,6 +1,7 @@
 import { Preferences } from './preferences'
 import type { PreferencesData } from './preferences'
-import { DailyStreakHistory, toUtcDate } from './learning-progress'
+import { DailyStreakHistory } from './learning-progress'
+import { createStudyDateFormatter } from './study-date'
 import type { DailyStreakHistoryData } from './learning-progress'
 import { Session, sessionAssessmentType } from './session'
 import type { SelfAssessment, SessionData, SessionEntryTransitionData } from './session'
@@ -383,11 +384,13 @@ export class LearningData {
   }
 
   updateDailyStreak(currentTimestamp: string): LearningData {
-    let dailyStreakHistory = this.dailyStreakHistory.withAutomaticStreakPauses(currentTimestamp)
-    const currentUtcDate = toUtcDate(currentTimestamp)
+    const timeZone = this.preferences.dateTime.timeZone
+    const dateAt = createStudyDateFormatter(timeZone)
+    let dailyStreakHistory = this.dailyStreakHistory.withAutomaticStreakPauses(currentTimestamp, timeZone)
+    const currentDate = dateAt(currentTimestamp)
 
-    if (this.countCorrectSessionEntryAssessments(currentUtcDate) >= 5) {
-      dailyStreakHistory = dailyStreakHistory.withValidDate(currentUtcDate)
+    if (this.countCorrectSessionEntryAssessments(currentDate, dateAt) >= 5) {
+      dailyStreakHistory = dailyStreakHistory.withValidDate(currentDate)
     }
 
     return new LearningData({ ...this.data, dailyStreakHistory: dailyStreakHistory.toData() })
@@ -462,7 +465,7 @@ export class LearningData {
     ]
   }
 
-  private countCorrectSessionEntryAssessments(utcDate: string): number {
+  private countCorrectSessionEntryAssessments(date: string, dateAt: (timestamp: string) => string): number {
     const sessions = [
       ...this.data.sessions.map(Session.fromData),
       ...(this.data.activeSession === undefined ? [] : [Session.fromData(this.data.activeSession)]),
@@ -472,7 +475,7 @@ export class LearningData {
       (entry) =>
         entry.selfAssessment === recallSelfAssessments.correct &&
         entry.selfAssessedAt !== undefined &&
-        toUtcDate(entry.selfAssessedAt) === utcDate,
+        dateAt(entry.selfAssessedAt) === date,
     ).length
   }
 }

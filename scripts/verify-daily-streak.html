@@ -5,6 +5,7 @@
 import { act, createElement as h, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { DailyStreakHistory } from '../src/domain/learning-progress'
+import { createStudyDateFormatter } from '../src/domain/study-date'
 import { Preferences } from '../src/domain/preferences'
 import { DailyStreak } from '../src/components/daily-streak'
 import { DateTimeSettings } from '../src/components/date-time-settings'
@@ -21,6 +22,7 @@ const assert = (value, message) => { if (!value) throw Error(message) }
 const current = new Date()
 const dateAgo = days => { const value = new Date(current); value.setUTCDate(value.getUTCDate() - days); return value.toISOString().slice(0, 10) }
 const today = dateAgo(0)
+const basePreferences = Preferences.createEmpty().withDateTime({ dateFormat: 'auto', timeFormat: 'auto', timeZone: 'UTC' })
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const previousMonth = new Date(`${today.slice(0, 7)}-01T00:00:00Z`)
 previousMonth.setUTCDate(0)
@@ -40,7 +42,7 @@ const historyFor = state => {
 let setState, setPreferences
 function Screen() {
   const [state, changeState] = useState('pending')
-  const [preferences, changePreferences] = useState(Preferences.createEmpty().withInterfaceLanguage('ru').withColourScheme('light'))
+  const [preferences, changePreferences] = useState(basePreferences.withInterfaceLanguage('ru').withColourScheme('light'))
   setState = changeState; setPreferences = changePreferences
   useColourScheme(preferences.colourScheme)
   useEffect(() => { document.documentElement.dataset.visualStyle = preferences.visualStyle }, [preferences.visualStyle])
@@ -96,12 +98,24 @@ try {
   await click(trigger())
   assert(dialog().querySelectorAll('th')[0].textContent.includes('вс'), 'Calendar follows the saved week start')
   await click([...dialog().querySelectorAll('button')].find(button => button.textContent === 'Закрыть'))
-  await act(() => setPreferences(Preferences.createEmpty().withInterfaceLanguage('de').withColourScheme('dark').withVisualStyle('playful')))
+  const changedZone = ['Pacific/Kiritimati', 'Pacific/Pago_Pago'].find(zone => createStudyDateFormatter(zone)(new Date().toISOString()) !== today)
+  const zoneSelect = [...document.querySelectorAll('select')].find(element => element.parentElement.textContent.startsWith('Часовой пояс'))
+  await act(() => { zoneSelect.value = changedZone; zoneSelect.dispatchEvent(new Event('change', { bubbles: true })) })
+  await click(trigger())
+  assert(document.querySelector('time[aria-current="date"]').dateTime === createStudyDateFormatter(changedZone)(new Date().toISOString()), 'Changing the saved time zone moves today in the calendar')
+  assert(flame().dataset.state === historyFor('paused').stateAt(new Date().toISOString(), changedZone), 'Header flame uses the same selected time zone')
+  assert(dialog().textContent.includes(changedZone.replaceAll('_', ' ')), 'Calendar names its study time zone')
+  await click([...dialog().querySelectorAll('button')].find(button => button.textContent === 'Закрыть'))
+  await act(() => { zoneSelect.value = 'auto'; zoneSelect.dispatchEvent(new Event('change', { bubbles: true })) })
+  await click(trigger())
+  assert(document.querySelector('time[aria-current="date"]').dateTime === createStudyDateFormatter('auto')(new Date().toISOString()), 'Automatic follows the actual browser time zone')
+  await click([...dialog().querySelectorAll('button')].find(button => button.textContent === 'Закрыть'))
+  await act(() => setPreferences(basePreferences.withInterfaceLanguage('de').withColourScheme('dark').withVisualStyle('playful')))
   await click(trigger())
   assert(dialog().querySelector('h3').textContent === 'Verlauf der Serie', 'German modal title')
   assert(document.documentElement.dataset.colourScheme === 'dark', 'Dark mode applies to the calendar')
   await click([...dialog().querySelectorAll('button')].find(button => button.textContent === 'Schließen'))
-  await act(() => setPreferences(Preferences.createEmpty().withInterfaceLanguage('ru').withColourScheme('light')))
-  document.getElementById('result').textContent = 'PASS: real header states and pulse timing; transparent pause; calendar navigation and statuses; focus trap/Escape/return; saved week start; German/Russian; Playful dark mode'
+  await act(() => setPreferences(basePreferences.withInterfaceLanguage('ru').withColourScheme('light')))
+  document.getElementById('result').textContent = 'PASS: real header states and pulse timing; transparent pause; calendar navigation and statuses; focus trap/Escape/return; saved week start; live selected/device time-zone changes; German/Russian; Playful dark mode'
 } catch (error) { document.getElementById('result').textContent = 'FAIL: ' + error.stack; throw error }
 </script></body></html>

@@ -32,6 +32,6 @@ export function DateTimeSettings({ preferences, onChange }: { preferences: Prefe
       <p className="text-sm text-slate-600">{t('dateTimePreview')}</p>
       <output aria-live="polite" className="mt-1 block font-semibold tabular-nums text-slate-950">{formatDateTime(example, settings, interfaceLanguage)} <span className="font-normal text-slate-600">{timeZoneOffset(example, settings.timeZone)}</span></output>
     </div>
-    <p className="mt-2 text-sm leading-6 text-slate-600">{t('streakUtcNotice')}</p>
+    <p className="mt-2 text-sm leading-6 text-slate-600">{t('streakTimeZoneNotice').replace('{timeZone}', (settings.timeZone === 'auto' ? Intl.DateTimeFormat().resolvedOptions().timeZone : settings.timeZone).replaceAll('_', ' '))} {t('streakTimeZoneHistoryNotice')}</p>
   </fieldset>
 }

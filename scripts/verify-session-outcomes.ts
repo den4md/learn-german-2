@@ -5,6 +5,7 @@ import { createEmptyDataDocument, normalizeDataDocument } from '../src/domain/da
 import { documentId, sessionId, vocabularyItemId } from '../src/domain/identifiers'
 import { LearningData } from '../src/domain/learning-data'
 import { Preferences } from '../src/domain/preferences'
+import { createStudyDateFormatter } from '../src/domain/study-date'
 import { Session, SessionSettings } from '../src/domain/session'
 import { VocabularyLearningRecord } from '../src/domain/vocabulary'
 import { requiredExercisePasses } from '../src/domain/exercise-coverage'
@@ -195,9 +196,10 @@ for (let index = 0; index < 5; index += 1) {
   data = showAndReveal(data, index).assessActiveSessionEntry(index, recallSelfAssessments.correct, now)
 }
 assert.equal(data.activeSession!.isComplete, true)
-assert.equal(data.dailyStreakHistory.days.find((day) => day.utcDate === now.slice(0, 10))?.status, dailyStreakDayStatuses.valid)
+const studyDate = createStudyDateFormatter(data.preferences.dateTime.timeZone)(now)
+assert.equal(data.dailyStreakHistory.days.find((day) => day.utcDate === studyDate)?.status, dailyStreakDayStatuses.valid)
 data = data.assessActiveSessionEntry(0, recallSelfAssessments.incorrect, later)
-assert.equal(refresh(data).dailyStreakHistory.days.find((day) => day.utcDate === now.slice(0, 10))?.status, dailyStreakDayStatuses.valid)
+assert.equal(refresh(data).dailyStreakHistory.days.find((day) => day.utcDate === studyDate)?.status, dailyStreakDayStatuses.valid)
 
 // Preferences accept only whole-number thresholds, and older data defaults to four.
 assert.equal(Preferences.createEmpty().learningScoreThreshold, 4)

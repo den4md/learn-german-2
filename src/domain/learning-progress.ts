@@ -1,9 +1,11 @@
 import { dailyStreakDayStatuses } from './constants'
 import type { DailyStreakDayStatus } from './constants'
+import { createStudyDateFormatter } from './study-date'
 
 export type { DailyStreakDayStatus } from './constants'
 
 export interface DailyStreakDayData {
+  // Legacy storage key: this is a date label in the selected study time zone.
   utcDate: string
   status: DailyStreakDayStatus
 }
@@ -26,11 +28,11 @@ export class DailyStreakHistory {
   }
 
   static fromData(data: DailyStreakHistoryData): DailyStreakHistory {
-    const daysByUtcDate = new Map(
+    const daysByDate = new Map(
       (data.days ?? []).map((day) => [day.utcDate, { ...day }]),
     )
     return new DailyStreakHistory({
-      days: [...daysByUtcDate.values()].sort((left, right) => left.utcDate.localeCompare(right.utcDate)),
+      days: [...daysByDate.values()].sort((left, right) => left.utcDate.localeCompare(right.utcDate)),
     })
   }
 
@@ -40,77 +42,78 @@ export class DailyStreakHistory {
 
   get currentLength(): number {
     let length = 0
-    let laterUtcDate: string | undefined
+    let laterDate: string | undefined
 
     for (const day of [...this.data.days].reverse()) {
       if (day.status === dailyStreakDayStatuses.broken) {
         break
       }
-      if (laterUtcDate !== undefined && addUtcDays(day.utcDate, 1) !== laterUtcDate) {
+      if (laterDate !== undefined && addCalendarDays(day.utcDate, 1) !== laterDate) {
         break
       }
       length += 1
-      laterUtcDate = day.utcDate
+      laterDate = day.utcDate
     }
 
     return length
   }
 
-  asOf(currentTimestamp: string): DailyStreakHistory {
-    const currentUtcDate = toUtcDate(currentTimestamp)
-    const history = this.data.days.some((day) => day.utcDate > currentUtcDate)
-      ? DailyStreakHistory.fromData({ days: this.data.days.filter((day) => day.utcDate <= currentUtcDate) })
+  asOf(currentTimestamp: string, timeZone: string): DailyStreakHistory {
+    // shortcut: zone changes keep earned date labels; skipped dates follow normal pause rules.
+    const currentDate = createStudyDateFormatter(timeZone)(currentTimestamp)
+    const history = this.data.days.some((day) => day.utcDate > currentDate)
+      ? DailyStreakHistory.fromData({ days: this.data.days.filter((day) => day.utcDate <= currentDate) })
       : this
-    return history.withAutomaticStreakPauses(currentTimestamp)
+    return history.withAutomaticStreakPauses(currentTimestamp, timeZone)
   }
 
-  stateAt(currentTimestamp: string): DailyStreakState {
-    const history = this.asOf(currentTimestamp)
-    const currentUtcDate = toUtcDate(currentTimestamp)
+  stateAt(currentTimestamp: string, timeZone: string): DailyStreakState {
+    const history = this.asOf(currentTimestamp, timeZone)
+    const currentDate = createStudyDateFormatter(timeZone)(currentTimestamp)
     const lastDay = history.data.days.at(-1)
-    if (lastDay?.utcDate === currentUtcDate && lastDay.status === dailyStreakDayStatuses.valid) return 'completed'
+    if (lastDay?.utcDate === currentDate && lastDay.status === dailyStreakDayStatuses.valid) return 'completed'
     if (history.currentLength === 0) return 'inactive'
     return lastDay?.status === dailyStreakDayStatuses.pauseProtected ? 'paused' : 'pending'
   }
 
-  withAutomaticStreakPauses(currentTimestamp: string): DailyStreakHistory {
-    const currentUtcDate = toUtcDate(currentTimestamp)
-    const lastDay = this.data.days.at(-1)
+  withAutomaticStreakPauses(currentTimestamp: string, timeZone: string): DailyStreakHistory {
+    const currentDate = createStudyDateFormatter(timeZone)(currentTimestamp)
+    const lastDay = this.data.days.findLast((day) => day.utcDate <= currentDate)
 
     if (
       lastDay === undefined ||
       lastDay.status === dailyStreakDayStatuses.broken ||
-      lastDay.utcDate >= currentUtcDate
+      lastDay.utcDate >= currentDate
     ) {
       return this
     }
 
     let history: DailyStreakHistory = DailyStreakHistory.fromData(this.data)
     let previousDay = lastDay
-    let utcDate = addUtcDays(lastDay.utcDate, 1)
+    let date = addCalendarDays(lastDay.utcDate, 1)
 
-    while (utcDate < currentUtcDate) {
+    while (date < currentDate) {
       const status: DailyStreakDayStatus =
         previousDay.status === dailyStreakDayStatuses.valid
           ? dailyStreakDayStatuses.pauseProtected
           : dailyStreakDayStatuses.broken
-      history = history.withDay({ utcDate, status })
+      history = history.withDay({ utcDate: date, status })
       if (status === dailyStreakDayStatuses.broken) {
         return history
       }
-      previousDay = { utcDate, status }
-      utcDate = addUtcDays(utcDate, 1)
+      previousDay = { utcDate: date, status }
+      date = addCalendarDays(date, 1)
     }
 
     return history
   }
 
-  withValidDate(utcDate: string): DailyStreakHistory {
-    const existingDay = this.data.days.find((day) => day.utcDate === utcDate)
+  withValidDate(date: string): DailyStreakHistory {
+    const existingDay = this.data.days.find((day) => day.utcDate === date)
     if (existingDay?.status === dailyStreakDayStatuses.valid) {
       return this
     }
-    return this.withDay({ utcDate, status: dailyStreakDayStatuses.valid })
+    return this.withDay({ utcDate: date, status: dailyStreakDayStatuses.valid })
   }
 
   toData(): DailyStreakHistoryData {
@@ -125,12 +128,8 @@ export class DailyStreakHistory {
   }
 }
 
-export function toUtcDate(timestamp: string): string {
-  return new Date(timestamp).toISOString().slice(0, 10)
-}
-
-function addUtcDays(utcDate: string, days: number): string {
-  const date = new Date(`${utcDate}T00:00:00.000Z`)
+function addCalendarDays(dateLabel: string, days: number): string {
+  const date = new Date(`${dateLabel}T00:00:00.000Z`)
   date.setUTCDate(date.getUTCDate() + days)
   return date.toISOString().slice(0, 10)
 }

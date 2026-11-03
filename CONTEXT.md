@@ -13,7 +13,7 @@ The user's Preferences, Vocabulary learning records, User-added vocabulary items
 _Avoid_: account data
 
 **Preferences**:
-The user's saved choices outside an individual Session, including Visual style, Colour scheme, optional Achievements, Interface language, date and time formats, time zone, Learning-score threshold, Pronunciation speeds, and the Limited-session finishing delay of zero, two, five, or ten seconds, with five as the default. Automatic date/time choices follow each device; named months follow the Interface language, and Daily streak days remain UTC dates.
+The user's saved choices outside an individual Session, including Visual style, Colour scheme, optional Achievements, Interface language, date and time formats, time zone, Learning-score threshold, Pronunciation speeds, and the Limited-session finishing delay of zero, two, five, or ten seconds, with five as the default. Automatic date/time choices follow each device; named months follow the Interface language, and Daily streak days follow the selected time zone.
 _Avoid_: session settings, profile
 
 **Local copy**:
@@ -196,7 +196,7 @@ _Avoid_: answer, Session end reason
 ## Progress
 
 **Streak pause**:
-The automatic one-day protection for a missed daily streak goal. It is always available, protects one missed UTC date, and never protects two consecutive missed UTC dates.
+The automatic one-day protection for a missed daily streak goal. It is always available, protects one missed study date in the selected time zone, and never protects two consecutive missed study dates.
 _Avoid_: manual pause, earned pause
 
 **Progression view**:
@@ -220,15 +220,15 @@ The temporary start-date order of Sessions in the Sessions view, either newest f
 _Avoid_: Session ordering, Session-entry sorting, Sorting criterion
 
 **Daily streak**:
-The user's consecutive streak days, calculated from Daily streak history and displayed on main views. A UTC date becomes valid after five distinct correct Session-entry self-assessments, excluding manual actions; later result changes cannot revoke it.
+The user's consecutive streak days, calculated from Daily streak history and displayed on main views. A date in the selected time zone becomes valid after five distinct correct Session-entry self-assessments, excluding manual actions; later result changes cannot revoke it.
 _Avoid_: login streak, activity streak
 
 **Daily streak history**:
-The stored result for each UTC date that affects the Daily streak: valid, pause-protected, or broken. It identifies each date as a `YYYY-MM-DD` string and keeps a valid date valid when a Session result later changes.
+The stored result for each study date that affects the Daily streak: valid, pause-protected, or broken. Dates use the selected time zone when earned and remain on their recorded dates after later answer corrections or time-zone changes, including older UTC-based days.
 _Avoid_: derived streak, streak cache
 
 **Streak popup**:
-The monthly calendar opened by selecting the daily streak. It distinguishes valid UTC study dates, pause-protected missed days, non-streak days and streak breaks, with a saved first day of the week.
+The monthly calendar opened by selecting the daily streak. It distinguishes valid study dates, pause-protected missed days, non-streak days and streak breaks, with a saved first day of the week and today determined in the selected time zone.
 _Avoid_: streak history page
 
 ## Sessions

@@ -1,6 +1,6 @@
 import type { WeekStartsOn } from './preferences'
 
-// Calendar dates stay in UTC, independently of the session display time zone.
+// UTC is only an arithmetic anchor for date labels. Study-day boundaries use the chosen time zone.
 export function streakMonthDates(month: string, weekStartsOn: WeekStartsOn): (string | undefined)[][] {
   const first = new Date(`${month}-01T00:00:00.000Z`)
   const offset = (first.getUTCDay() - weekStartsOn + 7) % 7

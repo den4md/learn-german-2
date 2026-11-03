@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { DailyStreakHistory } from '../domain/learning-progress'
-import { toUtcDate } from '../domain/learning-progress'
+import { createStudyDateFormatter } from '../domain/study-date'
 import { calendarWeekdays, shiftStreakMonth, streakMonthDates } from '../domain/streak-calendar'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
 import { StreakFlame } from './streak-flame'
@@ -9,8 +9,8 @@ const statusMessages = { valid: 'streakDayValid', 'pause-protected': 'streakDayP
 const navButton = 'streak-calendar-nav rounded-lg border border-slate-200 text-slate-700 focus:outline-none focus:ring-4 focus:ring-blue-100 disabled:opacity-30'
 
 export function StreakCalendar({ history, currentTimestamp }: { history: DailyStreakHistory; currentTimestamp: string }) {
-  const { interfaceLanguage, weekStartsOn, formatDate, t } = useInterfaceLanguage()
-  const today = toUtcDate(currentTimestamp)
+  const { dateTime, interfaceLanguage, weekStartsOn, formatDate, t } = useInterfaceLanguage()
+  const today = createStudyDateFormatter(dateTime.timeZone)(currentTimestamp)
   const currentMonth = today.slice(0, 7)
   const [selectedMonth, setSelectedMonth] = useState(currentMonth)
   const month = selectedMonth > currentMonth ? currentMonth : selectedMonth
