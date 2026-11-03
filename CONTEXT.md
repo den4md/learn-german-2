@@ -228,7 +228,7 @@ The stored result for each UTC date that affects the Daily streak: valid, pause-
 _Avoid_: derived streak, streak cache
 
 **Streak popup**:
-The view opened by selecting the daily streak. It shows the previous seven UTC dates, including valid streak days, pause-protected missed days, non-streak days, and dates where the streak broke.
+The monthly calendar opened by selecting the daily streak. It distinguishes valid UTC study dates, pause-protected missed days, non-streak days and streak breaks, with a saved first day of the week.
 _Avoid_: streak history page
 
 ## Sessions

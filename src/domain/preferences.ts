@@ -14,6 +14,8 @@ export const visualStyles = ['study', 'playful'] as const
 export type VisualStyle = typeof visualStyles[number]
 export const colourSchemes = ['light', 'dark', 'system'] as const
 export type ColourScheme = typeof colourSchemes[number]
+export const weekStartDays = [1, 2, 3, 4, 5, 6, 0] as const
+export type WeekStartsOn = typeof weekStartDays[number]
 export const dateFormats = ['auto', 'dd.MM.yyyy', 'dd/MM/yyyy', 'MM/dd/yyyy', 'yyyy-MM-dd', 'dd-MMM-yy'] as const
 export const timeFormats = ['auto', 'HH:mm', 'HH:mm:ss', 'h:mm a', 'h:mm:ss a'] as const
 export interface DateTimePreferences { dateFormat: typeof dateFormats[number]; timeFormat: typeof timeFormats[number]; timeZone: string }
@@ -25,6 +27,7 @@ export function validTimeZone(timeZone: unknown): timeZone is string {
 }
 
 export interface PreferencesData {
+  weekStartsOn?: WeekStartsOn
   dateTime?: DateTimePreferences
   colourScheme?: ColourScheme
   showAchievements?: boolean
@@ -54,6 +57,15 @@ export class Preferences {
 
   get interfaceLanguage(): InterfaceLanguage {
     return this.data.interfaceLanguage
+  }
+
+  get weekStartsOn(): WeekStartsOn {
+    return weekStartDays.includes(this.data.weekStartsOn as WeekStartsOn) ? this.data.weekStartsOn! : 1
+  }
+
+  withWeekStartsOn(weekStartsOn: WeekStartsOn): Preferences {
+    if (!weekStartDays.includes(weekStartsOn)) throw new Error('Choose a day of the week.')
+    return new Preferences({ ...this.data, weekStartsOn })
   }
 
   get dateTime(): DateTimePreferences {

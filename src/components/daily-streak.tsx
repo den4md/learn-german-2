@@ -1,24 +1,16 @@
 import { useEffect, useState } from 'react'
-import { dailyStreakDayStatuses } from '../domain/constants'
 import type { DailyStreakHistory } from '../domain/learning-progress'
-import { toUtcDate } from '../domain/learning-progress'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
+import { AppDialog } from './app-popup'
+import { StreakCalendar } from './streak-calendar'
+import { StreakFlame } from './streak-flame'
 
 export function DailyStreak({ dailyStreakHistory }: { dailyStreakHistory: DailyStreakHistory }) {
-  const { formatDate, t } = useInterfaceLanguage()
+  const { t } = useInterfaceLanguage()
   const [currentTimestamp, setCurrentTimestamp] = useState(() => new Date().toISOString())
   const [isOpen, setIsOpen] = useState(false)
-  const history = dailyStreakHistory.withAutomaticStreakPauses(currentTimestamp)
-  const daysByUtcDate = new Map(history.days.map((day) => [day.utcDate, day.status]))
-  const currentUtcDate = toUtcDate(currentTimestamp)
-  const previousUtcDate = getUtcDateDaysAgo(1, currentTimestamp)
-  const flameTone = history.currentLength < 3
-    ? 'grey'
-    : daysByUtcDate.get(currentUtcDate) === dailyStreakDayStatuses.valid
-      ? 'yellow'
-      : daysByUtcDate.get(previousUtcDate) === dailyStreakDayStatuses.pauseProtected
-        ? 'blue'
-        : 'grey'
+  const history = dailyStreakHistory.asOf(currentTimestamp)
+  const state = history.stateAt(currentTimestamp)
 
   useEffect(() => {
     const currentDate = new Date()
@@ -29,69 +21,34 @@ export function DailyStreak({ dailyStreakHistory }: { dailyStreakHistory: DailyS
   }, [currentTimestamp])
 
   useEffect(() => {
-    if (!isOpen) {
-      return
+    const refresh = () => setCurrentTimestamp(new Date().toISOString())
+    const onVisibility = () => { if (document.visibilityState === 'visible') refresh() }
+    window.addEventListener('focus', refresh)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.removeEventListener('focus', refresh)
+      document.removeEventListener('visibilitychange', onVisibility)
     }
+  }, [])
 
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setIsOpen(false)
-      }
-    }
-    window.addEventListener('keydown', closeOnEscape)
-    return () => window.removeEventListener('keydown', closeOnEscape)
-  }, [isOpen])
-
-  return (
-    <>
-      <button aria-label={`${t('currentStreak')}: ${history.currentLength} ${t('days')}`} className="inline-flex items-center gap-0.5 rounded-lg py-1 text-lg font-bold tabular-nums text-slate-700 active:translate-y-px focus:outline-none focus:ring-4 focus:ring-blue-100" type="button" onClick={() => setIsOpen(true)}>
-        <span aria-hidden="true" className={`inline-block text-[18px] leading-none ${flameTone === 'yellow' ? '' : flameTone === 'blue' ? 'hue-rotate-180 saturate-200' : 'grayscale opacity-70'}`}>🔥</span>
-        <span>{history.currentLength}</span>
-      </button>
-      {isOpen ? (
-        <div className="fixed inset-0 z-20 grid place-items-center bg-slate-950/30 p-4">
-          <section aria-labelledby="streak-popup-title" aria-modal="true" className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl" role="dialog">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-sm font-semibold text-blue-700">{t('currentStreak')}</p>
-                <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-950" id="streak-popup-title">{t('streakHistory')}</h2>
-              </div>
-              <button className="rounded-lg px-3 py-2 font-semibold text-slate-700 active:translate-y-px focus:outline-none focus:ring-4 focus:ring-blue-100" type="button" onClick={() => setIsOpen(false)}>
-                {t('close')}
-              </button>
-            </div>
-            <ol className="mt-6 divide-y divide-slate-100">
-              {getPreviousSevenUtcDates(currentTimestamp).map((utcDate) => {
-                const status = daysByUtcDate.get(utcDate)
-                return (
-                  <li className="flex items-center justify-between gap-4 py-3" key={utcDate}>
-                    <span className="text-slate-700">{formatDate(`${utcDate}T00:00:00.000Z`, true)}</span>
-                    <span className="font-medium text-slate-950">{t(streakStatusMessageKeys[status ?? 'none'])}</span>
-                  </li>
-                )
-              })}
-            </ol>
-          </section>
-        </div>
-      ) : null}
-    </>
-  )
+  const status = t(streakStateMessageKeys[state])
+  return <>
+    <button aria-label={`${t('currentStreak')}: ${history.currentLength} ${t('days')}. ${status}`} aria-haspopup="dialog" className="inline-flex items-center gap-1 rounded-lg py-1 text-lg font-bold tabular-nums text-slate-700 active:translate-y-px focus:outline-none focus:ring-4 focus:ring-blue-100" type="button" onClick={() => { setCurrentTimestamp(new Date().toISOString()); setIsOpen(true) }}>
+      <StreakFlame state={state} established={history.currentLength >= 3} animated />
+      <span>{history.currentLength}</span>
+    </button>
+    {isOpen ? <AppDialog title={t('streakHistory')} onDismiss={() => setIsOpen(false)}>
+      <div className="mt-4 flex items-center gap-3 border-b border-slate-100 pb-4">
+        <span className="streak-summary-flame"><StreakFlame state={state} established={history.currentLength >= 3} /></span>
+        <div><p className="font-semibold text-slate-950">{t('currentStreak')}: {history.currentLength} {t('days')}</p><p className="mt-1 text-sm text-slate-600">{status}</p></div>
+      </div>
+      <StreakCalendar history={history} currentTimestamp={currentTimestamp} />
+      <p className="mt-4 text-sm leading-6 text-slate-600">{t('streakGoalHint')} {t('streakUtcNotice')}</p>
+      <button className="mt-4 rounded-xl bg-slate-950 px-4 py-2.5 font-semibold text-white focus:outline-none focus:ring-4 focus:ring-slate-300" data-dialog-initial type="button" onClick={() => setIsOpen(false)}>{t('close')}</button>
+    </AppDialog> : null}
+  </>
 }
 
-const streakStatusMessageKeys = {
-  [dailyStreakDayStatuses.valid]: 'streakDayValid',
-  [dailyStreakDayStatuses.pauseProtected]: 'streakDayPauseProtected',
-  [dailyStreakDayStatuses.broken]: 'streakDayBroken',
-  none: 'streakDayNone',
+const streakStateMessageKeys = {
+  inactive: 'streakInactive', completed: 'streakDayValid', pending: 'streakPending', paused: 'streakPaused',
 } as const
-
-function getPreviousSevenUtcDates(currentTimestamp: string): string[] {
-  return Array.from({ length: 7 }, (_, daysAgo) => getUtcDateDaysAgo(daysAgo, currentTimestamp))
-}
-
-function getUtcDateDaysAgo(daysAgo: number, currentTimestamp: string): string {
-  const date = new Date(currentTimestamp)
-  date.setUTCHours(0, 0, 0, 0)
-  date.setUTCDate(date.getUTCDate() - daysAgo)
-  return date.toISOString().slice(0, 10)
-}

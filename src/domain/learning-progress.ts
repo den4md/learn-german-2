@@ -12,6 +12,8 @@ export interface DailyStreakHistoryData {
   days: DailyStreakDayData[]
 }
 
+export type DailyStreakState = 'inactive' | 'completed' | 'pending' | 'paused'
+
 export class DailyStreakHistory {
   private readonly data: DailyStreakHistoryData
 
@@ -52,6 +54,23 @@ export class DailyStreakHistory {
     }
 
     return length
+  }
+
+  asOf(currentTimestamp: string): DailyStreakHistory {
+    const currentUtcDate = toUtcDate(currentTimestamp)
+    const history = this.data.days.some((day) => day.utcDate > currentUtcDate)
+      ? DailyStreakHistory.fromData({ days: this.data.days.filter((day) => day.utcDate <= currentUtcDate) })
+      : this
+    return history.withAutomaticStreakPauses(currentTimestamp)
+  }
+
+  stateAt(currentTimestamp: string): DailyStreakState {
+    const history = this.asOf(currentTimestamp)
+    const currentUtcDate = toUtcDate(currentTimestamp)
+    const lastDay = history.data.days.at(-1)
+    if (lastDay?.utcDate === currentUtcDate && lastDay.status === dailyStreakDayStatuses.valid) return 'completed'
+    if (history.currentLength === 0) return 'inactive'
+    return lastDay?.status === dailyStreakDayStatuses.pauseProtected ? 'paused' : 'pending'
   }
 
   withAutomaticStreakPauses(currentTimestamp: string): DailyStreakHistory {

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daily streak checks</title>
+<body><pre id="result" class="whitespace-pre-wrap p-4 text-sm">Running…</pre><div id="preview"></div>
+<script type="module">
+import { act, createElement as h, useEffect, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { DailyStreakHistory } from '../src/domain/learning-progress'
+import { Preferences } from '../src/domain/preferences'
+import { DailyStreak } from '../src/components/daily-streak'
+import { DateTimeSettings } from '../src/components/date-time-settings'
+import { AppPopupProvider } from '../src/components/app-popup'
+import { PopupMenuProvider } from '../src/components/popup-menu'
+import { InterfaceLanguageProvider } from '../src/i18n/interface-language-context'
+import { AppShell } from '../src/app/app-shell'
+import { useColourScheme } from '../src/components/appearance-settings'
+import '../src/styles.css'
+
+globalThis.IS_REACT_ACT_ENVIRONMENT = true
+const noop = () => {}
+const assert = (value, message) => { if (!value) throw Error(message) }
+const current = new Date()
+const dateAgo = days => { const value = new Date(current); value.setUTCDate(value.getUTCDate() - days); return value.toISOString().slice(0, 10) }
+const today = dateAgo(0)
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const previousMonth = new Date(`${today.slice(0, 7)}-01T00:00:00Z`)
+previousMonth.setUTCDate(0)
+const monthPrefix = previousMonth.toISOString().slice(0, 7)
+const oldDays = Array.from({ length: previousMonth.getUTCDate() }, (_, index) => ({
+  utcDate: `${monthPrefix}-${String(index + 1).padStart(2, '0')}`,
+  status: [5, 12, 22].includes(index + 1) ? 'pause-protected' : index + 1 === 23 ? 'broken' : 'valid',
+}))
+const historyFor = state => {
+  const days = new Map(oldDays.map(day => [day.utcDate, day]))
+  for (const ago of [5, 4, 3, 2, 1, 0]) {
+    days.delete(dateAgo(ago))
+    if (ago >= (state === 'completed' ? 0 : state === 'pending' ? 1 : state === 'paused' ? 2 : 4)) days.set(dateAgo(ago), { utcDate: dateAgo(ago), status: 'valid' })
+  }
+  return DailyStreakHistory.fromData({ days: [...days.values()] })
+}
+let setState, setPreferences
+function Screen() {
+  const [state, changeState] = useState('pending')
+  const [preferences, changePreferences] = useState(Preferences.createEmpty().withInterfaceLanguage('ru').withColourScheme('light'))
+  setState = changeState; setPreferences = changePreferences
+  useColourScheme(preferences.colourScheme)
+  useEffect(() => { document.documentElement.dataset.visualStyle = preferences.visualStyle }, [preferences.visualStyle])
+  return h(InterfaceLanguageProvider, { preferences, interfaceLanguage: preferences.interfaceLanguage, setInterfaceLanguage: noop },
+    h(AppShell, { dailyStreakHistory: historyFor(state), hasActiveSession: false, isActiveSessionView: false, hasVocabularyCreateButton: false, onContinueSession: noop, onOpenProgression: noop, onOpenSessionSetup: noop, onOpenSettings: noop, onOpenVocabulary: noop, onOpenSessions: noop, onOpenCategories: noop },
+      h('section', { className: 'rounded-2xl border border-slate-200 bg-white p-6' },
+        h('h2', { className: 'text-2xl font-bold text-slate-950' }, 'Настройки'),
+        h(DateTimeSettings, { preferences, onChange: changePreferences })),
+      h('section', { id: 'flame-states', className: 'mt-6 grid grid-cols-2 gap-6 rounded-2xl border border-slate-200 bg-white p-6 sm:grid-cols-4' },
+        ...['completed', 'pending', 'paused', 'inactive'].map((value, index) => h('div', { key: value }, h('p', { className: 'mb-2 text-sm text-slate-600' }, ['Цель выполнена', 'Первый день', 'Второй день', 'Серия прервана'][index]), h(DailyStreak, { dailyStreakHistory: historyFor(value) }))))))
+}
+const root = createRoot(document.getElementById('preview'))
+const dialog = () => document.querySelector('[role="dialog"]')
+const trigger = () => document.querySelector('.app-header [aria-haspopup="dialog"]')
+const flame = () => trigger().querySelector('svg')
+const click = async button => { assert(button, 'Missing button'); await act(() => { button.focus(); button.click() }) }
+const byLabel = text => [...document.querySelectorAll('button')].find(button => button.getAttribute('aria-label') === text)
+try {
+  await act(() => root.render(h(AppPopupProvider, null, h(PopupMenuProvider, null, h(Screen)))))
+  assert(flame().dataset.state === 'pending', 'First missed day is pending')
+  assert(reducedMotion ? getComputedStyle(flame()).animationName === 'none' : getComputedStyle(flame()).animationDuration === '4.8s', 'Pending pulse is slow and respects reduced motion')
+  await act(() => setState('paused'))
+  assert(flame().dataset.state === 'paused', 'Second day uses protected state')
+  assert(reducedMotion ? getComputedStyle(flame()).animationName === 'none' : getComputedStyle(flame()).animationDuration === '2.8s', 'Protected pulse is more active and respects reduced motion')
+  assert(flame().querySelector('path').getAttribute('d').includes('M8.5 16H11V22H8.5Z'), 'Pause is cut into the flame')
+  await act(() => setState('completed'))
+  assert(getComputedStyle(flame()).animationName === 'none', 'Completed flame stays still')
+  await act(() => setState('inactive'))
+  assert(getComputedStyle(flame()).animationName === 'none', 'Broken streak stays still')
+  await act(() => setState('paused'))
+
+  await click(trigger())
+  assert(dialog() && document.activeElement.textContent === 'Закрыть', 'Calendar opens with safe initial focus')
+  assert(document.querySelector('time[aria-current="date"]').dateTime === today, 'UTC today is marked')
+  assert(dialog().querySelectorAll('th')[0].textContent.includes('пн'), 'Monday is the default')
+  assert(byLabel('Следующий месяц').disabled, 'No navigation into future months')
+  await click(byLabel('Предыдущий месяц'))
+  assert(dialog().querySelector('table').getAttribute('aria-label').includes(String(previousMonth.getUTCFullYear())), 'Previous month is shown')
+  assert(dialog().querySelectorAll('[data-status="valid"]').length > 10, 'Calendar marks the recorded goals')
+  assert(dialog().querySelector('[data-status="pause-protected"]'), 'Calendar distinguishes pauses')
+  assert(dialog().querySelector('[data-status="broken"]'), 'Calendar distinguishes a break')
+  const nav = byLabel('Предыдущий месяц')
+  nav.focus()
+  const shiftTab = new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true })
+  window.dispatchEvent(shiftTab)
+  assert(document.activeElement.textContent === 'Закрыть', 'Shift+Tab wraps within the dialog')
+  await act(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })))
+  assert(!dialog() && document.activeElement === trigger(), 'Escape closes and restores the trigger')
+
+  const select = [...document.querySelectorAll('select')].find(element => element.parentElement.textContent.includes('Первый день недели'))
+  await act(() => { select.value = '0'; select.dispatchEvent(new Event('change', { bubbles: true })) })
+  assert(select.value === '0', 'Settings accepts Sunday')
+  await click(trigger())
+  assert(dialog().querySelectorAll('th')[0].textContent.includes('вс'), 'Calendar follows the saved week start')
+  await click([...dialog().querySelectorAll('button')].find(button => button.textContent === 'Закрыть'))
+  await act(() => setPreferences(Preferences.createEmpty().withInterfaceLanguage('de').withColourScheme('dark').withVisualStyle('playful')))
+  await click(trigger())
+  assert(dialog().querySelector('h3').textContent === 'Verlauf der Serie', 'German modal title')
+  assert(document.documentElement.dataset.colourScheme === 'dark', 'Dark mode applies to the calendar')
+  await click([...dialog().querySelectorAll('button')].find(button => button.textContent === 'Schließen'))
+  await act(() => setPreferences(Preferences.createEmpty().withInterfaceLanguage('ru').withColourScheme('light')))
+  document.getElementById('result').textContent = 'PASS: real header states and pulse timing; transparent pause; calendar navigation and statuses; focus trap/Escape/return; saved week start; German/Russian; Playful dark mode'
+} catch (error) { document.getElementById('result').textContent = 'FAIL: ' + error.stack; throw error }
+</script></body></html>

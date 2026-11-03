@@ -8,7 +8,7 @@ Learn German is a browser app for Russian speakers practising German with flashc
 - **Sessions** include Knowledge-check for New words, Learning for words being practised, and Repetition for Known words. Choose filters, ordering, a Limited or Unlimited size, exercise, and translation direction. The German side shows all noun/verb grammar fields; there are no grammar-field selectors.
 - **Progression** shows recent Sessions and previews of Learning and Known words. The Sessions browser adds filters, sorting, and pagination. Ended-session details use Vocabulary cards with the recorded decision and historical changes.
 - **Settings** saves the Interface language, Learning-score threshold from 1 to 20 with 4 as the default, and Limited-session finishing delay. Learning data persists locally in IndexedDB and resumes after refresh. No app account or backend is required.
-- **Daily streak** uses five distinct correct Session entries per UTC date. A valid day stays valid after later corrections. One missed day can be pause-protected, but two consecutive missed days cannot.
+- **Daily streak** uses five distinct correct Session entries per UTC date. A valid day stays valid after later corrections. One missed day can be pause-protected, but two consecutive missed days cannot. The flame gently pulses while waiting for today's goal, then pulses more actively with a pause cutout on the protected second day. Select it to browse the monthly calendar; Settings saves the first day of the week. Reduced motion disables the pulse.
 - **Pronunciation** uses an available German browser voice. Listen to headwords in Vocabulary, editors, Progression, and Session history; the visible German Session card also offers individual grammatical forms. Consecutive repeats alternate normal/slower speeds until the text, page, or card changes. Settings save both speeds, defaulting to 1.0/0.8. Playback interrupts earlier audio and stops when leaving the page or hiding German. Missing German voices disable the buttons; failures are logged without popups. Voice quality and offline availability depend on the browser/device. A better source remains a TODO if this quality is insufficient.
 
 ## Answers, review, and finishing
@@ -108,6 +108,8 @@ Production builds are installable PWAs where supported. The app downloads and ve
 ## Local development
 
 Use Node.js 24 and the package's pinned pnpm version. Install dependencies with `pnpm install`, start the app with `pnpm dev`, and create a production build with `pnpm build`. The build runs oxlint, TypeScript, and Vite. `pnpm lint` runs the source checks separately. Focused runtime checks live in `scripts/verify-*` and use the existing Vite module runner rather than a separate test framework.
+
+Daily-streak checks are in `scripts/verify-daily-streak.tsx`. With the same dev server running, `/learn-german-2/scripts/verify-daily-streak.html` checks flame states, calendar navigation, keyboard focus and the week-start setting using test history without accessing saved Learning data.
 
 To run the app with a local Google token broker, install its dependencies with `pnpm --dir worker install` and run `pnpm dev --with-worker`. See [Worker setup](worker/README.md) for secrets and port options.
 
