@@ -47,6 +47,7 @@ if (!withWorker) {
   }
   process.on('SIGINT', () => stop(0))
   process.on('SIGTERM', () => stop(0))
-  start(wrangler, ['dev', '--config', 'worker/wrangler.jsonc', '--ip', 'localhost', '--port', port])
+  // Wrangler's interactive shortcuts enable raw terminal mode and intercept Ctrl+C.
+  start(wrangler, ['dev', '--config', 'worker/wrangler.jsonc', '--ip', 'localhost', '--port', port, '--show-interactive-dev-session=false'])
   start(vite, viteArgs, { ...process.env, VITE_GOOGLE_TOKEN_BROKER_URL: `http://localhost:${port}` })
 }
