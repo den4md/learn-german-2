@@ -66,6 +66,16 @@ export function App() {
   const isReviewingSessionCard = location.path === '/session/active' && activeSession !== undefined && sessionCardIndex(activeSession, location.search) < activeSession.entries.length
   const discardChangesMessage = messages[learningData.preferences.interfaceLanguage].discardVocabularyChanges
   const labels = messages[learningData.preferences.interfaceLanguage]
+  const staleWarningShown = useRef(false)
+  useEffect(() => {
+    if (!syncState.localChangedElsewhere || staleWarningShown.current) return
+    staleWarningShown.current = true
+    showError({ title: labels.staleTabTitle, description: labels.staleTabDescription, actionLabel: labels.reloadPage, dismissible: false, onAction: () => {
+      navigation.discardChanges()
+      navigation.setSaving(false)
+      window.location.reload()
+    } })
+  }, [syncState.localChangedElsewhere, showError, labels, navigation])
   const visualStyle = learningData.preferences.visualStyle
   useColourScheme(learningData.preferences.colourScheme)
   useLayoutEffect(() => {

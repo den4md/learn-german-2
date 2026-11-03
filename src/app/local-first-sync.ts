@@ -10,6 +10,7 @@ export interface SyncState {
   status: 'disconnected' | 'checking' | 'choice' | 'ready' | 'saving' | 'conflict' | 'error' | 'deferred'
   connected: boolean
   replacing: boolean
+  localChangedElsewhere?: boolean
   needsChoice?: boolean
   replacementChanged?: boolean
   postponedUntil?: number
@@ -58,7 +59,16 @@ export class LocalFirstSync implements DataDocumentStore {
     const copy = normalizeDataDocument(document)
     this.localSaveCount++
     const saved = this.localQueue.then(async () => {
-      await this.local.save(copy); this.current = copy; this.localSaveFailed = false
+      if (this.localChangedElsewhere) throw new CloudSyncError('localChanged')
+      if (this.local.saveIfUnchanged) {
+        if (!await this.local.saveIfUnchanged(this.current, copy)) this.rejectStaleLocalCopy()
+      } else {
+        // Stores without atomic writes are used by the in-memory fixtures.
+        const stored = await this.local.load()
+        if (JSON.stringify(stored && normalizeDataDocument(stored)) !== JSON.stringify(this.current && normalizeDataDocument(this.current))) this.rejectStaleLocalCopy()
+        await this.local.save(copy)
+      }
+      this.current = copy; this.localSaveFailed = false
       this.publish({ localUpdatedAt: copy.updatedAt }); this.schedule()
     }).catch((error) => { this.localSaveFailed = true; throw error }).finally(() => { this.localSaveCount-- })
     this.localQueue = saved.catch(() => {})
@@ -90,10 +100,10 @@ export class LocalFirstSync implements DataDocumentStore {
     this.browserState.postpone(Date.now() + minutes * 60000, this.reminderCloudId); this.refreshPostponement()
   }
   refreshPostponement = (): void => { this.publish({ postponedUntil: this.browserState.postponedUntil(this.reminderCloudId) }) }
-  forgetSyncBase(): void { this.checkpoint = undefined; this.localChangedElsewhere = false; this.browserState.clearCheckpoint() }
+  forgetSyncBase(): void { this.checkpoint = undefined; this.browserState.clearCheckpoint() }
 
   check = async (): Promise<void> => {
-    if (!this.cloud || this.state.needsChoice) return
+    if (!this.cloud || this.state.needsChoice || this.localChangedElsewhere) return
     await this.exclusive(async () => {
       // Queued focus/poll calls cannot turn a newly found conflict into permission.
       if (!this.cloud || this.state.needsChoice) return
@@ -216,7 +226,7 @@ export class LocalFirstSync implements DataDocumentStore {
     const saved = this.localQueue.then(async () => {
       this.assertConnected(cloud)
       if (this.local.saveIfUnchanged) {
-        if (!await this.local.saveIfUnchanged(expected, remote.document)) { this.localChangedElsewhere = true; throw new CloudSyncError('localChanged') }
+        if (!await this.local.saveIfUnchanged(expected, remote.document)) this.rejectStaleLocalCopy()
       } else await this.local.save(remote.document)
       this.current = remote.document
     })
@@ -236,7 +246,13 @@ export class LocalFirstSync implements DataDocumentStore {
     try { stored = await this.local.load() } catch { throw new CloudSyncError('local') }
     await this.localQueue
     if (current !== this.current) { await this.verifyLocalCopy(); return }
-    if (JSON.stringify(stored && normalizeDataDocument(stored)) !== JSON.stringify(current && normalizeDataDocument(current))) { this.localChangedElsewhere = true; throw new CloudSyncError('localChanged') }
+    if (JSON.stringify(stored && normalizeDataDocument(stored)) !== JSON.stringify(current && normalizeDataDocument(current))) this.rejectStaleLocalCopy()
+  }
+  private rejectStaleLocalCopy(): never {
+    this.localChangedElsewhere = true
+    if (this.timer) clearTimeout(this.timer)
+    this.publish({ status: 'error', error: 'localChanged', localChangedElsewhere: true, needsChoice: false })
+    throw new CloudSyncError('localChanged')
   }
   private async upload(cloud: CloudCopyStore): Promise<void> {
     this.assertConnected(cloud)
@@ -259,16 +275,19 @@ export class LocalFirstSync implements DataDocumentStore {
     this.publish({ status: this.localSaveFailed ? 'error' : 'ready', needsChoice: false, replacementChanged: false, postponedUntil: undefined, lastSyncedAt: syncedAt, localUpdatedAt: this.current?.updatedAt, cloudUpdatedAt: remote.document.updatedAt, error: this.localSaveFailed ? 'local' : undefined })
   }
   private schedule(): void {
-    if (!this.cloud) return
+    if (!this.cloud || this.localChangedElsewhere) return
     if (this.timer) clearTimeout(this.timer)
     this.timer = setTimeout(() => { void this.check() }, 500)
   }
-  private assertConnected(cloud: CloudCopyStore): void { if (this.cloud !== cloud) throw new CloudSyncError('access') }
+  private assertConnected(cloud: CloudCopyStore): void {
+    if (this.localChangedElsewhere) throw new CloudSyncError('localChanged')
+    if (this.cloud !== cloud) throw new CloudSyncError('access')
+  }
 
   private exclusive(action: () => Promise<void>): Promise<void> {
     const generation = this.generation
     const run = this.operation.then(async () => {
-      if (generation !== this.generation) return
+      if (generation !== this.generation || this.localChangedElsewhere) return
       try { await action() } catch (error) {
         if (generation === this.generation) {
           const code = error instanceof CloudSyncError ? error.code : this.localSaveFailed ? 'local' : 'network'

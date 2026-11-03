@@ -44,7 +44,7 @@ export class IndexedDbDataDocumentStore implements DataDocumentStore {
     })
   }
 
-  async saveIfUnchanged(expected: DataDocument, replacement: DataDocument): Promise<boolean> {
+  async saveIfUnchanged(expected: DataDocument | undefined, replacement: DataDocument): Promise<boolean> {
     const database = await this.openDatabase()
     return new Promise((resolve, reject) => {
       const transaction = database.transaction(dataDocumentStoreName, 'readwrite')
@@ -53,7 +53,8 @@ export class IndexedDbDataDocumentStore implements DataDocumentStore {
       let replaced = false
       request.addEventListener('success', () => {
         try {
-          if (request.result && JSON.stringify(normalizeDataDocument(request.result)) === JSON.stringify(normalizeDataDocument(expected))) {
+          const stored = request.result === undefined ? undefined : normalizeDataDocument(request.result)
+          if (JSON.stringify(stored) === JSON.stringify(expected === undefined ? undefined : normalizeDataDocument(expected))) {
             store.put(normalizeDataDocument(replacement), dataDocumentKey); replaced = true
           }
         } catch { transaction.abort() }

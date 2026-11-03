@@ -23,14 +23,14 @@ const noop=()=>{}, now='2026-10-30T12:51:01.000Z', values=new Map()
 const storage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value),removeItem:key=>values.delete(key)}
 const metadata=new BrowserSyncState('experience-fixture',storage)
 const make=threshold=>({...createEmptyDataDocument('experience-ui',now),learningData:LearningData.createEmpty().withPreferences(Preferences.createEmpty().withLearningScoreThreshold(threshold)).toData()})
-let local=make(5), remote={document:make(6),revision:'initial',id:'fixture'}, writes=0, setActive, ask, setLanguage
+let local=make(5), remote={document:make(6),revision:'initial',id:'fixture'}, writes=0, setActive, ask, showError, setLanguage
 const sync=new LocalFirstSync({load:async()=>local,save:async value=>{local=value}},metadata)
 const cloud={read:async()=>structuredClone(remote),write:async document=>{writes++;remote={document,revision:String(writes),id:'fixture'};return remote}}
 const access={prepare:async()=>{},authorize:async()=>false,disconnect:noop}
 function Screen(){
   const state=useSyncExternalStore(sync.subscribe,sync.snapshot), popup=useAppPopup()
   const [active,changeActive]=useState(false), [preferences,changePreferences]=useState(Preferences.createEmpty()), [dark,changeDark]=useState(false), [playful,changePlayful]=useState(false)
-  setActive=changeActive;ask=popup.confirmAction
+  setActive=changeActive;ask=popup.confirmAction;showError=popup.showError
   useColourScheme(dark?'dark':'light')
   useEffect(()=>{document.documentElement.dataset.visualStyle=playful?'playful':'study'},[playful])
   const open=useGoogleSyncReminder(state,sync,!active)
@@ -57,10 +57,17 @@ const click=async(text,scope=document)=>{const button=[...scope.querySelectorAll
 const settle=()=>act(async()=>{await new Promise(resolve=>setTimeout(resolve,25))})
 try{
   const dbName=`learn-german-sync-fixture-${crypto.randomUUID()}`, dbA=new IndexedDbDataDocumentStore(dbName), dbB=new IndexedDbDataDocumentStore(dbName)
-  await dbA.save(make(5));await dbB.save(make(6))
+  assert(await dbA.saveIfUnchanged(undefined,make(5)),'First-time initialization can create an absent IndexedDB document')
+  assert(!await dbB.saveIfUnchanged(undefined,make(6)),'First-time initialization cannot overwrite another tab')
+  await dbB.save(make(6))
   assert(!await dbA.saveIfUnchanged(make(5),make(7)),'IndexedDB rejects an obsolete replacement atomically')
   assert((await dbA.load()).learningData.preferences.learningScoreThreshold===6,'Other-tab progress remains in IndexedDB')
   assert(await dbA.saveIfUnchanged(make(6),make(7)),'Matching IndexedDB copies can be replaced')
+  const staleWriter=new LocalFirstSync(dbA), newWriter=new LocalFirstSync(dbB)
+  await staleWriter.load();await newWriter.load();await newWriter.save(make(9))
+  let rejected=false;try{await staleWriter.save(make(8))}catch(error){rejected=error.code==='localChanged'}
+  assert(rejected&&staleWriter.snapshot().localChangedElsewhere,'Ordinary IndexedDB writes detect stale tabs before polling')
+  assert((await dbA.load()).learningData.preferences.learningScoreThreshold===9,'A stale ordinary save preserves newer IndexedDB data')
   await new Promise((resolve,reject)=>{const request=indexedDB.deleteDatabase(dbName);request.onsuccess=resolve;request.onerror=()=>reject(request.error)})
   await sync.load();await sync.connect(cloud)
   await act(()=>createRoot(document.getElementById('preview')).render(h(AppPopupProvider,null,h(PopupMenuProvider,null,h(Screen)))));await settle()
@@ -90,6 +97,19 @@ try{
   assert(writes===0&&dialog()?.textContent.includes('copies changed'),'Stale confirmation returns to a refreshed choice')
   await click('Load from Google',dialog());await click('Load from Google',dialog());await settle()
   assert(!dialog()&&local.learningData.preferences.learningScoreThreshold===9,'Fresh confirmation resolves the conflict')
-  document.getElementById('result').textContent='PASS: mandatory dialog, safe focus, Escape/backdrop, postponed warning, active-session exemption, reminder expiry, modal priority, nested cancellation and stale confirmations. All Learning data is in memory; Google is not contacted.'
+  let reloads=0,pending
+  await act(()=>{pending=ask({title:'Old confirmation',description:'Must not be accepted after a stale write.',actionLabel:'OK',cancelLabel:'Cancel'})})
+  await act(()=>showError({title:'This tab is out of date',description:'Reload to continue. Unsaved changes will be lost.',actionLabel:'Reload page',dismissible:false,onAction:()=>{reloads++}}))
+  assert(await pending===false,'The stale-tab error cancels an existing confirmation')
+  const blocking=()=>document.querySelector('[role=alertdialog]')
+  assert(blocking()?.textContent.includes('This tab is out of date'),'The blocking error takes priority')
+  await act(()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})))
+  await act(()=>blocking().parentElement.click())
+  assert(blocking(),'Escape and backdrop cannot dismiss the stale-tab error')
+  await act(()=>showError({title:'Other error',description:'Must not replace the blocking error.',actionLabel:'OK'}))
+  assert(blocking()?.textContent.includes('This tab is out of date'),'Other errors cannot replace the reload warning')
+  await click('Reload page',blocking())
+  assert(reloads===1&&blocking(),'The reload action runs while the popup stays blocking until navigation')
+  document.getElementById('result').textContent='PASS: mandatory dialog, safe focus, Escape/backdrop, postponed warning, active-session exemption, reminder expiry, modal priority, nested cancellation, stale confirmations, atomic ordinary IndexedDB saves and blocking reload warning. Google is not contacted.'
 }catch(error){document.getElementById('result').textContent=`FAIL: ${error.stack}`}
 </script></body></html>

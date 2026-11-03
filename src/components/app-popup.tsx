@@ -8,6 +8,8 @@ interface PopupOptions {
   cancelLabel?: string
   destructive?: boolean
   returnFocus?: HTMLElement
+  dismissible?: boolean
+  onAction?(): void
 }
 
 interface PopupRequest {
@@ -31,7 +33,10 @@ export function AppPopupProvider({ children }: PropsWithChildren) {
   const nextId = useRef(0)
 
   const open = useCallback((options: PopupOptions): Promise<boolean> => {
-    if (pendingPopup.current !== undefined) return Promise.resolve(false)
+    if (pendingPopup.current !== undefined) {
+      if (options.dismissible !== false || pendingPopup.current.options.dismissible === false) return Promise.resolve(false)
+      pendingPopup.current.resolve(false)
+    }
     return new Promise((resolve) => {
       const request = {
         id: ++nextId.current,
@@ -78,10 +83,10 @@ export function useAppPopup(): AppPopupContextValue {
 function AppPopup({ request, onClose }: { request: PopupRequest; onClose(accepted: boolean): void }) {
   const { options, returnFocus } = request
   const isConfirmation = options.cancelLabel !== undefined
-  return <AppDialog title={options.title} description={options.description} role={isConfirmation ? 'dialog' : 'alertdialog'} onDismiss={() => onClose(false)} returnFocus={returnFocus}>
+  return <AppDialog title={options.title} description={options.description} role={isConfirmation ? 'dialog' : 'alertdialog'} onDismiss={options.dismissible === false ? undefined : () => onClose(false)} returnFocus={returnFocus}>
     <div className="mt-5 flex flex-wrap gap-3">
       {isConfirmation ? <button className="rounded-xl bg-slate-950 px-4 py-2.5 font-semibold text-white active:translate-y-px focus:outline-none focus:ring-4 focus:ring-slate-300" data-dialog-initial type="button" onClick={() => onClose(false)}>{options.cancelLabel}</button> : null}
-      <button className={`rounded-xl px-4 py-2.5 font-semibold active:translate-y-px focus:outline-none focus:ring-4 ${options.destructive ? 'border border-red-300 bg-white text-red-800 focus:ring-red-100' : 'bg-blue-700 text-white focus:ring-blue-200'}`} type="button" onClick={() => onClose(true)}>{options.actionLabel}</button>
+      <button className={`rounded-xl px-4 py-2.5 font-semibold active:translate-y-px focus:outline-none focus:ring-4 ${options.destructive ? 'border border-red-300 bg-white text-red-800 focus:ring-red-100' : 'bg-blue-700 text-white focus:ring-blue-200'}`} type="button" onClick={() => { options.onAction?.(); if (options.dismissible !== false) onClose(true) }}>{options.actionLabel}</button>
     </div>
   </AppDialog>
 }

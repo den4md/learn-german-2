@@ -162,6 +162,46 @@ assert.equal(racing.snapshot().status, 'conflict')
 racing.disconnect()
 
 const settings = { ...defaultDateTimePreferences, timeZone: 'Europe/Berlin' }
+// Both live tabs share storage, including the copy downloaded by the first tab.
+let atomicLocal: DataDocument | undefined = make(5), atomicRemote = make(5), atomicReads = 0, atomicWrites = 0
+const atomicStore = {
+  load: async () => atomicLocal && structuredClone(atomicLocal),
+  save: async () => { throw Error('Ordinary saves must use the atomic write') },
+  saveIfUnchanged: async (expected: DataDocument | undefined, value: DataDocument) => {
+    if (JSON.stringify(atomicLocal) !== JSON.stringify(expected)) return false
+    atomicLocal = structuredClone(value); return true
+  },
+}
+const atomicCloud = {
+  read: async () => { atomicReads++; return { document: structuredClone(atomicRemote), revision: JSON.stringify(atomicRemote), id: 'atomic' } },
+  write: async (value: DataDocument) => { atomicWrites++; atomicRemote = structuredClone(value); return { document: atomicRemote, revision: JSON.stringify(atomicRemote), id: 'atomic' } },
+}
+const atomicA = new LocalFirstSync(atomicStore), atomicB = new LocalFirstSync(atomicStore)
+await atomicA.load(); await atomicA.connect(atomicCloud); await atomicB.load(); await atomicB.connect(atomicCloud)
+atomicRemote = make(9); await atomicA.check()
+const staleLanguageEdit = make(5); staleLanguageEdit.learningData.preferences.interfaceLanguage = 'ru'
+await Promise.all([
+  assert.rejects(atomicB.save(staleLanguageEdit), /localChanged/),
+  assert.rejects(atomicB.save(make(6)), /localChanged/),
+])
+assert.equal(atomicLocal!.learningData.preferences.learningScoreThreshold, 9, 'A stale tab cannot overwrite a downloaded copy, even before polling')
+assert.equal(atomicB.snapshot().localChangedElsewhere, true, 'A rejected local save publishes the blocking warning without waiting for Google')
+const stoppedReads = atomicReads
+await atomicB.check(); await atomicB.prepareReplacement(); await atomicB.clearBoth(empty)
+assert.equal(atomicReads, stoppedReads); assert.equal(atomicWrites, 0, 'A stale tab stops cloud operations too')
+atomicB.disconnect(); atomicB.forgetSyncBase()
+await assert.rejects(atomicB.save(empty), /localChanged/)
+const reloaded = new LocalFirstSync(atomicStore)
+await reloaded.load(); await reloaded.save(make(10))
+assert.equal(atomicLocal!.learningData.preferences.learningScoreThreshold, 10, 'A fresh tab can save normally without Google')
+atomicA.disconnect()
+atomicLocal = undefined
+const firstTab = new LocalFirstSync(atomicStore), secondTab = new LocalFirstSync(atomicStore)
+await firstTab.load(); await secondTab.load()
+await firstTab.save(empty)
+await assert.rejects(secondTab.save(make(6)), /localChanged/)
+assert.deepEqual(atomicLocal, empty, 'First-time initialization cannot overwrite data created after this tab loaded')
+
 assert.equal(formatDate(now, { ...settings, dateFormat: 'dd-MMM-yy' }, 'en'), '30-Oct-26')
 assert.match(formatDate(now, { ...settings, dateFormat: 'dd-MMM-yy' }, 'de'), /^30-Okt\.?-26$/)
 assert.match(formatDate(now, { ...settings, dateFormat: 'dd-MMM-yy' }, 'ru'), /окт/)
@@ -189,4 +229,4 @@ for (const language of ['en', 'de', 'ru'] as const) {
   assert.match(html, /sync-postpone/)
   assert.equal((html.match(/<option value="(?:10|30|60|480|1440)"/g) ?? []).length, 5)
 }
-console.log('PASS: clean B, restored A, divergent edits, migration, deletion, deferral, stale confirmations, persistent/shared reminders, pinned tab bases, racing edits, date/time presets, language months, DST and localized UI')
+console.log('PASS: clean B, restored A, divergent edits, migration, deletion, deferral, stale confirmations, persistent/shared reminders, pinned tab bases, racing edits, stale ordinary/queued saves, first-time initialization races, reload recovery, date/time presets, language months, DST and localized UI')

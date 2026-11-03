@@ -2,6 +2,7 @@ import type { InterfaceLanguage } from '../domain/preferences'
 import { interfaceLanguages } from '../domain/constants'
 
 const englishMessages = {
+  staleTabTitle: 'This tab is out of date', staleTabDescription: 'Another tab changed the saved data. Saving and sync in this tab are paused to protect those changes. Reload the page to continue. Unsaved changes in this tab will be lost.', reloadPage: 'Reload page',
   syncLocalChanged: 'Another tab changed the saved local data. Reload this tab before saving, syncing or choosing a copy. Copy any unsaved text before reloading.',
   syncLocalSaveFailed: 'Could not save data in this browser. Sync is paused. Free browser storage and save your changes again before retrying.',
   dateTimeDisplay: 'Date and time', dateTimeDescription: 'Choose how session and sync dates appear. These choices follow you through Google sync; automatic uses each device.', dateFormat: 'Date format', timeFormat: 'Time format', timeZone: 'Time zone', searchTimeZones: 'Find a time zone', automaticBrowser: 'Browser default', automaticDevice: 'This device', dateTimePreview: 'Preview', streakUtcNotice: 'Study days for the daily streak still begin at midnight UTC.',
@@ -107,6 +108,7 @@ export type Messages = Record<MessageKey, string>
 export const messages: Record<InterfaceLanguage, Messages> = {
   [interfaceLanguages.english]: englishMessages,
   [interfaceLanguages.german]: {
+  staleTabTitle: 'Dieser Tab ist nicht mehr aktuell', staleTabDescription: 'Ein anderer Tab hat die gespeicherten Daten geändert. Speichern und Synchronisieren sind in diesem Tab zum Schutz dieser Änderungen angehalten. Lade die Seite neu, um fortzufahren. Nicht gespeicherte Änderungen in diesem Tab gehen dabei verloren.', reloadPage: 'Seite neu laden',
   syncLocalChanged: 'Ein anderer Tab hat die gespeicherten lokalen Daten geändert. Lade diesen Tab vor dem Speichern, Synchronisieren oder der Kopienauswahl neu. Kopiere vorher ungespeicherten Text.',
   syncLocalSaveFailed: 'Die Daten konnten in diesem Browser nicht gespeichert werden. Die Synchronisierung pausiert. Gib Browserspeicher frei und speichere deine Änderungen vor dem nächsten Versuch erneut.',
   dateTimeDisplay: 'Datum und Uhrzeit', dateTimeDescription: 'Wähle die Anzeige für Sitzungen und Synchronisierung. Diese Einstellungen werden mit Google synchronisiert; automatisch verwendet das jeweilige Gerät.', dateFormat: 'Datumsformat', timeFormat: 'Zeitformat', timeZone: 'Zeitzone', searchTimeZones: 'Zeitzone suchen', automaticBrowser: 'Browserstandard', automaticDevice: 'Dieses Gerät', dateTimePreview: 'Vorschau', streakUtcNotice: 'Lerntage für die tägliche Serie beginnen weiterhin um Mitternacht UTC.',
@@ -206,6 +208,7 @@ export const messages: Record<InterfaceLanguage, Messages> = {
     nextStep: 'Als Nächstes werden der Standardwortschatz importiert und die erste Sitzung erstellt.',
   },
   [interfaceLanguages.russian]: {
+  staleTabTitle: 'Данные во вкладке устарели', staleTabDescription: 'Другая вкладка изменила сохранённые данные. Чтобы защитить эти изменения, сохранение и синхронизация в этой вкладке приостановлены. Обновите страницу, чтобы продолжить. Несохранённые изменения в этой вкладке будут потеряны.', reloadPage: 'Обновить страницу',
   syncLocalChanged: 'Другая вкладка изменила сохранённые локальные данные. Перед сохранением, синхронизацией или выбором копии перезагрузите эту вкладку. Перед перезагрузкой скопируйте несохранённый текст.',
   syncLocalSaveFailed: 'Не удалось сохранить данные в этом браузере. Синхронизация приостановлена. Освободите место в хранилище браузера и сохраните изменения повторно перед новой попыткой.',
   dateTimeDisplay: 'Дата и время', dateTimeDescription: 'Выберите формат дат сессий и синхронизации. Эти настройки синхронизируются с Google; автоматический режим использует настройки каждого устройства.', dateFormat: 'Формат даты', timeFormat: 'Формат времени', timeZone: 'Часовой пояс', searchTimeZones: 'Поиск часового пояса', automaticBrowser: 'Как в браузере', automaticDevice: 'Как на устройстве', dateTimePreview: 'Пример', streakUtcNotice: 'Учебные дни для ежедневной серии по-прежнему начинаются в полночь UTC.',
