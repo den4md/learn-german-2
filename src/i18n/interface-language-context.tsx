@@ -1,6 +1,9 @@
 import { createContext, useContext } from 'react'
 import type { PropsWithChildren } from 'react'
 import type { InterfaceLanguage } from '../domain/preferences'
+import { defaultDateTimePreferences } from '../domain/preferences'
+import type { DateTimePreferences, Preferences } from '../domain/preferences'
+import { formatDate, formatDateTime, formatTime } from '../domain/date-time-format'
 import { messages } from './messages'
 import type { MessageKey } from './messages'
 
@@ -8,11 +11,16 @@ interface InterfaceLanguageContextValue {
   interfaceLanguage: InterfaceLanguage
   setInterfaceLanguage(interfaceLanguage: InterfaceLanguage): void
   t(messageKey: MessageKey): string
+  formatDate(timestamp: string, calendarDate?: boolean): string
+  formatTime(timestamp: string): string
+  formatDateTime(timestamp: string): string
+  dateTime: DateTimePreferences
 }
 
 const InterfaceLanguageContext = createContext<InterfaceLanguageContextValue | undefined>(undefined)
 
 interface InterfaceLanguageProviderProps extends PropsWithChildren {
+  preferences?: Preferences
   interfaceLanguage: InterfaceLanguage
   setInterfaceLanguage(interfaceLanguage: InterfaceLanguage): void
 }
@@ -21,13 +29,19 @@ export function InterfaceLanguageProvider({
   interfaceLanguage,
   setInterfaceLanguage,
   children,
+  preferences,
 }: InterfaceLanguageProviderProps) {
+  const dateTime = preferences?.dateTime ?? defaultDateTimePreferences
   return (
     <InterfaceLanguageContext.Provider
       value={{
         interfaceLanguage,
+        dateTime,
         setInterfaceLanguage,
         t: (messageKey) => messages[interfaceLanguage][messageKey],
+        formatDate: (timestamp, calendarDate = false) => formatDate(timestamp, calendarDate ? { ...dateTime, timeZone: 'UTC' } : dateTime, interfaceLanguage),
+        formatTime: (timestamp) => formatTime(timestamp, dateTime),
+        formatDateTime: (timestamp) => formatDateTime(timestamp, dateTime, interfaceLanguage),
       }}
     >
       {children}

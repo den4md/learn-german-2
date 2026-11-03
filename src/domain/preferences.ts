@@ -14,8 +14,18 @@ export const visualStyles = ['study', 'playful'] as const
 export type VisualStyle = typeof visualStyles[number]
 export const colourSchemes = ['light', 'dark', 'system'] as const
 export type ColourScheme = typeof colourSchemes[number]
+export const dateFormats = ['auto', 'dd.MM.yyyy', 'dd/MM/yyyy', 'MM/dd/yyyy', 'yyyy-MM-dd', 'dd-MMM-yy'] as const
+export const timeFormats = ['auto', 'HH:mm', 'HH:mm:ss', 'h:mm a', 'h:mm:ss a'] as const
+export interface DateTimePreferences { dateFormat: typeof dateFormats[number]; timeFormat: typeof timeFormats[number]; timeZone: string }
+export const defaultDateTimePreferences: DateTimePreferences = { dateFormat: 'auto', timeFormat: 'auto', timeZone: 'auto' }
+export function validTimeZone(timeZone: unknown): timeZone is string {
+  if (typeof timeZone !== 'string' || timeZone.length > 100) return false
+  if (timeZone === 'auto') return true
+  try { new Intl.DateTimeFormat(undefined, { timeZone }); return timeZone === 'UTC' || timeZone.includes('/') } catch { return false }
+}
 
 export interface PreferencesData {
+  dateTime?: DateTimePreferences
   colourScheme?: ColourScheme
   showAchievements?: boolean
   visualStyle?: VisualStyle
@@ -44,6 +54,20 @@ export class Preferences {
 
   get interfaceLanguage(): InterfaceLanguage {
     return this.data.interfaceLanguage
+  }
+
+  get dateTime(): DateTimePreferences {
+    const value = this.data.dateTime
+    return {
+      dateFormat: dateFormats.includes(value?.dateFormat as DateTimePreferences['dateFormat']) ? value!.dateFormat : 'auto',
+      timeFormat: timeFormats.includes(value?.timeFormat as DateTimePreferences['timeFormat']) ? value!.timeFormat : 'auto',
+      timeZone: validTimeZone(value?.timeZone) ? value.timeZone : 'auto',
+    }
+  }
+
+  withDateTime(dateTime: DateTimePreferences): Preferences {
+    if (!dateFormats.includes(dateTime.dateFormat) || !timeFormats.includes(dateTime.timeFormat) || !validTimeZone(dateTime.timeZone)) throw new Error('Choose supported date, time and time zone formats.')
+    return new Preferences({ ...this.data, dateTime: { ...dateTime } })
   }
 
   get visualStyle(): VisualStyle { return visualStyles.includes(this.data.visualStyle as VisualStyle) ? this.data.visualStyle! : 'study' }
@@ -89,7 +113,7 @@ export class Preferences {
   }
 
   toData(): PreferencesData {
-    return { ...this.data, pronunciationRates: this.pronunciationRates }
+    return { ...this.data, ...(this.data.dateTime ? { dateTime: this.dateTime } : {}), pronunciationRates: this.pronunciationRates }
   }
 
   get pronunciationRates(): PronunciationRates {

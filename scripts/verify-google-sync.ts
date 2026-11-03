@@ -42,16 +42,16 @@ remote = { document: document(7), revision: 'elsewhere' }
 await sync.save(document(8)); const count = uploads
 await Promise.all([sync.check(), sync.check(), sync.check()])
 assert.equal(sync.snapshot().status, 'conflict'); assert.equal(uploads, count)
-await sync.replaceCloud(); assert.equal(remote!.document.learningData.preferences.learningScoreThreshold, 8)
+await sync.replaceCloud((await sync.prepareReplacement())!); assert.equal(remote!.document.learningData.preferences.learningScoreThreshold, 8)
 remote = { document: document(9), revision: 'other' }
-await sync.check(); rejectLocal = true; await sync.replaceLocal()
+rejectLocal = true; await sync.check(); await sync.replaceLocal((await sync.prepareReplacement())!)
 assert.equal(local.learningData.preferences.learningScoreThreshold, 8, 'Failed cloud download cannot publish an unsaved replacement')
 rejectLocal = false; let replacements = 0; sync.onReplacement = () => replacements++
-await sync.replaceLocal(); assert.equal(local.learningData.preferences.learningScoreThreshold, 9); assert.equal(replacements, 1)
+await sync.replaceLocal((await sync.prepareReplacement())!); assert.equal(local.learningData.preferences.learningScoreThreshold, 9); assert.equal(replacements, 1)
 sync.disconnect(); remote = { document: document(10), revision: 'connect-choice' }
-await sync.connect(cloud); assert.equal(sync.snapshot().status, 'choice'); assert.equal(uploads, count + 1)
-await Promise.all([sync.check(), sync.check()]); assert.equal(sync.snapshot().status, 'choice')
-await sync.replaceCloud(); delay = true
+await sync.connect(cloud); assert.equal(sync.snapshot().status, 'ready'); assert.equal(local.learningData.preferences.learningScoreThreshold, 10); assert.equal(uploads, count + 1)
+await Promise.all([sync.check(), sync.check()]); assert.equal(sync.snapshot().status, 'ready')
+await sync.replaceCloud((await sync.prepareReplacement())!); delay = true
 await sync.save(document(11)); const running = sync.check()
 while (!delayedWrite) await new Promise(resolve => setTimeout(resolve, 0))
 await sync.save(document(12)); delay = false

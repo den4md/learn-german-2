@@ -5,7 +5,7 @@ import { toUtcDate } from '../domain/learning-progress'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
 
 export function DailyStreak({ dailyStreakHistory }: { dailyStreakHistory: DailyStreakHistory }) {
-  const { interfaceLanguage, t } = useInterfaceLanguage()
+  const { formatDate, t } = useInterfaceLanguage()
   const [currentTimestamp, setCurrentTimestamp] = useState(() => new Date().toISOString())
   const [isOpen, setIsOpen] = useState(false)
   const history = dailyStreakHistory.withAutomaticStreakPauses(currentTimestamp)
@@ -65,7 +65,7 @@ export function DailyStreak({ dailyStreakHistory }: { dailyStreakHistory: DailyS
                 const status = daysByUtcDate.get(utcDate)
                 return (
                   <li className="flex items-center justify-between gap-4 py-3" key={utcDate}>
-                    <span className="text-slate-700">{formatUtcDate(utcDate, interfaceLanguage)}</span>
+                    <span className="text-slate-700">{formatDate(`${utcDate}T00:00:00.000Z`, true)}</span>
                     <span className="font-medium text-slate-950">{t(streakStatusMessageKeys[status ?? 'none'])}</span>
                   </li>
                 )
@@ -84,12 +84,6 @@ const streakStatusMessageKeys = {
   [dailyStreakDayStatuses.broken]: 'streakDayBroken',
   none: 'streakDayNone',
 } as const
-
-function formatUtcDate(utcDate: string, interfaceLanguage: string): string {
-  return new Intl.DateTimeFormat(interfaceLanguage, { dateStyle: 'medium', timeZone: 'UTC' }).format(
-    new Date(`${utcDate}T00:00:00.000Z`),
-  )
-}
 
 function getPreviousSevenUtcDates(currentTimestamp: string): string[] {
   return Array.from({ length: 7 }, (_, daysAgo) => getUtcDateDaysAgo(daysAgo, currentTimestamp))

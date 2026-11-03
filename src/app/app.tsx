@@ -31,14 +31,15 @@ import type { CategoryId } from '../domain/categories'
 import { LocalFirstSync } from './local-first-sync'
 import { GoogleDriveAccess } from './google-drive-access'
 import { GoogleDriveCopyStore } from '../storage/google-drive-copy-store'
-import { GoogleSyncChoices, GoogleSyncPanel } from '../components/google-sync'
+import { GoogleSyncDialog, GoogleSyncIndicator, GoogleSyncPanel, useGoogleSyncReminder } from '../components/google-sync'
+import { BrowserSyncState } from '../storage/browser-sync-state'
 import { PwaCoordinator } from './pwa'
 import { OfflineAppNotice, OfflineAppPanel } from '../components/offline-app'
 import { useColourScheme } from '../components/appearance-settings'
 
 export function App() {
   const { confirmAction, showError, isPopupOpen } = useAppPopup()
-  const dataDocumentStore = useMemo(() => new LocalFirstSync(new IndexedDbDataDocumentStore()), [])
+  const dataDocumentStore = useMemo(() => new LocalFirstSync(new IndexedDbDataDocumentStore(), new BrowserSyncState(import.meta.env.VITE_GOOGLE_CLIENT_ID ?? '')), [])
   const syncState = useSyncExternalStore(dataDocumentStore.subscribe, dataDocumentStore.snapshot)
   const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID ?? ''
   const googleBrokerUrl = import.meta.env.VITE_GOOGLE_TOKEN_BROKER_URL ?? ''
@@ -81,14 +82,15 @@ export function App() {
   }), [confirmAction, labels])
   const setUnsavedVocabularyChanges = useCallback((hasChanges: boolean) => {
     navigation.setUnsavedChanges(hasChanges, discardChangesMessage)
-  }, [navigation, discardChangesMessage])
+    if (!hasChanges && dataDocumentStore.snapshot().status === 'deferred') void dataDocumentStore.check()
+  }, [navigation, discardChangesMessage, dataDocumentStore])
   const { navigate } = navigation
-  pwa.canApplyUpdate = () => isLoaded && learningData.activeSession === undefined && navigation.canReload && !dataDocumentStore.hasPendingLocalSaves && !dataDocumentStore.hasFailedLocalSave && !categorySavePending.current && !syncState.replacing && !isPopupOpen
+  pwa.canApplyUpdate = () => isLoaded && learningData.activeSession === undefined && navigation.canReload && !dataDocumentStore.hasPendingLocalSaves && !dataDocumentStore.hasFailedLocalSave && !categorySavePending.current && !syncState.replacing && !isPopupOpen && !isSyncPopupOpen
   pwa.beforeReload = () => navigation.setSaving(false)
   useEffect(() => pwa.connect(import.meta.env.BASE_URL, import.meta.env.PROD), [pwa])
 
   useEffect(() => {
-    dataDocumentStore.onReplacement = (document) => { sessionUndo.clear(); setDataDocument(document); setSessionTransitionData(undefined); navigation.discardChanges(); navigate('/progression') }
+    dataDocumentStore.onReplacement = (document) => { sessionUndo.clear(); setDataDocument(document); setSessionTransitionData(undefined); navigation.discardChanges(); navigation.setSaving(false); navigate('/progression') }
     return () => { dataDocumentStore.onReplacement = undefined }
   }, [dataDocumentStore, navigate, navigation, sessionUndo])
 
@@ -99,8 +101,8 @@ export function App() {
   useEffect(() => {
     const check = () => { if (document.visibilityState === 'visible' && navigator.onLine) void dataDocumentStore.check() }
     const timer = window.setInterval(check, 30000)
-    window.addEventListener('focus', check); window.addEventListener('online', check)
-    return () => { window.clearInterval(timer); window.removeEventListener('focus', check); window.removeEventListener('online', check); googleAccess.release(); dataDocumentStore.disconnect() }
+    window.addEventListener('focus', check); window.addEventListener('online', check); document.addEventListener('visibilitychange', check)
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', check); window.removeEventListener('online', check); document.removeEventListener('visibilitychange', check); googleAccess.release(); dataDocumentStore.disconnect(false) }
   }, [dataDocumentStore, googleAccess])
 
   useEffect(() => {
@@ -343,6 +345,7 @@ export function App() {
     sessionUndo.clear()
     googleAccess.disconnect()
     dataDocumentStore.disconnect()
+    dataDocumentStore.forgetSyncBase()
     const nextDataDocument = createEmptyDataDocument(dataDocument.documentId, new Date().toISOString())
     setDataDocument(nextDataDocument)
     void dataDocumentStore.save(nextDataDocument).catch((error: unknown) => console.error('Could not clear the local Data document.', error))
@@ -352,6 +355,11 @@ export function App() {
   const representedSessionId = new URLSearchParams(location.search).get('session')
   const visibleActiveSession = learningData.activeSession ?? sessionTransitionData?.activeSession
   const route = isLoaded && location.path === '/session/active' && (visibleActiveSession === undefined || representedSessionId !== null && representedSessionId !== visibleActiveSession.id) ? '/progression' : location.path
+  const isSyncPopupOpen = useGoogleSyncReminder(syncState, dataDocumentStore, isLoaded && route !== '/session/active' && !pwaState.applying)
+  dataDocumentStore.canReplaceLocal = () => isLoaded && !['/session/active', '/session/new'].includes(navigation.location.path) && document.visibilityState === 'visible' && navigation.canReload && !document.querySelector('main form, [aria-modal="true"]') && !isPopupOpen && !isSyncPopupOpen && !categorySavePending.current && !pwaState.applying
+  useEffect(() => {
+    if (syncState.status === 'deferred' && dataDocumentStore.canReplaceLocal()) void dataDocumentStore.check()
+  }, [dataDocumentStore, route, isPopupOpen, isSyncPopupOpen, isSavingCategories, syncState.status])
   const vocabularyEditMatch = route.match(/^\/vocabulary\/(-?\d+)\/edit$/)
   const sessionDetailsMatch = route.match(/^\/sessions\/([^/]+)$/)
 
@@ -362,6 +370,7 @@ export function App() {
 
   return (
     <InterfaceLanguageProvider
+      preferences={learningData.preferences}
       interfaceLanguage={learningData.preferences.interfaceLanguage}
       setInterfaceLanguage={setInterfaceLanguage}
     >
@@ -370,9 +379,8 @@ export function App() {
           <PronunciationProvider scope={`${route}${location.search}`} rates={learningData.preferences.pronunciationRates}>
           <CategoryProvider categories={learningData.categories}>
           {pwaState.applying ? <div className="fixed inset-0 z-50 grid place-items-center bg-white p-8 text-center font-semibold text-slate-950" role="status">{labels.pwaApplying}</div> : null}
-          <div inert={isSavingCategories || syncState.replacing || pwaState.applying}>
-          {route !== '/settings' ? <GoogleSyncChoices state={syncState} sync={dataDocumentStore} allowReplacement={() => navigation.allowNavigation()} /> : null}
-          <AppShell onOpenCategories={() => navigate('/categories')} dailyStreakHistory={learningData.dailyStreakHistory} hasActiveSession={learningData.activeSession !== undefined} isActiveSessionView={route === '/session/active'} hasVocabularyCreateButton={route === '/vocabulary'} onContinueSession={() => navigate('/session/active')} onOpenProgression={() => navigate('/progression')} onOpenSessionSetup={startNewSession} onOpenSettings={() => navigate('/settings')} onOpenVocabulary={() => navigate('/vocabulary')} onOpenSessions={() => navigate('/sessions')}>
+          <div inert={isSavingCategories || syncState.replacing || pwaState.applying || isSyncPopupOpen}>
+          <AppShell syncIndicator={<GoogleSyncIndicator state={syncState} onOpenSettings={() => { void navigate('/settings#google-sync').then((opened) => { if (opened) requestAnimationFrame(() => document.getElementById('google-sync')?.scrollIntoView({ block: 'start' })) }) }} />} onOpenCategories={() => navigate('/categories')} dailyStreakHistory={learningData.dailyStreakHistory} hasActiveSession={learningData.activeSession !== undefined} isActiveSessionView={route === '/session/active'} hasVocabularyCreateButton={route === '/vocabulary'} onContinueSession={() => navigate('/session/active')} onOpenProgression={() => navigate('/progression')} onOpenSessionSetup={startNewSession} onOpenSettings={() => navigate('/settings')} onOpenVocabulary={() => navigate('/vocabulary')} onOpenSessions={() => navigate('/sessions')}>
           <OfflineAppNotice state={pwaState} pwa={pwa} />
           {route === '/progression' ? (
             <ProgressionView
@@ -450,6 +458,7 @@ export function App() {
           )}
           </AppShell>
           </div>
+          {isSyncPopupOpen ? <GoogleSyncDialog state={syncState} sync={dataDocumentStore} allowReplacement={() => navigation.allowNavigation()} /> : null}
           </CategoryProvider>
           </PronunciationProvider>
         </PopupMenuProvider>

@@ -13,7 +13,7 @@ The user's Preferences, Vocabulary learning records, User-added vocabulary items
 _Avoid_: account data
 
 **Preferences**:
-The user's saved choices outside an individual Session, including Visual style, Colour scheme, optional Achievements, Interface language, Learning-score threshold, Pronunciation speeds, and the Limited-session finishing delay of zero, two, five, or ten seconds, with five as the default. The finishing delay stores a duration; elapsed countdown time is not part of Learning data.
+The user's saved choices outside an individual Session, including Visual style, Colour scheme, optional Achievements, Interface language, date and time formats, time zone, Learning-score threshold, Pronunciation speeds, and the Limited-session finishing delay of zero, two, five, or ten seconds, with five as the default. Automatic date/time choices follow each device; named months follow the Interface language, and Daily streak days remain UTC dates.
 _Avoid_: session settings, profile
 
 **Local copy**:
@@ -33,7 +33,7 @@ The single JSON record that contains one copy of learning data and identifies th
 _Avoid_: database, file set
 
 **Real progress**:
-Learning data that differs from the default empty state. On connecting, differing copies require an explicit replacement choice before either is overwritten.
+Learning data that differs from the default empty state, including changed Preferences. A clean Local copy can accept a Cloud copy automatically; differing populated copies without a shared sync base require an explicit Data replacement.
 _Avoid_: non-empty data
 
 **Data replacement**:
@@ -212,7 +212,7 @@ The historical view of one ended Session, showing its presented Session entries,
 _Avoid_: Session editor, progress snapshot
 
 **Session filter**:
-A temporary browsing criterion for Session type, status, start date, or Limited versus Unlimited size. Values selected within one criterion match any selected value, while different criteria narrow the same results; start-date endpoints are independently optional and include the entire local calendar day.
+A temporary browsing criterion for Session type, status, start date, or Limited versus Unlimited size. Values selected within one criterion match any selected value, while different criteria narrow the same results; start-date endpoints are independently optional and include the entire calendar day in the selected display time zone.
 _Avoid_: Session setting, saved preference
 
 **Session sorting**:

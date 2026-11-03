@@ -1,4 +1,4 @@
-import type { PropsWithChildren } from 'react'
+import type { PropsWithChildren, ReactNode } from 'react'
 import { appVersion } from '../app-version'
 import { PopupMenu } from '../components/popup-menu'
 import { DailyStreak } from '../components/daily-streak'
@@ -7,6 +7,7 @@ import type { DailyStreakHistory } from '../domain/learning-progress'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
 
 interface AppShellProps extends PropsWithChildren {
+  syncIndicator?: ReactNode
   dailyStreakHistory: DailyStreakHistory
   hasActiveSession: boolean
   isActiveSessionView: boolean
@@ -20,7 +21,7 @@ interface AppShellProps extends PropsWithChildren {
   onOpenCategories(): void
 }
 
-export function AppShell({ children, dailyStreakHistory, hasActiveSession, isActiveSessionView, hasVocabularyCreateButton, onContinueSession, onOpenProgression, onOpenSessionSetup, onOpenSettings, onOpenVocabulary, onOpenSessions, onOpenCategories }: AppShellProps) {
+export function AppShell({ children, syncIndicator, dailyStreakHistory, hasActiveSession, isActiveSessionView, hasVocabularyCreateButton, onContinueSession, onOpenProgression, onOpenSessionSetup, onOpenSettings, onOpenVocabulary, onOpenSessions, onOpenCategories }: AppShellProps) {
   const { t } = useInterfaceLanguage()
   return (
     <div className={`app-shell flex min-h-screen flex-col bg-slate-50 text-slate-950 ${isActiveSessionView ? 'overflow-clip' : ''}`}>
@@ -35,7 +36,7 @@ export function AppShell({ children, dailyStreakHistory, hasActiveSession, isAct
           <div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <h1 className="app-wordmark text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"><button className="rounded-lg text-left focus:outline-none focus:ring-4 focus:ring-blue-100" onClick={onOpenProgression} type="button">{t('title')}</button></h1>
-              <DailyStreak dailyStreakHistory={dailyStreakHistory} />
+              <div className="inline-flex shrink-0 items-center gap-1"><DailyStreak dailyStreakHistory={dailyStreakHistory} />{syncIndicator}</div>
             </div>
             <p className="mt-1 text-sm font-medium text-blue-700">Made by <a className="underline decoration-blue-300 underline-offset-2 focus:outline-none focus:ring-4 focus:ring-blue-100" href="https://github.com/den4md">@den4md</a> and Codex</p>
             <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">{t('appDescription')}</p>

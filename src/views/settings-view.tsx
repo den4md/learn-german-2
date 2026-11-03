@@ -2,6 +2,7 @@ import { LanguageSelector } from '../components/language-selector'
 import type { ReactNode } from 'react'
 import { VisualStylePicker } from '../components/visual-style-picker'
 import { AppearanceSettings } from '../components/appearance-settings'
+import { DateTimeSettings } from '../components/date-time-settings'
 import type { VisualStyle } from '../domain/preferences'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
 import { useAppPopup } from '../components/app-popup'
@@ -19,6 +20,7 @@ export function SettingsView({ offlinePanel, onChangeVisualStyle, onChangeAppear
       <div className="mt-8 border-t border-slate-100 pt-6"><LanguageSelector /></div>
       {onChangeVisualStyle ? <VisualStylePicker value={preferences.visualStyle} onChange={onChangeVisualStyle} /> : null}
       {onChangeAppearance ? <AppearanceSettings preferences={preferences} onChange={onChangeAppearance} /> : null}
+      {onChangeAppearance ? <DateTimeSettings preferences={preferences} onChange={onChangeAppearance} /> : null}
       {syncPanel}
       {offlinePanel}
       <fieldset className="mt-8 border-t border-slate-100 pt-6">

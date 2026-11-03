@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sync experience checks</title>
+<body class="bg-slate-50"><pre class="whitespace-pre-wrap p-4 text-sm" id="result">Running…</pre><div id="preview"></div>
+<script type="module">
+import { act, createElement as h, useEffect, useState, useSyncExternalStore } from 'react'
+import { createRoot } from 'react-dom/client'
+import { LocalFirstSync } from '../src/app/local-first-sync'
+import { BrowserSyncState } from '../src/storage/browser-sync-state'
+import { createEmptyDataDocument } from '../src/domain/data-document'
+import { LearningData } from '../src/domain/learning-data'
+import { Preferences } from '../src/domain/preferences'
+import { InterfaceLanguageProvider } from '../src/i18n/interface-language-context'
+import { AppPopupProvider, useAppPopup } from '../src/components/app-popup'
+import { PopupMenuProvider } from '../src/components/popup-menu'
+import { AppShell } from '../src/app/app-shell'
+import { GoogleSyncPanel, GoogleSyncDialog, GoogleSyncIndicator, useGoogleSyncReminder } from '../src/components/google-sync'
+import { DateTimeSettings } from '../src/components/date-time-settings'
+import { useColourScheme } from '../src/components/appearance-settings'
+import { IndexedDbDataDocumentStore } from '../src/storage/indexed-db-data-document-store'
+import '../src/styles.css'
+globalThis.IS_REACT_ACT_ENVIRONMENT=true
+const noop=()=>{}, now='2026-10-30T12:51:01.000Z', values=new Map()
+const storage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value),removeItem:key=>values.delete(key)}
+const metadata=new BrowserSyncState('experience-fixture',storage)
+const make=threshold=>({...createEmptyDataDocument('experience-ui',now),learningData:LearningData.createEmpty().withPreferences(Preferences.createEmpty().withLearningScoreThreshold(threshold)).toData()})
+let local=make(5), remote={document:make(6),revision:'initial',id:'fixture'}, writes=0, setActive, ask, setLanguage
+const sync=new LocalFirstSync({load:async()=>local,save:async value=>{local=value}},metadata)
+const cloud={read:async()=>structuredClone(remote),write:async document=>{writes++;remote={document,revision:String(writes),id:'fixture'};return remote}}
+const access={prepare:async()=>{},authorize:async()=>false,disconnect:noop}
+function Screen(){
+  const state=useSyncExternalStore(sync.subscribe,sync.snapshot), popup=useAppPopup()
+  const [active,changeActive]=useState(false), [preferences,changePreferences]=useState(Preferences.createEmpty()), [dark,changeDark]=useState(false), [playful,changePlayful]=useState(false)
+  setActive=changeActive;ask=popup.confirmAction
+  useColourScheme(dark?'dark':'light')
+  useEffect(()=>{document.documentElement.dataset.visualStyle=playful?'playful':'study'},[playful])
+  const open=useGoogleSyncReminder(state,sync,!active)
+  return h(InterfaceLanguageProvider,{interfaceLanguage:preferences.interfaceLanguage,preferences,setInterfaceLanguage:language=>changePreferences(preferences.withInterfaceLanguage(language))},
+    h('div',{inert:open},h(AppShell,{dailyStreakHistory:LearningData.createEmpty().dailyStreakHistory,hasActiveSession:active,isActiveSessionView:active,hasVocabularyCreateButton:false,onContinueSession:()=>changeActive(true),onOpenProgression:noop,onOpenSessionSetup:noop,onOpenSettings:()=>document.getElementById('google-sync')?.scrollIntoView(),onOpenVocabulary:noop,onOpenSessions:noop,onOpenCategories:noop,syncIndicator:h(GoogleSyncIndicator,{state,onOpenSettings:()=>document.getElementById('google-sync')?.scrollIntoView()})},
+      h('section',{className:'rounded-2xl border border-slate-200 bg-white p-6'},
+        h('h2',{className:'text-2xl font-bold text-slate-950'},active?'Active session preview':'Settings'),
+        h('div',{className:'mt-4 flex flex-wrap gap-3'},
+          h('button',{className:'rounded-lg border border-slate-300 px-3 py-2 text-slate-950',onClick:()=>changeDark(!dark)},'Toggle dark'),
+          h('button',{className:'rounded-lg border border-slate-300 px-3 py-2 text-slate-950',onClick:()=>changePlayful(!playful)},'Toggle style'),
+          h('button',{className:'rounded-lg border border-slate-300 px-3 py-2 text-slate-950',onClick:()=>changeActive(!active)},active?'End preview session':'Start preview session'),
+          h('button',{className:'rounded-lg border border-slate-300 px-3 py-2 text-slate-950',onClick:async()=>{await sync.save(make(7));remote={document:make(8),revision:crypto.randomUUID(),id:'fixture'};await sync.check();metadata.postpone();sync.refreshPostponement()}},'Simulate conflict'),
+          h('button',{className:'rounded-lg border border-slate-300 px-3 py-2 text-slate-950',onClick:()=>{metadata.postpone(Date.now()-1);sync.refreshPostponement()}},'Expire reminder'),
+          h('select',{'aria-label':'Preview language',className:'rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-950',value:preferences.interfaceLanguage,onChange:event=>changePreferences(preferences.withInterfaceLanguage(event.target.value))},['en','de','ru'].map(value=>h('option',{key:value,value},value)))
+        ),
+        active?null:h(DateTimeSettings,{preferences,onChange:changePreferences}),
+        active?null:h(GoogleSyncPanel,{state,sync,access,configured:true,allowReplacement:async()=>true,onClearBoth:()=>sync.clearBoth(createEmptyDataDocument('experience-ui',now))})
+      )
+    )),open?h(GoogleSyncDialog,{state,sync,allowReplacement:async()=>true}):null)
+}
+const assert=(value,message)=>{if(!value)throw Error(message)}
+const dialog=()=>[...document.querySelectorAll('[role=dialog]')].find(element=>!element.closest('[inert]'))
+const click=async(text,scope=document)=>{const button=[...scope.querySelectorAll('button')].find(element=>element.textContent===text);assert(button,`Missing ${text}`);await act(()=>{button.focus();button.click()})}
+const settle=()=>act(async()=>{await new Promise(resolve=>setTimeout(resolve,25))})
+try{
+  const dbName=`learn-german-sync-fixture-${crypto.randomUUID()}`, dbA=new IndexedDbDataDocumentStore(dbName), dbB=new IndexedDbDataDocumentStore(dbName)
+  await dbA.save(make(5));await dbB.save(make(6))
+  assert(!await dbA.saveIfUnchanged(make(5),make(7)),'IndexedDB rejects an obsolete replacement atomically')
+  assert((await dbA.load()).learningData.preferences.learningScoreThreshold===6,'Other-tab progress remains in IndexedDB')
+  assert(await dbA.saveIfUnchanged(make(6),make(7)),'Matching IndexedDB copies can be replaced')
+  await new Promise((resolve,reject)=>{const request=indexedDB.deleteDatabase(dbName);request.onsuccess=resolve;request.onerror=()=>reject(request.error)})
+  await sync.load();await sync.connect(cloud)
+  await act(()=>createRoot(document.getElementById('preview')).render(h(AppPopupProvider,null,h(PopupMenuProvider,null,h(Screen)))));await settle()
+  assert(dialog()?.textContent.includes('Choose which copy to keep'),'Mandatory copy dialog opens')
+  assert(document.activeElement?.id==='sync-postpone','Initial focus is on postponement, not a destructive action')
+  await act(()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})))
+  assert(dialog(),'Escape cannot bypass the choice')
+  await act(()=>dialog().parentElement.click());assert(dialog(),'Backdrop cannot bypass the choice')
+  await click('Postpone',dialog());assert(!dialog(),'Postpone closes the dialog')
+  assert(document.getElementById('google-sync').textContent.includes('Reminder postponed'),'Settings warning remains')
+  await act(()=>document.querySelector('button[aria-label^="Current streak"]').click())
+  await act(()=>{metadata.postpone(Date.now()-1);sync.refreshPostponement()});await settle()
+  assert(dialog()?.textContent.includes('Streak history'),'Reminder waits for the legacy streak dialog too')
+  await click('Close',dialog());await settle();assert(dialog()?.textContent.includes('Choose which copy'),'Reminder opens after streak history closes')
+  await click('Postpone',dialog())
+  await act(()=>setActive(true));await act(()=>{metadata.postpone(Date.now()-1);sync.refreshPostponement()});await settle()
+  assert(!dialog(),'No reminder on the active-session screen')
+  await act(()=>setActive(false));await settle();assert(dialog(),'Expired reminder opens after leaving the session')
+  await click('Postpone',dialog())
+  let answered;await act(()=>{answered=ask({title:'Other dialog',description:'Finish this first.',actionLabel:'OK',cancelLabel:'Cancel'});metadata.postpone(Date.now()-1);sync.refreshPostponement()});await settle()
+  assert(dialog()?.textContent.includes('Other dialog'),'Reminder waits for an existing dialog')
+  await click('Cancel',dialog());await answered;await settle();assert(dialog()?.textContent.includes('Choose which copy'),'Reminder opens after the other dialog')
+  await click('Keep local → Google',dialog());assert(dialog()?.textContent.includes('Replace the Google copy'),'Replacement uses the app confirmation')
+  await click('Cancel',dialog());await settle();assert(writes===0&&dialog(),'Cancel returns to the mandatory dialog')
+  await click('Keep local → Google',dialog());remote={document:make(9),revision:'changed-confirmation',id:'fixture'}
+  await click('Keep local → Google',dialog());await settle()
+  assert(writes===0&&dialog()?.textContent.includes('copies changed'),'Stale confirmation returns to a refreshed choice')
+  await click('Load from Google',dialog());await click('Load from Google',dialog());await settle()
+  assert(!dialog()&&local.learningData.preferences.learningScoreThreshold===9,'Fresh confirmation resolves the conflict')
+  document.getElementById('result').textContent='PASS: mandatory dialog, safe focus, Escape/backdrop, postponed warning, active-session exemption, reminder expiry, modal priority, nested cancellation and stale confirmations. All Learning data is in memory; Google is not contacted.'
+}catch(error){document.getElementById('result').textContent=`FAIL: ${error.stack}`}
+</script></body></html>

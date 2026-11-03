@@ -29,7 +29,7 @@ export function SessionsView({ learningData, locationSearch, onNavigate, onOpenD
   const { t } = useInterfaceLanguage()
   const routeState = useMemo(() => sessionResultStateFromSearch(locationSearch), [locationSearch])
   const dateRange = `${routeState.from}/${routeState.to}`
-  const sessions = filterAndSortSessions(allSessionData(learningData), routeState)
+  const sessions = filterAndSortSessions(allSessionData(learningData), routeState, learningData.preferences.dateTime.timeZone)
   const pageCount = Math.max(1, Math.ceil(sessions.length / resultPageSize))
   const currentPage = Math.min(routeState.page, pageCount)
   const canonicalSearch = sessionSearchFromResultState({ ...routeState, page: currentPage })

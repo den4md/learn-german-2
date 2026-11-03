@@ -1,13 +1,13 @@
 {
   "name": "learn-german-2",
   "private": true,
-  "version": "0.1.36",
+  "version": "0.1.37",
   "type": "module",
   "packageManager": "pnpm@12.15.0",
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "pnpm lint && tsc -b && vite build",
-    "check:google-sync": "node worker/verify.mjs && node --input-type=module -e \"import { createServer } from 'vite'; const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' }); try { await server.ssrLoadModule('/scripts/verify-google-sync.ts'); await server.ssrLoadModule('/scripts/verify-google-token-broker.ts'); } finally { await server.close(); }\"",
+    "check:google-sync": "node worker/verify.mjs && node --input-type=module -e \"import { createServer } from 'vite'; const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' }); try { await server.ssrLoadModule('/scripts/verify-google-sync.ts'); await server.ssrLoadModule('/scripts/verify-google-token-broker.ts'); await server.ssrLoadModule('/scripts/verify-sync-experience.tsx'); } finally { await server.close(); }\"",
     "lint": "oxlint src",
     "preview": "vite preview"
   },

@@ -9,7 +9,7 @@ import { DefaultVocabularySet, resolveVocabularyItems } from '../domain/vocabula
 import { useDefaultVocabularySet } from '../default-vocabulary-set/use-default-vocabulary-set'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
 import { VocabularyItemRow } from '../components/vocabulary-item-row'
-import { SessionRow, formatDateTime, sessionStatusMessageKeys, sessionTypeMessageKeys } from '../components/session-row'
+import { SessionRow, sessionStatusMessageKeys, sessionTypeMessageKeys } from '../components/session-row'
 import { allSessionData, emptySessionResultState, filterAndSortSessions } from './session-results'
 import type { MessageKey } from '../i18n/messages'
 
@@ -139,7 +139,7 @@ interface SessionDetailsViewProps {
 }
 
 export function SessionDetailsView({ sessionId, learningData, onBack, backMessageKey = 'backToProgression', onChangeFavouriteStatus, onChangeWordState, onEditVocabularyItem }: SessionDetailsViewProps) {
-  const { interfaceLanguage, t } = useInterfaceLanguage()
+  const { formatDateTime, t } = useInterfaceLanguage()
   const session = learningData.sessions.find((candidate) => candidate.id === sessionId)
   const sessionData = session?.toData()
   const vocabularyItemIds = sessionData?.entries.map((entry) => entry.vocabularyItemId) ?? []
@@ -172,14 +172,14 @@ export function SessionDetailsView({ sessionId, learningData, onBack, backMessag
           <div>
             <p className="text-sm font-semibold text-blue-700">{t(sessionTypeMessageKeys[sessionData.type])}</p>
             <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-950">{t('sessionDetails')}</h2>
-            <p className="mt-3 text-slate-600">{formatDateTime(sessionData.startedAt, interfaceLanguage)}</p>
+            <p className="mt-3 text-slate-600">{formatDateTime(sessionData.startedAt)}</p>
           </div>
           <button className="rounded-xl border border-slate-300 px-4 py-2.5 font-semibold text-slate-700 active:translate-y-px focus:outline-none focus:ring-4 focus:ring-blue-100" type="button" onClick={onBack}>{t(backMessageKey)}</button>
         </div>
         <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-3">
           <SessionMetadata label={t('completedEntries')} value={String(sessionData.entries.filter((entry) => entry.selfAssessment !== undefined || entry.manualWordState !== undefined).length)} />
           <SessionMetadata label={t('sessionStatus')} value={t(sessionStatusMessageKeys[sessionData.endReason ?? sessionEndReasons.userEnded])} />
-          <SessionMetadata label={t('sessionEndedAt')} value={sessionData.endedAt === undefined ? t('notAvailable') : formatDateTime(sessionData.endedAt, interfaceLanguage)} />
+          <SessionMetadata label={t('sessionEndedAt')} value={sessionData.endedAt === undefined ? t('notAvailable') : formatDateTime(sessionData.endedAt)} />
         </dl>
       </section>
 

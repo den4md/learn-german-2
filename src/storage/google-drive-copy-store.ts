@@ -41,7 +41,7 @@ export class GoogleDriveCopyStore implements CloudCopyStore {
     const content = await this.send(`${api}/${encodeURIComponent(this.fileId)}?alt=media`)
     let document: DataDocument
     try { document = parseCloudDataDocument(await content.json()) } catch { throw new CloudSyncError('document') }
-    return { document, revision: `${this.fileId}:${JSON.stringify(document)}` }
+    return { document, revision: `${this.fileId}:${JSON.stringify(document)}`, id: this.fileId }
   }
 
   async write(document: DataDocument): Promise<CloudCopy> {
@@ -56,7 +56,7 @@ export class GoogleDriveCopyStore implements CloudCopyStore {
       this.fileId = (await response.json() as { id: string }).id
       if (!this.fileId) throw new CloudSyncError('document')
     }
-    return { document, revision: `${this.fileId}:${json}` }
+    return { document, revision: `${this.fileId}:${json}`, id: this.fileId }
   }
 
   disconnect(): void { this.abort.abort() }

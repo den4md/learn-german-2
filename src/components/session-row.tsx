@@ -1,9 +1,10 @@
 import { recallSelfAssessments, sessionEndReasons, sessionTypes, wordStates } from '../domain/constants'
 import type { SessionData } from '../domain/session'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
+import { sameDisplayDate } from '../domain/date-time-format'
 
 export function SessionRow({ onOpenDetails, onContinue, session }: { onOpenDetails(sessionId: string): void; onContinue(): void; session: SessionData }) {
-  const { interfaceLanguage, t } = useInterfaceLanguage()
+  const { dateTime, formatDateTime, formatTime, t } = useInterfaceLanguage()
   const isActive = session.endedAt === undefined
   const isUnlimited = session.settings.itemLimit === undefined
   const completedEntries = session.entries.filter((entry) => entry.selfAssessment !== undefined || entry.manualWordState !== undefined)
@@ -27,7 +28,7 @@ export function SessionRow({ onOpenDetails, onContinue, session }: { onOpenDetai
           <p className="min-w-0 font-semibold text-slate-950">{t(sessionTypeMessageKeys[session.type])}</p>
           <button className={`shrink-0 rounded-lg px-3 py-2 text-sm font-semibold active:translate-y-px focus:outline-none focus:ring-4 ${isActive ? 'bg-blue-700 text-white focus:ring-blue-200' : 'border border-slate-300 text-slate-700 focus:ring-blue-100'}`} type="button" onClick={() => isActive ? onContinue() : onOpenDetails(session.id)}>{t(isActive ? 'continue' : 'details')}</button>
         </div>
-        <p className="mt-1 text-sm text-slate-600">{formatSessionDateTime(session, interfaceLanguage)}</p>
+        <p className="mt-1 text-sm text-slate-600">{formatDateTime(session.startedAt)}{session.endedAt ? ` → ${sameDisplayDate(session.startedAt, session.endedAt, dateTime) ? formatTime(session.endedAt) : formatDateTime(session.endedAt)}` : ''}</p>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
           <span className={isActive ? 'font-semibold text-blue-700' : undefined}>{t(isActive ? 'sessionActiveStatus' : sessionStatusMessageKeys[session.endReason ?? sessionEndReasons.userEnded])}</span>
           <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs">{t(isUnlimited ? 'unlimited' : 'limited')}</span>
@@ -71,21 +72,4 @@ function getKnowledgeCheckCounts(entries: SessionData['entries']): Record<'learn
     },
     { learning: 0, known: 0, excluded: 0 },
   )
-}
-
-export function formatDateTime(timestamp: string, interfaceLanguage: string): string {
-  return new Intl.DateTimeFormat(interfaceLanguage, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(timestamp))
-}
-
-function formatSessionDateTime(session: SessionData, interfaceLanguage: string): string {
-  const startedAt = formatDateTime(session.startedAt, interfaceLanguage)
-  if (session.endedAt === undefined) return startedAt
-
-  const start = new Date(session.startedAt)
-  const end = new Date(session.endedAt)
-  const sameDate = start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth() && start.getDate() === end.getDate()
-  const endOptions: Intl.DateTimeFormatOptions = sameDate
-    ? { timeStyle: 'short' }
-    : { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', ...(start.getFullYear() !== end.getFullYear() ? { year: 'numeric' } : {}) }
-  return `${startedAt} → ${new Intl.DateTimeFormat(interfaceLanguage, endOptions).format(end)}`
 }

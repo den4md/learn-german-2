@@ -2,6 +2,8 @@ import { sessionEndReasons, sessionTypes } from '../domain/constants'
 import type { SessionEndReason, SessionType } from '../domain/constants'
 import type { LearningData } from '../domain/learning-data'
 import type { SessionData } from '../domain/session'
+import { formatDate } from '../domain/date-time-format'
+import { defaultDateTimePreferences } from '../domain/preferences'
 
 export type SessionStatus = 'active' | SessionEndReason
 export const sessionStatuses: SessionStatus[] = ['active', ...Object.values(sessionEndReasons)]
@@ -58,15 +60,14 @@ export function allSessionData(learningData: LearningData): SessionData[] {
   return [...learningData.sessions.map((session) => session.toData()), ...(activeSession === undefined ? [] : [activeSession.toData()])]
 }
 
-export function filterAndSortSessions(sessions: SessionData[], state: SessionResultState): SessionData[] {
+export function filterAndSortSessions(sessions: SessionData[], state: SessionResultState, timeZone = 'auto'): SessionData[] {
   return sessions.filter((session) => {
     const status = session.endedAt === undefined ? 'active' : session.endReason ?? sessionEndReasons.userEnded
     if (state.types.length > 0 && !state.types.includes(session.type)) return false
     if (state.statuses.length > 0 && !state.statuses.includes(status)) return false
     if (state.sizes.length > 0 && !state.sizes.includes(session.settings.itemLimit === undefined ? 'unlimited' : 'limited')) return false
     if (state.from || state.to) {
-      const startedAt = new Date(session.startedAt)
-      const localDate = `${String(startedAt.getFullYear()).padStart(4, '0')}-${String(startedAt.getMonth() + 1).padStart(2, '0')}-${String(startedAt.getDate()).padStart(2, '0')}`
+      const localDate = formatDate(session.startedAt, { ...defaultDateTimePreferences, dateFormat: 'yyyy-MM-dd', timeZone }, 'en')
       if (state.from && localDate < state.from) return false
       if (state.to && localDate > state.to) return false
     }
