@@ -417,6 +417,9 @@ function applyAutomaticStateTransition(
   }
 
   if (sessionType === sessionTypes.knowledgeCheck) {
+    if (selfAssessment === recallSelfAssessments.correct) {
+      return { wordState: wordStates.learning, learningScore: 1, successfulExercises: successfulExercise ? [exercise] : [] }
+    }
     if (selfAssessment === wordStates.learning) {
       return { wordState: wordStates.learning, learningScore: data.learningScore + 1, successfulExercises: [] }
     }

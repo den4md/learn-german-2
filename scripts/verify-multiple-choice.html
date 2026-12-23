@@ -44,8 +44,7 @@ try {
  await click('Next');assert(next===1,'Next is explicit')
  await mount(Harness);assert(!container.textContent.includes('Your choice')&&container.querySelectorAll('button[aria-pressed=true]').length===1,'Checked choice survives remount')
  data=initial('knowledge-check');await mount(Harness,{type:'knowledge-check'});await click("Don't know")
- assert(data.activeSession.entries[0].selfAssessment===undefined&&data.vocabularyLearningRecords[0].learningStatistics.incorrectAssessments===0,'Knowledge-check reveal remains unassessed')
- await click("I don't know it");assert(data.activeSession.entries[0].selfAssessment==='new','Knowledge-check requires classification')
+ assert(data.activeSession.entries[0].selfAssessment==='incorrect'&&!container.textContent.includes('Self-assessment'),'New choice automatically assessed')
  data=initial('learning',[item]);await mount(Harness);assert(!container.querySelector('button span[lang]'),'Unavailable question hides its only answer')
  await click('Reveal answer');assert(data.vocabularyLearningRecords[0].learningStatistics.incorrectAssessments===0,'Fallback reveal has no penalty');await click('Correct')
  data=initial();await mount(Harness,{disabled:true});const before=submissions;await choose(data.activeSession.toData().entries[0].multipleChoice.options[0]);assert(submissions===before,'Disabled card blocks choices')
@@ -82,7 +81,7 @@ try {
  document.getElementById('appearance').hidden=false
  document.getElementById('style').onchange=event=>document.documentElement.dataset.visualStyle=event.target.value
  document.getElementById('scheme').onchange=event=>document.documentElement.dataset.colourScheme=event.target.value
- result.textContent='PASS: choices, correction/lock, reload, explicit New classification, safe fallback, disabled input, real App setup/start/persistence/history. Only in-memory data was used. Interactive preview below.'
+ result.textContent='PASS: choices, correction/lock, reload, automatic New assessment, safe fallback, disabled input, real App setup/start/persistence/history. Only in-memory data was used. Interactive preview below.'
 } catch(error) { result.textContent='FAIL: '+error.stack;await act(()=>root.render(null));throw error }
 finally { store.load=originalLoad;store.save = originalSave; store.saveIfUnchanged = originalConditionalSave;history.replaceState({},'',originalUrl) }
 </script></body></html>

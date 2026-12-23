@@ -80,11 +80,8 @@ for (const type of ['knowledge-check', 'learning', 'repetition', 'balanced-daily
   data = start(type).showActiveSessionEntry(0, now).prepareActiveMultipleChoice(0, item, pool)
   data = data.submitActiveMultipleChoice(0, undefined, now)
   assert.throws(() => data.assessActiveSessionEntry(0, type === 'knowledge-check' ? 'known' : 'correct', now), /skipped/)
-  assert.equal(record(data).learningStatistics.incorrectAssessments, type === 'knowledge-check' ? 0 : 1)
-  if (type === 'knowledge-check') {
-    assert.equal(data.activeSession!.isComplete, false)
-    data = data.assessActiveSessionEntry(0, 'learning', now)
-  }
+  assert.equal(record(data).learningStatistics.incorrectAssessments, 1)
+  assert.equal(data.activeSession!.entryAt(0).selfAssessment, 'incorrect')
   assert.equal(record(data.endActiveSession(now)).wordState, 'learning')
 }
 data = start().showActiveSessionEntry(0, now).prepareActiveMultipleChoice(0, item, [item, synonym])

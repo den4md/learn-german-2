@@ -61,11 +61,12 @@ export const sessionStatusMessageKeys = {
 function getKnowledgeCheckCounts(entries: SessionData['entries']): Record<'learning' | 'known' | 'excluded', number> {
   return entries.reduce(
     (counts, entry) => {
-      if (entry.manualWordState === wordStates.learning || entry.selfAssessment === wordStates.learning || entry.selfAssessment === wordStates.new) {
+      const state = entry.manualWordState ?? entry.selfAssessment
+      if (state === wordStates.learning || (!entry.manualWordState && (state === wordStates.new || state === recallSelfAssessments.correct || state === recallSelfAssessments.incorrect))) {
         counts.learning += 1
-      } else if (entry.manualWordState === wordStates.known || entry.selfAssessment === wordStates.known) {
+      } else if (state === wordStates.known) {
         counts.known += 1
-      } else if (entry.manualWordState === wordStates.excluded || entry.selfAssessment === wordStates.excluded) {
+      } else if (state === wordStates.excluded) {
         counts.excluded += 1
       }
       return counts

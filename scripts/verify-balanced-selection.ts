@@ -44,7 +44,7 @@ assert.equal(selectSessionVocabularyItemIds(data, DefaultVocabularySet.fromItems
 data = data.startSession(Session.start(sessionId('balanced'), sessionTypes.balancedDaily, settings, [vocabularyItemId(-1), vocabularyItemId(-2), vocabularyItemId(-3)], now))
 for (let index = 0; index < 3; index++) {
   data = data.showActiveSessionEntry(index, now).submitActiveTypedAnswer(index, index === 2 ? 'wrong' : 'das Haus', data.userAddedVocabularyItems[index]!.toData(), now)
-  if (index === 0) { assert.equal(data.activeSession!.entryAt(0).isCompleted, false); data = data.assessActiveSessionEntry(0, wordStates.learning, now) }
+  if (index === 0) assert.equal(data.activeSession!.entryAt(0).selfAssessment, 'correct')
 }
 assert.equal(data.vocabularyLearningRecords.find(record => record.vocabularyItemId === -2)!.learningScore, 3)
 data = LearningData.fromData(JSON.parse(JSON.stringify(data.toData())))

@@ -49,10 +49,11 @@ for(let index=0;index<10;index++){
  await wait(()=>data.activeSession.entries[index].shownAt!==undefined&&container.querySelector('article input'))
  const entry=data.activeSession.toData().entries[index], item=data.userAddedVocabularyItems.find(word=>word.id===entry.vocabularyItemId)
  await fill(getGermanHeadword(item.toData()));await click('Check answer');assert(container.textContent.includes('Correct'),'Correct check feedback')
- if(entry.baseline.wordState==='new'){assert(!data.activeSession.entryAt(index).isCompleted,'New word still needs classification');await click('I recognise it, but want to learn it',container.querySelector('article'))}else{await click('Next',container.querySelector('article'))}
+ if(entry.baseline.wordState==='new')assert(data.activeSession.entryAt(index).isCompleted&&container.textContent.includes('Mark as known'),'Automatic New assessment')
+ await click('Next',container.querySelector('article'))
 }
 await wait(()=>container.textContent.includes('Finish Session'));await click('Finish Session');await wait(()=>!data.activeSession)
 assert(data.sessions[0].type==='balanced-daily'&&container.textContent.includes('Classified'),'Mixed history summary')
-document.getElementById('result').textContent='PASS: Daily mix setup, source filter, exact 20/60/20 selection, typed answers, IME guard, New classification versus recall, explicit Next, finishing and mixed history. No browser Learning data changed.'
+document.getElementById('result').textContent='PASS: Daily mix setup, source filter, exact 20/60/20 selection, typed answers, IME guard, automatic New assessment, explicit Next, finishing and mixed history. No browser Learning data changed.'
 }catch(error){document.getElementById('result').textContent=`FAIL: ${error.stack}`}
 </script></body></html>

@@ -8,7 +8,7 @@ import type { SelfAssessment, SessionData, SessionEntryTransitionData } from './
 import { VocabularyItem, VocabularyLearningRecord } from './vocabulary'
 import type { LearningStatisticsData, VocabularyItemData, VocabularyItemTextData, VocabularyLearningRecordData, WordState } from './vocabulary'
 import type { VocabularyItemId } from './identifiers'
-import { recallSelfAssessments, sessionTypes } from './constants'
+import { recallSelfAssessments } from './constants'
 import { checkTypedGermanAnswer, checkTypedRussianAnswer } from './typed-answer'
 import { completedExercise, exercisePass } from './exercise-coverage'
 import { getGermanHeadword } from './vocabulary'
@@ -283,7 +283,7 @@ export class LearningData {
       ? checkTypedRussianAnswer(input, item.translations, checkedAt, reveal)
       : checkTypedGermanAnswer(input, getGermanHeadword(item), checkedAt, reveal)
     const next = new LearningData({ ...this.data, activeSession: session.recordTypedAnswer(entryIndex, answer).toData() })
-    return sessionAssessmentType(session.type, session.entryAt(entryIndex).baseline?.wordState) === sessionTypes.knowledgeCheck ? next : next.assessActiveSessionEntry(entryIndex, answer.verdict === 'correct' ? recallSelfAssessments.correct : recallSelfAssessments.incorrect, checkedAt)
+    return next.assessActiveSessionEntry(entryIndex, answer.verdict === 'correct' ? recallSelfAssessments.correct : recallSelfAssessments.incorrect, checkedAt)
   }
 
   prepareActiveMultipleChoice(entryIndex: number, item: VocabularyItemData, pool: readonly VocabularyItemData[]): LearningData {
@@ -301,7 +301,7 @@ export class LearningData {
     const next = new LearningData({ ...this.data, activeSession: answered.toData() })
     const question = answered.entryAt(entryIndex).toData().multipleChoice!
     // Insufficient distractors fall back to explicit self-assessment, without a penalty.
-    if (question.options.length < 2 || sessionAssessmentType(session.type, session.entryAt(entryIndex).baseline?.wordState) === sessionTypes.knowledgeCheck) return next
+    if (question.options.length < 2) return next
     return next.assessActiveSessionEntry(entryIndex, question.verdict === 'correct' ? recallSelfAssessments.correct : recallSelfAssessments.incorrect, checkedAt)
   }
 
@@ -330,7 +330,7 @@ export class LearningData {
     const entry = activeSession.entryAt(entryIndex)
     const currentRecord = this.findVocabularyLearningRecord(entry.vocabularyItemId) ?? VocabularyLearningRecord.createNew(entry.vocabularyItemId)
     const nextActiveSession = activeSession.manuallySetEntryWordState(entryIndex, wordState, assessedAt)
-    const afterRecord = currentRecord.withSessionAssessmentStatistics(undefined, entry.selfAssessment, assessedAt)
+    const afterRecord = currentRecord.withSessionAssessmentStatistics(nextActiveSession.entryAt(entryIndex).selfAssessment, entry.selfAssessment, assessedAt)
     const learningData = new LearningData({
       ...this.data,
       activeSession: nextActiveSession.toData(),

@@ -233,6 +233,11 @@ export class SessionEntry {
   }
 
   withManualWordState(wordState: WordState, selfAssessedAt: string): SessionEntry {
+    // Marking a newly checked word as known changes its destination, not the recorded recall.
+    if (this.data.baseline?.wordState === wordStates.new && this.data.selfAssessment !== undefined &&
+      isRecallSelfAssessment(this.data.selfAssessment) && (this.data.typedAnswer || this.data.multipleChoice)) {
+      return SessionEntry.fromData({ ...this.data, manualWordState: wordState })
+    }
     return SessionEntry.fromData({ ...this.data, selfAssessment: undefined, manualWordState: wordState, selfAssessedAt })
   }
 
@@ -450,7 +455,9 @@ export class Session {
     const { typedAnswer, multipleChoice } = entry.toData()
     const skipped = typedAnswer?.verdict === 'revealed' || (multipleChoice?.verdict === 'revealed' && multipleChoice.options.length >= 2)
     if (skipped && (selfAssessment === recallSelfAssessments.correct || selfAssessment === wordStates.known)) throw new Error('A skipped answer cannot be counted as correct.')
-    assertSelfAssessmentMatchesSessionType(sessionAssessmentType(this.data.type, entry.baseline?.wordState), selfAssessment)
+    const autoChecked = typedAnswer !== undefined || (multipleChoice?.verdict !== undefined && multipleChoice.options.length >= 2)
+    const assessmentType = sessionAssessmentType(this.data.type, entry.baseline?.wordState)
+    assertSelfAssessmentMatchesSessionType(autoChecked ? sessionTypes.learning : assessmentType, selfAssessment)
     const entries = this.data.entries.map((candidate, entryIndex) =>
       entryIndex === index ? entry.withSelfAssessment(selfAssessment, assessedAt).toData() : candidate,
     )

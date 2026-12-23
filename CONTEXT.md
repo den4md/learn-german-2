@@ -135,7 +135,7 @@ The part of a Vocabulary learning record that says where the item is in the user
 _Avoid_: initial learning state, first answer
 
 **New**:
-A Word state for a Vocabulary item that the user has not classified yet. New items are eligible for a Knowledge-check session.
+A Word state for a Vocabulary item that the user has not classified yet. New items are eligible for a New words session.
 _Avoid_: unlearned, untouched
 
 **Learning**:
@@ -157,7 +157,7 @@ How a Session presents an item: Flashcards, typing an answer, or choosing a tran
 _Avoid_: Session type, learning state
 
 **Multiple-choice question**:
-A German or Russian prompt with one recorded correct translation and distinct alternatives. The requested option count is two to ten, default four. Known shared translations and identical headwords are excluded from alternatives, favouring related categories, word types and spelling. The prompt, options and their order remain fixed after first display. A smaller safe pool reduces the count; fewer than two options requires explicit self-assessment after reveal, without an automatic penalty. Checked choices and corrections replace previous statistics; Knowledge-check items still require explicit classification. Learning score and Word state change at Session end.
+A German or Russian prompt with one recorded correct translation and distinct alternatives. The requested option count is two to ten, default four. Known shared translations and identical headwords are excluded from alternatives, favouring related categories, word types and spelling. The prompt, options and their order remain fixed after first display. A smaller safe pool reduces the count; fewer than two options requires explicit self-assessment after reveal, without an automatic penalty. Checked choices and corrections replace previous statistics; New words receive an automatic assessment when a choice is available. Learning score and Word state change at Session end.
 _Avoid_: Session type, independent mastery evidence
 
 **Typed answer**:
@@ -174,11 +174,11 @@ _Avoid_: Session, review interval
 
 
 **Self-assessment**:
-The user's judgement after revealing a vocabulary item's other card side. In a Knowledge-check session, the user may say that they know the item, recognise it but want to learn it, do not know it, or exclude it. In Learning and Repetition sessions, they assess recall as correct or incorrect. A manual Word-state change is also a completed self-assessment, but does not record a correct or incorrect assessment.
+The user's judgement after revealing a vocabulary item's other card side. On a New word flashcard, the user may say that they know the item, recognise it but want to learn it, do not know it, or exclude it. In Learning and Repetition sessions, they assess recall as correct or incorrect. A manual Word-state change is also a completed self-assessment, but does not record a correct or incorrect assessment.
 _Avoid_: automatic answer check, grade
 
 **Learning score**:
-The count in a Vocabulary learning record of consecutive correct recall judgements for a Learning item. Choosing "I recognise it, but want to learn it" in a Knowledge-check session starts or increases the score. A manual move to Learning or Known preserves the score, a move to New resets it to zero, and excluding an item preserves it.
+The count in a Vocabulary learning record of consecutive correct recall judgements for a Learning item. Choosing "I recognise it, but want to learn it" in a New words session starts or increases the score. A manual move to Learning or Known preserves the score, a move to New resets it to zero, and excluding an item preserves it.
 _Avoid_: total correct answers, mastery percentage
 
 **Automatic state transition**:
@@ -186,7 +186,7 @@ The app's rule for determining a Session outcome from a Self-assessment. A corre
 _Avoid_: suggestion, optional promotion
 
 **Learning-score threshold**:
-The saved Preference from one to twenty, defaulting to four, used at Session end to decide automatic Learning-to-Known promotion. Changing it alone preserves scores and Word states; Knowledge-check classifications and manual decisions remain explicit choices even when their scores reach the threshold.
+The saved Preference from one to twenty, defaulting to four, used at Session end to decide automatic Learning-to-Known promotion. Changing it alone preserves scores and Word states; New words classifications and manual decisions remain explicit choices even when their scores reach the threshold.
 _Avoid_: mastery score, Session threshold
 
 **Session outcome**:
@@ -253,8 +253,8 @@ _Avoid_: empty session
 A Session without an end timestamp, at most one per user, which resumes with its recorded entries, latest choices, and current candidate page when applicable. Answers, Learning statistics, and Daily streak effects are immediate, while Word state, Learning score and Exercise coverage change only when the Session ends and applies those choices; starting another Session requires ending this one first.
 _Avoid_: paused session
 
-**Knowledge-check session**:
-A Session that presents New Vocabulary items so the user can classify them.
+**New words session**:
+A Session for New items. In both New words and Daily mix, a checked typed answer or translation choice starts Learning at Session end. A correct assessment gives one point and the corresponding exercise pass. An error or skip gives zero. Mark as known overrides the transition. Flashcards and choices without distractors retain explicit classification.
 _Avoid_: quiz, test
 
 **Learning session**:

@@ -1,3 +1,4 @@
+import { CheckedAnswerActions } from './checked-answer-actions'
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { cardSides, recallSelfAssessments, sessionTypes, wordStates } from '../domain/constants'
@@ -19,11 +20,13 @@ interface MultipleChoiceCardProps {
   actionMenu: ReactNode
   onSubmit(index: number | undefined): void
   onAssess(assessment: SelfAssessment, advance?: boolean): void
+  threshold: number
+  onMarkKnown(): void
   onContinue(): void
   onChangeFavouriteStatus(): void
 }
 
-export function MultipleChoiceCard({ item, entry, sessionType, requestedCount, disabled, answerDetails, actionMenu, onSubmit, onAssess, onContinue, onChangeFavouriteStatus }: MultipleChoiceCardProps) {
+export function MultipleChoiceCard({ item, entry, sessionType, requestedCount, disabled, answerDetails, actionMenu, onSubmit, onAssess, onContinue, threshold, onMarkKnown, onChangeFavouriteStatus }: MultipleChoiceCardProps) {
   const { t } = useInterfaceLanguage()
   const { stop } = usePronunciation()
   const submitted = useRef(false)
@@ -34,9 +37,9 @@ export function MultipleChoiceCard({ item, entry, sessionType, requestedCount, d
   const knowledgeCheck = sessionType === sessionTypes.knowledgeCheck
   const unavailable = question !== undefined && question.options.length < 2
   const skipped = !unavailable && question?.verdict === 'revealed'
-  const explicitAssessment = knowledgeCheck || unavailable
+  const explicitAssessment = unavailable
   const completed = entry.selfAssessment !== undefined || entry.manualWordState !== undefined
-  const countedCorrect = entry.selfAssessment === recallSelfAssessments.correct || knowledgeCheck && question?.verdict === 'correct'
+  const countedCorrect = entry.selfAssessment === recallSelfAssessments.correct || entry.selfAssessment === undefined && !!entry.manualWordState && question?.verdict === 'correct'
   const secondary = 'rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-semibold text-slate-700 focus:outline-none focus:ring-4 focus:ring-blue-100 disabled:opacity-45'
   const stateLabels = { new: 'wordStateNew', learning: 'wordStateLearning', known: 'wordStateKnown', excluded: 'wordStateExcluded' } as const
 
@@ -79,10 +82,10 @@ export function MultipleChoiceCard({ item, entry, sessionType, requestedCount, d
       </fieldset>}
       {!checked ? <button className={secondary} disabled={disabled} onClick={() => choose(undefined)} ref={unavailable ? firstOption : undefined} type="button">{t(unavailable ? 'revealAnswer' : 'typingReveal')}</button> : <>
         <span className="sr-only" role="status">{t(question.verdict === 'revealed' ? 'typingRevealedUnassessed' : countedCorrect ? 'typingCorrect' : 'choiceIncorrect')} · {question.options[question.correctOptionIndex]}</span>
-        {entry.manualWordState ? <p className="font-semibold text-slate-700">{t('manualDecision')}: {t(stateLabels[entry.manualWordState])}</p> : null}
+        {entry.manualWordState && (!knowledgeCheck || unavailable) ? <p className="font-semibold text-slate-700">{t('manualDecision')}: {t(stateLabels[entry.manualWordState])}</p> : null}
         {unavailable && question.promptSide === cardSides.german ? <p className="text-xl font-semibold text-slate-950 wrap-anywhere" lang="ru">{question.options[question.correctOptionIndex]}</p> : null}
         <div className="border-t border-slate-100 pt-5">{answerDetails}</div>
-        <div className="flex flex-wrap gap-3">{!explicitAssessment || completed ? <button className="rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:opacity-45" disabled={disabled} onClick={onContinue} ref={nextAction} type="button">{t('nextCard')}</button> : null}{!explicitAssessment && !skipped ? <button className={secondary} disabled={disabled} onClick={() => onAssess(countedCorrect ? recallSelfAssessments.incorrect : recallSelfAssessments.correct, false)} type="button">{t(countedCorrect ? 'choiceCountIncorrect' : 'typingCountCorrect')}</button> : null}</div>
+        {!unavailable ? <CheckedAnswerActions entry={entry} isNew={knowledgeCheck} threshold={threshold} skipped={skipped} nextRef={nextAction} onContinue={onContinue} onAssess={onAssess} onMarkKnown={onMarkKnown} disabled={disabled} /> : completed ? <button className={secondary} disabled={disabled} onClick={onContinue} ref={nextAction} type="button">{t('nextCard')}</button> : null}
         {explicitAssessment ? <fieldset disabled={disabled}><legend className="mb-3 font-semibold text-slate-700">{t('selfAssessment')}</legend><div className="flex flex-wrap gap-3">{(knowledgeCheck ? [[wordStates.known, 'iKnowIt'], [wordStates.learning, 'iRecogniseItAndWantToLearn'], [wordStates.new, 'iDoNotKnowIt'], [wordStates.excluded, 'exclude']] : [[recallSelfAssessments.correct, 'correctAssessments'], [recallSelfAssessments.incorrect, 'incorrectAssessments']]).filter(([value]) => !skipped || value !== wordStates.known).map(([value, label], index) => <button aria-pressed={entry.selfAssessment === value} className={secondary} key={value} onClick={() => onAssess(value as SelfAssessment)} ref={!completed && index === 0 ? nextAction : undefined} type="button">{t(label as 'iKnowIt' | 'iRecogniseItAndWantToLearn' | 'iDoNotKnowIt' | 'exclude' | 'correctAssessments' | 'incorrectAssessments')}</button>)}</div></fieldset> : null}
       </>}
     </div>
