@@ -3,20 +3,30 @@ import { colourSchemes } from '../domain/preferences'
 import type { ColourScheme, Preferences } from '../domain/preferences'
 import { useInterfaceLanguage } from '../i18n/interface-language-context'
 
-export function useColourScheme(value: ColourScheme) {
+export function useColourScheme(value: ColourScheme, visualStyle?: Preferences['visualStyle']) {
   useLayoutEffect(() => {
     const root = document.documentElement
     const previous = root.dataset.colourScheme
+    const previousStyle = root.dataset.visualStyle
+    const theme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    const previousColour = theme?.content
+    if (visualStyle !== undefined) root.dataset.visualStyle = visualStyle
     const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const update = () => { root.dataset.colourScheme = value === 'system' ? (media.matches ? 'dark' : 'light') : value }
+    const update = () => {
+      root.dataset.colourScheme = value === 'system' ? (media.matches ? 'dark' : 'light') : value
+      if (theme) theme.content = getComputedStyle(document.body).backgroundColor
+    }
     update()
     media.addEventListener('change', update)
     return () => {
       media.removeEventListener('change', update)
+      if (theme && previousColour !== undefined) theme.content = previousColour
+      if (previousStyle === undefined) delete root.dataset.visualStyle
+      else root.dataset.visualStyle = previousStyle
       if (previous === undefined) delete root.dataset.colourScheme
       else root.dataset.colourScheme = previous
     }
-  }, [value])
+  }, [value, visualStyle])
 }
 
 export function AppearanceSettings({ preferences, onChange }: { preferences: Preferences; onChange(preferences: Preferences): void }) {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { documentId, vocabularyItemId } from '../domain/identifiers'
 import type { VocabularyItemId } from '../domain/identifiers'
 import { createEmptyDataDocument } from '../domain/data-document'
@@ -76,13 +76,7 @@ export function App() {
       window.location.reload()
     } })
   }, [syncState.localChangedElsewhere, showError, labels, navigation])
-  const visualStyle = learningData.preferences.visualStyle
-  useColourScheme(learningData.preferences.colourScheme)
-  useLayoutEffect(() => {
-    const previous = document.documentElement.dataset.visualStyle
-    document.documentElement.dataset.visualStyle = visualStyle
-    return () => { if (previous === undefined) delete document.documentElement.dataset.visualStyle; else document.documentElement.dataset.visualStyle = previous }
-  }, [visualStyle])
+  useColourScheme(learningData.preferences.colourScheme, learningData.preferences.visualStyle)
   const confirmDiscardChanges = useCallback((description: string) => confirmAction({
     title: labels.discardChangesTitle,
     description,
