@@ -13,8 +13,9 @@ See [Netzverb’s terms](https://www.netzverb.de/impressum.htm) and the
 ## Changes to the export
 
 - Stable numeric IDs link each word to its learning history.
-- The app groups words into 16 topics. Most assignments come from matching
+- The app groups words into 15 topics. Most assignments come from matching
   German and Russian keywords, so some words may appear under unexpected topics.
+  Words without a match are uncategorized.
 - The dictionary now treats 49 former adjective entries as numerals.
 - Selected entries include comparison forms and usage notes. The translation
   of *der Band* keeps the meaning “том” and drops “связка”.

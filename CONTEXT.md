@@ -13,7 +13,7 @@ The user's Preferences, Vocabulary learning records, User-added vocabulary items
 _Avoid_: account data
 
 **Preferences**:
-The user's saved choices outside an individual Session, including Visual style, Colour scheme, optional Achievements, Interface language, date and time formats, time zone, Learning-score threshold, Pronunciation speeds, and the Limited-session finishing delay of zero, two, five, or ten seconds, with five as the default. Automatic date/time choices follow each device; named months follow the Interface language, and Daily streak days follow the selected time zone.
+The user's saved choices outside an individual Session, including Visual style, Colour scheme, last used Session type and settings for each type, Interface language, date and time formats, time zone, Learning-score threshold, Pronunciation speeds, and the Limited-session finishing delay of zero, two, five, or ten seconds, with five as the default. Automatic date/time choices follow each device; named months follow the Interface language, and Daily streak days follow the selected time zone.
 _Avoid_: session settings, profile
 
 **Local copy**:
@@ -43,7 +43,7 @@ _Avoid_: sync merge, reconciliation
 ## Vocabulary
 
 **Category**:
-A flat topic shared by any number of Vocabulary items. Its German name is required; optional English and Russian names fall back to German in the Interface language. Built-in Category IDs are stable positive integers starting at one; user-created IDs are negative, decrease monotonically, and are never reused. Zero is not a Category ID. The built-in catalog covers sixteen broad topics, with base assignments supplemented by personal changes.
+A flat topic shared by any number of Vocabulary items. Its German name is required; optional English and Russian names fall back to German in the Interface language. Built-in Category IDs are stable positive integers with ID 1 retired; user-created IDs are negative, decrease monotonically, and are never reused. Zero is not a Category ID. The built-in catalog covers fifteen broad topics, with base assignments supplemented by personal changes.
 _Avoid_: folder, Word type, language-specific category
 
 **Category catalog**:
@@ -161,7 +161,7 @@ A German or Russian prompt with one recorded correct translation and distinct al
 _Avoid_: Session type, independent mastery evidence
 
 **Typed answer**:
-The latest checked input, expected answer, language and result recorded in a Session entry. German matching preserves case, articles, umlauts and ß while allowing an explicitly optional leading (sich); Russian matching accepts any recorded translation, ignores case and optional parenthesized notes, and treats е and ё equally.
+The fixed checked input, expected answer, language and result recorded in a Session entry. German matching preserves case, articles, umlauts and ß while allowing an explicitly optional leading (sich); Russian matching accepts any recorded translation, ignores case and optional parenthesized notes, and treats е and ё equally. Submitting a typed answer or translation choice locks the response, including across undo and navigation. The user can correct its assessment. Choosing Don't know locks the entry without a correct override.
 _Avoid_: automatic state transition, calculated score
 
 **Exercise coverage**:
@@ -266,11 +266,11 @@ A Session that presents Known Vocabulary items for continued recall.
 _Avoid_: review mode
 
 **Daily mix session**:
-A Session selecting New, Learning and Known items together, defaulting to relative shares of 20/60/20. Zero disables a group; shortages redistribute among the other enabled groups. Learning selection weights are 1 / (1 + Learning score), with uniform selection in the other groups and no duplicates. Each entry uses its original Word state for classification or recall, including in typing exercises; outcomes still apply at Session end. Daily describes the balanced purpose, not a calendar quota or automatic scheduling.
+A Session selecting New, Learning and Known items together, defaulting to relative shares of 20/60/20. Zero disables a group; shortages redistribute among the other enabled groups. With no sorting (the default), Learning selection weights are 1 / (1 + Learning score), with uniform selection in the other groups and no duplicates. With sorting, take the earliest items in the chosen order that fit the group quotas. Each entry uses its original Word state for classification or recall, including in typing exercises; outcomes still apply at Session end. Daily describes the balanced purpose, not a calendar quota or automatic scheduling.
 _Avoid_: daily limit, spaced-repetition schedule, Sorting criterion
 
 **Session settings**:
-The user's choices for one Session: CEFR-level, Word-type, Favourite-status, Category, and Vocabulary-origin filters; Sorting criteria; Item limit; optional Daily mix shares; Exercise mode and German-to-Russian or Russian-to-German direction. Selecting no values or all values in a fixed-choice checkbox filter leaves that criterion unrestricted; the Category filter retains its literal choices. All available German-side grammar fields are displayed.
+The user's choices for one Session: CEFR-level, Word-type, Favourite-status, Category, and Vocabulary-origin filters; Sorting criteria; Item limit; optional Daily mix shares; Exercise mode and German-to-Russian or Russian-to-German direction. Selecting no values or all values in a fixed-choice checkbox filter leaves that criterion unrestricted; the Category filter retains its literal choices. Each successful start saves the selected type and its settings in Preferences. Switching types keeps drafts until the form closes. Reset restores defaults only for the current draft. Removing a category clears it from saved filters. All available German-side grammar fields are displayed.
 _Avoid_: global preferences, session type
 
 **Item limit**:
@@ -286,7 +286,7 @@ The Limited session's final review window before applying Session outcomes, cont
 _Avoid_: persisted deadline, undo window
 
 **Sorting criterion**:
-One criterion that sorts Session entries, selected from CEFR level, Word type, German translation, Favourite status, Vocabulary origin, and Last updated. The user sets the priority of the criteria and sets each to no sorting or one of two directions. If every criterion has no sorting, the app shuffles all matching items. An Unlimited session reapplies its Sorting criteria when it selects a Candidate page; shuffle randomizes each new page, while a selected page keeps its order. The default is CEFR level A1 to C2, then German translation A to Z, with all other criteria inactive.
+One criterion that sorts Session entries, selected from CEFR level, Word type, German translation, Favourite status, Vocabulary origin, and Last updated. The user sets the priority of the criteria and sets each to no sorting or one of two directions. If every criterion has no sorting, the app shuffles all matching items. An Unlimited session reapplies its Sorting criteria when it selects a Candidate page; shuffle randomizes each new page, while a selected page keeps its order. Outside Daily mix the default is CEFR level A1 to C2, then German translation A to Z, with all other criteria inactive.
 _Avoid_: Ordering source, sort preset
 
 **Candidate page**:
@@ -313,7 +313,7 @@ _Avoid_: data replacement, Session outcome, dictionary progress reset
 
 
 **Visual style**:
-The saved study-focused or playful appearance of every app view, including forms and popups. Study is the default for older data. Style changes do not change learning rules, data, or assessment meanings; it is independent of Colour scheme and Achievements.
+The saved study-focused or playful appearance of every app view, including forms and popups. Study is the default for older data. Style changes do not change learning rules, data, or assessment meanings; it is independent of Colour scheme.
 _Avoid_: dark mode, exercise mode, gamification rules
 
 
@@ -346,10 +346,6 @@ _Avoid_: score, mastery percentage
 **Colour scheme**:
 The saved Light, Dark or System appearance, independently combined with either Visual style. System is the default and follows device changes during use. It changes no learning data beyond this Preference.
 _Avoid_: Visual style, exercise mode
-
-**Achievements**:
-Optional indicators of current learning evidence: one or one hundred correct recall assessments, and seven valid study days. Disabled by default, derived from existing statistics and valid days, including older data, and corrected when the underlying evidence changes. They grant no score, Word-state changes or streak protection.
-_Avoid_: permanent reward, mastery evidence
 
 **Vocabulary construction**:
 A meaning or use distinguished by a German label, a German construction and its own grammar notes, such as the governed case or reflexive use. An item may contain several constructions; they supplement its word forms and remain hidden on the Russian prompt side. German-text replacements include constructions and comparison forms.

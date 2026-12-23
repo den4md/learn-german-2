@@ -71,8 +71,10 @@ assert.equal(record(data).wordState, 'learning', 'Repeating one direction cannot
 
 for (const pass of ['typing-german:de', 'typing-german:ru', 'multiple-choice:de', 'multiple-choice:ru'] as const) {
   const missing = requiredExercisePasses.filter(candidate => candidate !== pass)
-  data = answer(initial(missing, 20), pass, 'revealed').assessActiveSessionEntry(0, 'correct', now).completeActiveSession(now)
-  assert.equal(record(data).wordState, 'learning', 'Overriding a revealed answer cannot earn a pass')
+  data = answer(initial(missing, 20), pass, 'revealed')
+  assert.throws(() => data.assessActiveSessionEntry(0, 'correct', now), /skipped/)
+  data = data.completeActiveSession(now)
+  assert.equal(record(data).wordState, 'learning', 'A revealed answer cannot earn a pass')
   assert.deepEqual(record(data).successfulExercises, missing)
   data = answer(initial(missing, 20), pass, 'incorrect').assessActiveSessionEntry(0, 'correct', now).completeActiveSession(now)
   assert.equal(record(data).wordState, 'known', 'A correction of an actual submitted answer replaces its verdict')

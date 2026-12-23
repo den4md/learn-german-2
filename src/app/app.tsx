@@ -221,8 +221,9 @@ export function App() {
     if (advance) navigate(sessionCardRoute(nextLearningData.activeSession!, nextLearningData.activeSession!.toData().currentEntryIndex))
   }
 
+  // A submission is final. Discard older snapshots so Undo cannot cross that boundary.
   const submitTypedAnswer = (entryIndex: number, input: string, item: VocabularyItemData, reveal: boolean) => {
-    saveSessionChange(learningData.submitActiveTypedAnswer(entryIndex, input, item, new Date().toISOString(), reveal), entryIndex)
+    saveLearningData(learningData.submitActiveTypedAnswer(entryIndex, input, item, new Date().toISOString(), reveal))
   }
 
   const prepareMultipleChoice = (entryIndex: number, item: VocabularyItemData, pool: VocabularyItemData[]) => {
@@ -230,7 +231,7 @@ export function App() {
   }
 
   const submitMultipleChoice = (entryIndex: number, selectedOptionIndex: number | undefined) => {
-    saveSessionChange(learningData.submitActiveMultipleChoice(entryIndex, selectedOptionIndex, new Date().toISOString()), entryIndex)
+    saveLearningData(learningData.submitActiveMultipleChoice(entryIndex, selectedOptionIndex, new Date().toISOString()))
   }
 
   const selectNextActiveSessionCandidatePage = (vocabularyItemIds: VocabularyItemId[]) => {
@@ -432,7 +433,7 @@ export function App() {
               vocabularyItemId={vocabularyEditMatch === null ? undefined : Number(vocabularyEditMatch[1]) as VocabularyItemId}
             />
           ) : route === '/session/new' ? (
-            <SessionSetupView learningData={learningData} onBack={() => navigate('/progression')} onSessionStarted={startSession} />
+            <SessionSetupView learningData={learningData} onSessionStarted={startSession} />
           ) : route === '/settings' ? (
             <SettingsView onChangeAppearance={(preferences) => saveLearningData(learningData.withPreferences(preferences))} offlinePanel={<OfflineAppPanel state={pwaState} pwa={pwa} />} onChangeVisualStyle={(style) => saveLearningData(learningData.withPreferences(learningData.preferences.withVisualStyle(style)))} syncPanel={<GoogleSyncPanel state={syncState} sync={dataDocumentStore} access={googleAccess} configured={Boolean(googleClientId)} allowReplacement={() => navigation.allowNavigation()} onClearBoth={() => dataDocumentStore.clearBoth(createEmptyDataDocument(dataDocument.documentId, new Date().toISOString()))} />} onChangePronunciationRates={(rates) => saveLearningData(learningData.withPreferences(learningData.preferences.withPronunciationRates(rates)))} onClearData={clearData} preferences={learningData.preferences} onChangeSessionFinishDelay={(seconds) => saveLearningData(learningData.withPreferences(learningData.preferences.withSessionFinishDelaySeconds(seconds)))} onChangeLearningScoreThreshold={(threshold) => saveLearningData(learningData.withPreferences(learningData.preferences.withLearningScoreThreshold(threshold)))} />
           ) : (

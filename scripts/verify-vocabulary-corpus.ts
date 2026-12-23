@@ -33,7 +33,7 @@ for (const range of read(`${directory}/index.json`).ranges) for (let id = range.
   assert(!indexed.has(id)); indexed.add(id)
 }
 assert.equal(indexed.size, items.length)
-assert.equal(defaultCategories.length, 16)
+assert.equal(defaultCategories.length, 15)
 const record = VocabularyLearningRecord.fromData({ vocabularyItemId: vocabularyItemId(1), wordState: 'learning', learningScore: 3, isFavourite: true, learningStatistics: { cardShows: 9, correctAssessments: 6, incorrectAssessments: 2 }, germanText: { wordType: 'adjective', positive: 'ACHT persönlich' }, translations: ['личный перевод'], excludedCategoryIds: [categoryId(15)], addedCategoryIds: [categoryId(3)] })
 const resolved = ResolvedVocabularyItem.fromVocabularyItem(VocabularyItem.fromData(byId.get(vocabularyItemId(1))!), record).toData()
 assert.equal(getWordType(resolved), 'numeral')

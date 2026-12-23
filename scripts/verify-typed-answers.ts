@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { checkTypedGermanAnswer } from '../src/domain/typed-answer'
+import { checkTypedGermanAnswer, checkTypedRussianAnswer, typedAnswerDiff } from '../src/domain/typed-answer'
 import { exerciseModes, sessionTypes, wordStates } from '../src/domain/constants'
 import { LearningData } from '../src/domain/learning-data'
 import { Session, SessionSettings } from '../src/domain/session'
@@ -17,6 +17,24 @@ for (const [input, expected, correct] of [
   ['freuen', 'sich freuen', false],
 ] as const) assert.equal(checkTypedGermanAnswer(input, expected, now).verdict === 'correct', correct)
 assert.throws(() => checkTypedGermanAnswer(' ', 'das Haus', now))
+assert.equal(checkTypedGermanAnswer('  das Haus  ', 'das Haus', now).input, 'das Haus')
+for (const [input, expected, mistakes] of [
+  ['die Hauptteil', 'der Hauptteil', 'ie'],
+  ['die Strae', 'die Straße', '_'],
+  ['leernen', 'lernen', 'e'],
+  ['lernne', 'lernen', 'ne'],
+  ['Haus', 'das Haus', '____'],
+  ['ausruhn von', '(sich) ausruhen von', '_'],
+]) {
+  const diff = typedAnswerDiff(checkTypedGermanAnswer(input!, expected!, now))
+  assert.equal(diff.filter(part => part.kind !== 'match').map(part => part.text).join(''), mistakes)
+}
+const russian = typedAnswerDiff(checkTypedRussianAnswer('ЖИЛЁ', ['дом', 'жилье (строение)'], now))
+assert.equal(russian.map(part => part.text).join(''), 'ЖИЛ_Ё')
+const skipped = start().showActiveSessionEntry(0, now).submitActiveTypedAnswer(0, 'draft', item, now, true)
+assert.equal(skipped.activeSession!.entryAt(0).toData().typedAnswer!.input, '')
+assert.throws(() => skipped.submitActiveTypedAnswer(0, 'das Haus', item, now), /final/)
+assert.throws(() => skipped.assessActiveSessionEntry(0, 'correct', now), /skipped/)
 assert.equal(checkTypedGermanAnswer('', 'das Haus', now, true).verdict, 'revealed')
 
 function start(type = sessionTypes.learning as typeof sessionTypes[keyof typeof sessionTypes], typed = true) {
@@ -32,7 +50,9 @@ data = data.submitActiveTypedAnswer(0, 'das haus', item, now)
 assert.equal(record(data).wordState, wordStates.learning)
 assert.equal(record(data).learningScore, 3)
 assert.equal(record(data).learningStatistics.incorrectAssessments, 1)
-data = data.submitActiveTypedAnswer(0, 'das Haus', item, now)
+assert.throws(() => data.submitActiveTypedAnswer(0, 'das Haus', item, now), /final/)
+data = data.assessActiveSessionEntry(0, 'correct', now)
+assert.equal(data.activeSession!.entryAt(0).toData().typedAnswer!.input, 'das haus')
 assert.deepEqual(record(data).learningStatistics, { cardShows: 1, correctAssessments: 1, incorrectAssessments: 0 })
 data = LearningData.fromData(JSON.parse(JSON.stringify(data.toData())))
 const answer = data.activeSession!.toData().entries[0]!.typedAnswer!

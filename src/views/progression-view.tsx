@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import { Achievements } from '../components/achievements'
 import type { ReactNode } from 'react'
 import { sessionEndReasons, wordStates } from '../domain/constants'
 import type { WordState } from '../domain/constants'
@@ -64,7 +63,6 @@ export function ProgressionView({ learningData, onStartSession, onChangeWordStat
       </section>
 
       {hasLoadError ? <p className="text-sm text-red-700">{t('couldNotLoadVocabulary')}</p> : null}
-      <Achievements learningData={learningData} />
       <div className="grid gap-6 lg:grid-cols-3">
         <ProgressionList emptyMessage={t('noRecentSessions')} onShowMore={onOpenSessions} showMoreForAnyRows title={t('recentSessions')}>
           {recentSessions.map((session) => (

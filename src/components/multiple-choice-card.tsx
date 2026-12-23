@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { cardSides, recallSelfAssessments, sessionTypes, wordStates } from '../domain/constants'
 import type { SelfAssessment, SessionType } from '../domain/constants'
@@ -26,14 +26,14 @@ interface MultipleChoiceCardProps {
 export function MultipleChoiceCard({ item, entry, sessionType, requestedCount, disabled, answerDetails, actionMenu, onSubmit, onAssess, onContinue, onChangeFavouriteStatus }: MultipleChoiceCardProps) {
   const { t } = useInterfaceLanguage()
   const { stop } = usePronunciation()
-  const [retrying, setRetrying] = useState(false)
   const submitted = useRef(false)
   const firstOption = useRef<HTMLButtonElement>(null)
   const nextAction = useRef<HTMLButtonElement>(null)
   const question = entry.multipleChoice
-  const checked = question?.verdict !== undefined && !retrying
+  const checked = question?.verdict !== undefined
   const knowledgeCheck = sessionType === sessionTypes.knowledgeCheck
   const unavailable = question !== undefined && question.options.length < 2
+  const skipped = !unavailable && question?.verdict === 'revealed'
   const explicitAssessment = knowledgeCheck || unavailable
   const completed = entry.selfAssessment !== undefined || entry.manualWordState !== undefined
   const countedCorrect = entry.selfAssessment === recallSelfAssessments.correct || knowledgeCheck && question?.verdict === 'correct'
@@ -50,7 +50,6 @@ export function MultipleChoiceCard({ item, entry, sessionType, requestedCount, d
     if (submitted.current || checked || disabled) return
     submitted.current = true
     onSubmit(index)
-    setRetrying(false)
   }
 
   if (question === undefined) return <p className="mt-8 text-slate-600">{t('loadingCard')}</p>
@@ -62,7 +61,7 @@ export function MultipleChoiceCard({ item, entry, sessionType, requestedCount, d
   }}>
     <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:px-8">
       <span className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600">{t('multipleChoiceMode')}<VocabularyOriginBadge vocabularyItemId={item.id} /></span>
-      <div className="flex items-center gap-2"><button aria-label={t(item.isFavourite ? 'removeFavourite' : 'addFavourite')} className={secondary} disabled={disabled} onClick={onChangeFavouriteStatus} type="button">{item.isFavourite ? '★' : '☆'}</button>{actionMenu}</div>
+      <div className="flex items-center gap-2"><button aria-label={t(item.isFavourite ? 'removeFavourite' : 'addFavourite')} className={`card-action ${item.isFavourite ? 'text-yellow-500' : 'text-slate-700'}`} disabled={disabled} onClick={onChangeFavouriteStatus} type="button">{item.isFavourite ? '★' : '☆'}</button>{actionMenu}</div>
     </header>
     <div className="space-y-6 p-5 sm:p-8">
       <div><p className="text-sm font-medium text-slate-600">{item.level} / {t(getWordType(item))}</p><div className="mt-3 flex items-start gap-2"><h3 className="min-w-0 flex-1 text-2xl font-bold leading-snug text-slate-950 wrap-anywhere sm:text-3xl" lang={question.promptSide}>{question.questionText}</h3>{question.promptSide === cardSides.german ? <PronunciationButton text={question.questionText} /> : null}</div></div>
@@ -75,15 +74,16 @@ export function MultipleChoiceCard({ item, entry, sessionType, requestedCount, d
           data-accent={checked ? index === question.correctOptionIndex ? 'learning' : index === question.selectedOptionIndex ? 'unknown' : undefined : undefined}
           key={index} onClick={() => choose(index)} ref={index === 0 ? firstOption : undefined} type="button">
           <kbd aria-hidden="true" className="shrink-0 rounded border border-current/20 px-1.5 text-sm opacity-70">{index === 9 ? 0 : index + 1}</kbd><span lang={question.promptSide === cardSides.german ? cardSides.russian : cardSides.german}>{option}</span>
+          {checked && (index === question.correctOptionIndex || index === question.selectedOptionIndex) ? <span className="ml-auto" aria-hidden="true">{index === question.correctOptionIndex ? '✓' : '✗'}</span> : null}
         </button>)}</div>
       </fieldset>}
-      {!checked ? <button className={secondary} disabled={disabled} onClick={() => choose(undefined)} ref={unavailable ? firstOption : undefined} type="button">{t('typingReveal')}</button> : <>
-        <div aria-atomic="true" className={`rounded-xl px-4 py-3 font-semibold ${explicitAssessment && question.verdict === 'revealed' ? 'bg-slate-100 text-slate-700' : 'recorded-assessment'}`} data-accent={countedCorrect ? 'learning' : 'unknown'} role="status">{t(explicitAssessment && question.verdict === 'revealed' ? 'typingRevealedUnassessed' : countedCorrect ? question.verdict === 'correct' ? 'typingCorrect' : 'typingCountedCorrect' : question.verdict === 'revealed' ? 'typingRevealed' : 'choiceIncorrect')}</div>
+      {!checked ? <button className={secondary} disabled={disabled} onClick={() => choose(undefined)} ref={unavailable ? firstOption : undefined} type="button">{t(unavailable ? 'revealAnswer' : 'typingReveal')}</button> : <>
+        <span className="sr-only" role="status">{t(question.verdict === 'revealed' ? 'typingRevealedUnassessed' : countedCorrect ? 'typingCorrect' : 'choiceIncorrect')} · {question.options[question.correctOptionIndex]}</span>
         {entry.manualWordState ? <p className="font-semibold text-slate-700">{t('manualDecision')}: {t(stateLabels[entry.manualWordState])}</p> : null}
-        <dl className="space-y-3 text-slate-700"><div><dt className="text-sm font-semibold">{t('choiceSelected')}</dt><dd className="mt-1 wrap-anywhere">{question.selectedOptionIndex === undefined ? t('typingNoInput') : question.options[question.selectedOptionIndex]}</dd></div><div><dt className="text-sm font-semibold">{t('choiceExpected')}</dt><dd className="mt-1 font-semibold wrap-anywhere">{question.options[question.correctOptionIndex]}</dd></div></dl>
+        {unavailable && question.promptSide === cardSides.german ? <p className="text-xl font-semibold text-slate-950 wrap-anywhere" lang="ru">{question.options[question.correctOptionIndex]}</p> : null}
         <div className="border-t border-slate-100 pt-5">{answerDetails}</div>
-        <div className="flex flex-wrap gap-3">{!explicitAssessment || completed ? <button className="rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:opacity-45" disabled={disabled} onClick={onContinue} ref={nextAction} type="button">{t('nextCard')}</button> : null}{!unavailable ? <button className={secondary} disabled={disabled} onClick={() => { submitted.current = false; setRetrying(true) }} type="button">{t('choiceRetry')}</button> : null}{!explicitAssessment ? <button className={secondary} disabled={disabled} onClick={() => onAssess(countedCorrect ? recallSelfAssessments.incorrect : recallSelfAssessments.correct, false)} type="button">{t(countedCorrect ? 'choiceCountIncorrect' : 'typingCountCorrect')}</button> : null}</div>
-        {explicitAssessment ? <fieldset disabled={disabled}><legend className="mb-3 font-semibold text-slate-700">{t('selfAssessment')}</legend><div className="flex flex-wrap gap-3">{(knowledgeCheck ? [[wordStates.known, 'iKnowIt'], [wordStates.learning, 'iRecogniseItAndWantToLearn'], [wordStates.new, 'iDoNotKnowIt'], [wordStates.excluded, 'exclude']] : [[recallSelfAssessments.correct, 'correctAssessments'], [recallSelfAssessments.incorrect, 'incorrectAssessments']]).map(([value, label], index) => <button aria-pressed={entry.selfAssessment === value} className={secondary} key={value} onClick={() => onAssess(value as SelfAssessment)} ref={!completed && index === 0 ? nextAction : undefined} type="button">{t(label as 'iKnowIt' | 'iRecogniseItAndWantToLearn' | 'iDoNotKnowIt' | 'exclude' | 'correctAssessments' | 'incorrectAssessments')}</button>)}</div></fieldset> : null}
+        <div className="flex flex-wrap gap-3">{!explicitAssessment || completed ? <button className="rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:opacity-45" disabled={disabled} onClick={onContinue} ref={nextAction} type="button">{t('nextCard')}</button> : null}{!explicitAssessment && !skipped ? <button className={secondary} disabled={disabled} onClick={() => onAssess(countedCorrect ? recallSelfAssessments.incorrect : recallSelfAssessments.correct, false)} type="button">{t(countedCorrect ? 'choiceCountIncorrect' : 'typingCountCorrect')}</button> : null}</div>
+        {explicitAssessment ? <fieldset disabled={disabled}><legend className="mb-3 font-semibold text-slate-700">{t('selfAssessment')}</legend><div className="flex flex-wrap gap-3">{(knowledgeCheck ? [[wordStates.known, 'iKnowIt'], [wordStates.learning, 'iRecogniseItAndWantToLearn'], [wordStates.new, 'iDoNotKnowIt'], [wordStates.excluded, 'exclude']] : [[recallSelfAssessments.correct, 'correctAssessments'], [recallSelfAssessments.incorrect, 'incorrectAssessments']]).filter(([value]) => !skipped || value !== wordStates.known).map(([value, label], index) => <button aria-pressed={entry.selfAssessment === value} className={secondary} key={value} onClick={() => onAssess(value as SelfAssessment)} ref={!completed && index === 0 ? nextAction : undefined} type="button">{t(label as 'iKnowIt' | 'iRecogniseItAndWantToLearn' | 'iDoNotKnowIt' | 'exclude' | 'correctAssessments' | 'incorrectAssessments')}</button>)}</div></fieldset> : null}
       </>}
     </div>
   </article>

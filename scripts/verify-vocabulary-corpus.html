@@ -15,12 +15,13 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const assert = (value, message) => { if (!value) throw new Error(message) }
 const container = document.getElementById('preview'), result = document.getElementById('result')
 const root = createRoot(container), originalUrl = location.href
-const store = IndexedDbDataDocumentStore.prototype, originalLoad = store.load, originalSave = store.save
+const store = IndexedDbDataDocumentStore.prototype, originalLoad = store.load, originalSave = store.save, originalConditionalSave = store.saveIfUnchanged
 const now = '2026-10-29T08:00:00Z'
 const phrase = { id: -1, level: 'C2', wordType: 'expression', headword: 'jemandem einen Strich durch die Rechnung machen', translations: ['расстроить чьи-либо планы'], categoryIds: [3,7], senses: [{ label: 'Pläne durchkreuzen', construction: 'jemandem einen Strich durch die Rechnung machen', grammarNotes: ['jemandem + Dat.'] }] }
 let data = LearningData.createEmpty().withUserAddedVocabularyItem(VocabularyItem.fromData(phrase))
 data = data.withPreferences(data.preferences.withColourScheme('dark').withVisualStyle('playful'))
 let memory = { schemaVersion:1, documentId:'corpus-ui-fixture', updatedAt:now, learningData:data.toData() }, mounts = 0
+store.saveIfUnchanged = undefined // Use the in-memory load/save pair for this fixture.
 store.load = async () => memory
 store.save = async next => { memory = JSON.parse(JSON.stringify(next)) }
 const wait = async predicate => { for(let i=0;i<150;i++) { if(predicate())return; await act(async()=>{await new Promise(resolve=>setTimeout(resolve,20))}) } throw new Error('Timed out waiting for UI') }
@@ -54,5 +55,5 @@ try {
  assert(document.documentElement.scrollWidth<=innerWidth,'No horizontal overflow')
  result.textContent='PASS: real App edits/saves comparison forms and constructions; C2 expression wraps at mobile width and shows German grammar without category tags. In-memory store only; browser Learning data was not changed.'
 } catch(error) { result.textContent='FAIL: '+error.stack; throw error }
-finally { await act(()=>root.render(null));store.load=originalLoad;store.save=originalSave;history.replaceState({},'',originalUrl) }
+finally { await act(()=>root.render(null));store.load=originalLoad;store.save = originalSave; store.saveIfUnchanged = originalConditionalSave;history.replaceState({},'',originalUrl) }
 </script></body></html>

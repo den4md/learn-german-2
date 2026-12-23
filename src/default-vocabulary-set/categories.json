@@ -1,13 +1,5 @@
 [
   {
-    "id": 1,
-    "names": {
-      "de": "Allgemeiner Wortschatz",
-      "en": "General language",
-      "ru": "Общая лексика"
-    }
-  },
-  {
     "id": 2,
     "names": {
       "de": "Alltag und Wohnen",

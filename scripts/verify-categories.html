@@ -161,9 +161,10 @@
     // Mount the actual App against an in-memory store, keeping the browser document untouched.
     let memory = { schemaVersion: 1, documentId: 'category-app-fixture', updatedAt: '2026-10-28T12:00:00Z', learningData: currentData.toData() }
     const store = IndexedDbDataDocumentStore.prototype
-    const originalLoad = store.load, originalSave = store.save
+    const originalLoad = store.load, originalSave = store.save, originalConditionalSave = store.saveIfUnchanged
     const fixtureUrl = location.href
     let appSaves = 0, rejectSave, holdSave = true
+    store.saveIfUnchanged = undefined // Use the in-memory load/save pair for this fixture.
     store.load = async () => memory
     store.save = async (document) => {
       appSaves++
@@ -192,7 +193,7 @@
     } finally {
       await act(() => root.render(null))
       store.load = originalLoad
-      store.save = originalSave
+      store.save = originalSave; store.saveIfUnchanged = originalConditionalSave
       history.replaceState({}, '', fixtureUrl)
     }
     await act(() => root.render(h(Harness)))

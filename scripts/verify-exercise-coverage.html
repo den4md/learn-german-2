@@ -22,8 +22,9 @@ const item={id:-1,level:'A1',nominative:'das Haus',plural:'Häuser',gender:'Neut
 let initial=LearningData.createEmpty().withUserAddedVocabularyItem(VocabularyItem.fromData(item)).withManualWordState(-1,'learning')
 initial=initial.withPreferences(initial.preferences.withLearningScoreThreshold(1).withSessionFinishDelaySeconds(10))
 let memory={schemaVersion:1,documentId:'six-exercise-ui',updatedAt:now,learningData:initial.toData()}
-const store=IndexedDbDataDocumentStore.prototype, originalLoad=store.load, originalSave=store.save
-store.load=async()=>memory;store.save=async document=>{memory=JSON.parse(JSON.stringify(document))}
+const store=IndexedDbDataDocumentStore.prototype, originalLoad=store.load, originalSave = store.save, originalConditionalSave = store.saveIfUnchanged
+store.saveIfUnchanged = undefined // Use the in-memory load/save pair for this fixture.
+store.load = async()=>memory;store.save=async document=>{memory=JSON.parse(JSON.stringify(document))}
 const wait=async predicate=>{for(let index=0;index<400;index++){if(predicate())return;await act(async()=>{await new Promise(resolve=>setTimeout(resolve,20))})}throw new Error('UI timeout: '+container.textContent.slice(-400))}
 const button=label=>[...container.querySelectorAll('button')].find(el=>el.textContent===label)
 const click=async label=>{assert(button(label),'Missing '+label);await act(()=>button(label).click())}
@@ -54,7 +55,7 @@ try {
    await wait(()=>memory.learningData.activeSession.entries[0].typedAnswer?.verdict==='correct')
    if(side==='de') {
     const activeId=memory.learningData.activeSession.id
-    await mount('session/active?session='+activeId+'&card=1');await wait(()=>container.textContent.includes(text.typingExpectedAtCheck))
+    await mount('session/active?session='+activeId+'&card=1');await wait(()=>container.textContent.includes(text.typingCorrect))
     assert(container.querySelector('article [lang="ru"]').textContent.includes('ЖИЛЬЕ'),'Checked Russian input survives remount')
    }
    await click(text.nextCard)
@@ -74,7 +75,7 @@ try {
  const latest=memory.learningData.sessions.at(-1)
  await mount('sessions/'+latest.id);await wait(()=>container.textContent.includes(text.exerciseCoverage))
  assert(container.textContent.includes('RU→DE')&&latest.entries[0].transition.afterSuccessfulExercises.length===6,'History records all six successes')
- await act(()=>root.render(null));store.load=originalLoad;store.save=originalSave;history.replaceState({},'',originalUrl)
+ await act(()=>root.render(null));store.load=originalLoad;store.save = originalSave; store.saveIfUnchanged = originalConditionalSave;history.replaceState({},'',originalUrl)
  const renderPreview=async language=>{await act(()=>root.render(h(InterfaceLanguageProvider,{interfaceLanguage:language,setInterfaceLanguage:()=>{}},h('section',{className:'mt-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8'},h('h2',{className:'text-lg font-bold'},messages[language].promotionNeedsExercises),h(ExerciseCoverage,{successfulExercises:requiredExercisePasses.slice(0,5),scoreReady:true})))))}
  await renderPreview('en')
  assert(container.querySelectorAll('td[data-passed=true]').length===5,'Preview shows one missing direction')
@@ -85,5 +86,5 @@ try {
  document.getElementById('language').onchange=event=>void renderPreview(event.target.value)
  result.textContent='PASS: six real App Sessions, both directions in every exercise, Russian typing/remount, deferred coverage, promotion only after the sixth pass, and recorded history. In-memory data only. Five-of-six progress preview below.'
 }catch(error){result.textContent='FAIL: '+error.stack;await act(()=>root.render(null));throw error}
-finally{store.load=originalLoad;store.save=originalSave;history.replaceState({},'',originalUrl)}
+finally{store.load=originalLoad;store.save = originalSave; store.saveIfUnchanged = originalConditionalSave;history.replaceState({},'',originalUrl)}
 </script></body></html>

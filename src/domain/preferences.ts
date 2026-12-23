@@ -1,5 +1,8 @@
-import { interfaceLanguages } from './constants'
-import type { InterfaceLanguage } from './constants'
+import { interfaceLanguages, sessionTypes } from './constants'
+import type { InterfaceLanguage, SessionType } from './constants'
+import { SessionSettings } from './session'
+import type { SessionSettingsData } from './session'
+import type { CategoryId } from './categories'
 
 export type { InterfaceLanguage } from './constants'
 
@@ -26,11 +29,23 @@ export function validTimeZone(timeZone: unknown): timeZone is string {
   try { new Intl.DateTimeFormat(undefined, { timeZone }); return timeZone === 'UTC' || timeZone.includes('/') } catch { return false }
 }
 
+type SessionPresets = Partial<Record<SessionType, SessionSettingsData>>
+
+function copyPresets(presets: SessionPresets): SessionPresets {
+  const copy: SessionPresets = {}
+  for (const type of Object.values(sessionTypes)) {
+    const settings = presets[type]
+    if (settings) copy[type] = SessionSettings.fromData(settings).toData()
+  }
+  return copy
+}
+
 export interface PreferencesData {
+  lastSessionType?: SessionType
+  sessionPresets?: SessionPresets
   weekStartsOn?: WeekStartsOn
   dateTime?: DateTimePreferences
   colourScheme?: ColourScheme
-  showAchievements?: boolean
   visualStyle?: VisualStyle
   interfaceLanguage: InterfaceLanguage
   sessionFinishDelaySeconds?: SessionFinishDelaySeconds
@@ -50,9 +65,34 @@ export class Preferences {
   }
 
   static fromData(data: PreferencesData): Preferences {
+    data = { ...data }
+    delete (data as PreferencesData & { showAchievements?: boolean }).showAchievements
     const seconds = data.sessionFinishDelaySeconds ?? 5
     const threshold = data.learningScoreThreshold ?? defaultLearningScoreThreshold
-    return new Preferences({ ...data, sessionFinishDelaySeconds: sessionFinishDelays.includes(seconds) ? seconds : 5, learningScoreThreshold: learningScoreThresholds.includes(threshold) ? threshold : defaultLearningScoreThreshold, pronunciationRates: { ...(isValidPronunciationRates(data.pronunciationRates) ? data.pronunciationRates : defaultPronunciationRates) } })
+    return new Preferences({ ...data, ...(data.sessionPresets && { sessionPresets: copyPresets(data.sessionPresets) }), sessionFinishDelaySeconds: sessionFinishDelays.includes(seconds) ? seconds : 5, learningScoreThreshold: learningScoreThresholds.includes(threshold) ? threshold : defaultLearningScoreThreshold, pronunciationRates: { ...(isValidPronunciationRates(data.pronunciationRates) ? data.pronunciationRates : defaultPronunciationRates) } })
+  }
+
+  get lastSessionType(): SessionType {
+    const type = this.data.lastSessionType
+    return type && Object.values(sessionTypes).includes(type) ? type : sessionTypes.balancedDaily
+  }
+
+  get sessionPresets(): SessionPresets {
+    return copyPresets(this.data.sessionPresets ?? {})
+  }
+
+  withSessionPreset(type: SessionType, settings: SessionSettingsData): Preferences {
+    const sessionPresets = { ...this.data.sessionPresets, [type]: SessionSettings.fromData(settings).toData() }
+    return new Preferences({ ...this.data, lastSessionType: type, sessionPresets })
+  }
+
+  withoutPresetCategory(id: CategoryId): Preferences {
+    if (!this.data.sessionPresets) return this
+    const sessionPresets = this.sessionPresets
+    for (const settings of Object.values(sessionPresets)) {
+      settings.categoryIds = settings.categoryIds?.filter(value => value !== id)
+    }
+    return new Preferences({ ...this.data, sessionPresets })
   }
 
   get interfaceLanguage(): InterfaceLanguage {
@@ -91,12 +131,6 @@ export class Preferences {
     return new Preferences({ ...this.data, colourScheme })
   }
 
-  get showAchievements(): boolean { return this.data.showAchievements === true }
-
-  withAchievements(showAchievements: boolean): Preferences {
-    return new Preferences({ ...this.data, showAchievements })
-  }
-
   withVisualStyle(visualStyle: VisualStyle): Preferences {
     if (!visualStyles.includes(visualStyle)) throw new Error('Choose a supported visual style.')
     return new Preferences({ ...this.data, visualStyle })
@@ -125,7 +159,7 @@ export class Preferences {
   }
 
   toData(): PreferencesData {
-    return { ...this.data, ...(this.data.dateTime ? { dateTime: this.dateTime } : {}), pronunciationRates: this.pronunciationRates }
+    return { ...this.data, ...(this.data.sessionPresets && { sessionPresets: this.sessionPresets }), ...(this.data.dateTime ? { dateTime: this.dateTime } : {}), pronunciationRates: this.pronunciationRates }
   }
 
   get pronunciationRates(): PronunciationRates {

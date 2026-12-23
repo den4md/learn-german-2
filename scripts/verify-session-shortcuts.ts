@@ -39,7 +39,7 @@ assert.equal(restored.learningData.vocabularyLearningRecords.find(record => reco
 assert.deepEqual(restored.learningData.dailyStreakHistory.toData(), LearningData.createEmpty().dailyStreakHistory.toData())
 assert.equal(history.canUndo, true)
 
-// Reveal, manual decisions, favourites, typed answers and choices each restore their full before-state.
+// Reveal, manual decisions and favourites restore their full before-state.
 const item = VocabularyItem.fromData({ id: ids[0]!, level: 'A1', nominative: 'das Haus', translations: ['дом'] }).toData()
 const before = start().showActiveSessionEntry(0, now)
 for (const change of [
@@ -55,14 +55,15 @@ for (const change of [
 }
 const typedSettings = SessionSettings.fromData({ ...settings.toData(), exerciseMode: 'typing-german' })
 const typed = LearningData.createEmpty().startSession(Session.start(sessionId('typed'), sessionTypes.learning, typedSettings, ids, now)).showActiveSessionEntry(0, now)
-history.record(typed, 0)
-assert.deepEqual(history.undo(typed.submitActiveTypedAnswer(0, 'das Haus', item, now))!.learningData.toData(), typed.toData())
+const answered = typed.submitActiveTypedAnswer(0, 'das Haus', item, now)
+history.record(answered, 0)
+assert.deepEqual(history.undo(answered.assessActiveSessionEntry(0, 'incorrect', now))!.learningData.toData(), answered.toData(), 'Undoing a grade correction preserves the submitted answer')
 const choiceSettings = SessionSettings.fromData({ ...settings.toData(), exerciseMode: 'multiple-choice' })
 const choice = LearningData.createEmpty().startSession(Session.start(sessionId('choice'), sessionTypes.learning, choiceSettings, ids, now))
   .showActiveSessionEntry(0, now).prepareActiveMultipleChoice(0, item, [item, { ...item, id: ids[1]!, nominative: 'der Hund', translations: ['собака'] }])
-history.record(choice, 0)
 const answeredChoice = choice.submitActiveMultipleChoice(0, 0, now)
-assert.deepEqual(history.undo(answeredChoice)!.learningData.toData(), choice.toData(), 'Undo preserves the prepared options')
+history.record(answeredChoice, 0)
+assert.deepEqual(history.undo(answeredChoice.withVocabularyItemFavouriteStatus(ids[0]!, true))!.learningData.toData(), answeredChoice.toData(), 'Undoing a favourite keeps the submitted choice')
 history.record(before, 0)
 assert.equal(history.undo(start('another-session')), undefined)
 assert.equal(history.canUndo, false)

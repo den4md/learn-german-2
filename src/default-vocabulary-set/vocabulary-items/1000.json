@@ -72,9 +72,7 @@
       "один",
       "только"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 7,
@@ -87,9 +85,7 @@
     ],
     "comparative": "älter",
     "superlative": "am ältesten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 8,
@@ -98,9 +94,7 @@
     "translations": [
       "утомительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 9,
@@ -109,9 +103,7 @@
     "translations": [
       "арабский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 10,
@@ -131,9 +123,7 @@
     "translations": [
       "азиатский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 12,
@@ -142,9 +132,7 @@
     "translations": [
       "привлекательный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 13,
@@ -154,9 +142,7 @@
       "отличный",
       "прекрасный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 14,
@@ -165,9 +151,7 @@
     "translations": [
       "иностранный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 15,
@@ -190,9 +174,7 @@
       "подобный",
       "схожий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 17,
@@ -202,9 +184,7 @@
       "обнаженный",
       "чистый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 18,
@@ -216,9 +196,7 @@
       "знаменитый",
       "популярный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 19,
@@ -227,9 +205,7 @@
     "translations": [
       "популярный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 20,
@@ -242,9 +218,7 @@
       "ленивый",
       "удобно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 21,
@@ -264,9 +238,7 @@
     "translations": [
       "особенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 23,
@@ -277,9 +249,7 @@
       "решительный",
       "окончательный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 24,
@@ -288,9 +258,7 @@
     "translations": [
       "акцентированный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 25,
@@ -299,9 +267,7 @@
     "translations": [
       "дешёвый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 26,
@@ -310,9 +276,7 @@
     "translations": [
       "горький"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 27,
@@ -322,9 +286,7 @@
       "синий",
       "бухой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 28,
@@ -338,9 +300,7 @@
       "ебанутый",
       "ёбнутый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 29,
@@ -352,9 +312,7 @@
       "один",
       "только"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 30,
@@ -366,9 +324,7 @@
       "недобрый",
       "сердитый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 31,
@@ -378,9 +334,7 @@
       "коричневый",
       "смуглый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 32,
@@ -389,9 +343,7 @@
     "translations": [
       "широкий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 33,
@@ -400,9 +352,7 @@
     "translations": [
       "болгарский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 34,
@@ -414,9 +364,7 @@
       "разноцветный",
       "пёстрый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 35,
@@ -425,9 +373,7 @@
     "translations": [
       "китайский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 36,
@@ -436,9 +382,7 @@
     "translations": [
       "крутой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 37,
@@ -448,9 +392,7 @@
       "немецкий",
       "германский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 38,
@@ -460,9 +402,7 @@
       "непосредственный",
       "прямой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 39,
@@ -471,9 +411,7 @@
     "translations": [
       "глупый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 40,
@@ -547,9 +485,7 @@
     "translations": [
       "третий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 46,
@@ -562,9 +498,7 @@
       "дурной",
       "недалёкий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 47,
@@ -582,9 +516,7 @@
     ],
     "comparative": "dunkler",
     "superlative": "am dunkelsten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 48,
@@ -593,9 +525,7 @@
     "translations": [
       "тёмно-коричневый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 49,
@@ -605,9 +535,7 @@
       "настоящий",
       "подлинный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 50,
@@ -629,9 +557,7 @@
       "собственный",
       "своеобразный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 52,
@@ -640,9 +566,7 @@
     "translations": [
       "настоящий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 53,
@@ -651,9 +575,7 @@
     "translations": [
       "торопливый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 54,
@@ -717,9 +639,7 @@
     "translations": [
       "согласный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 59,
@@ -729,9 +649,7 @@
       "элегантный",
       "изящный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 60,
@@ -753,9 +671,7 @@
     "translations": [
       "ограниченный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 62,
@@ -764,9 +680,7 @@
     "translations": [
       "первый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 63,
@@ -775,9 +689,7 @@
     "translations": [
       "европейский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 64,
@@ -786,9 +698,7 @@
     "translations": [
       "внешний"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 65,
@@ -802,9 +712,7 @@
       "обманчивый",
       "поддельный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 66,
@@ -831,9 +739,7 @@
     "translations": [
       "финский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 68,
@@ -843,9 +749,7 @@
       "старательный",
       "прилежный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 69,
@@ -854,9 +758,7 @@
     "translations": [
       "формальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 70,
@@ -865,9 +767,7 @@
     "translations": [
       "французский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 71,
@@ -880,9 +780,7 @@
       "вакантный",
       "незанятый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 72,
@@ -897,9 +795,7 @@
       "неизвестный",
       "чужеземный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 73,
@@ -924,9 +820,7 @@
       "свежий",
       "прохладный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 75,
@@ -935,9 +829,7 @@
     "translations": [
       "рад"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 76,
@@ -946,9 +838,7 @@
     "translations": [
       "ранний"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 77,
@@ -1023,9 +913,7 @@
       "целый",
       "весь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 83,
@@ -1034,9 +922,7 @@
     "translations": [
       "готовый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 84,
@@ -1045,9 +931,7 @@
     "translations": [
       "взаимный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 85,
@@ -1056,9 +940,7 @@
     "translations": [
       "жёлтый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 86,
@@ -1069,9 +951,7 @@
       "подходящий",
       "расположенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 87,
@@ -1084,9 +964,7 @@
       "общий",
       "простой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 88,
@@ -1095,9 +973,7 @@
     "translations": [
       "уютный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 89,
@@ -1108,9 +984,7 @@
       "точный",
       "точно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 90,
@@ -1122,9 +996,7 @@
       "ровный",
       "чётный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 91,
@@ -1146,9 +1018,7 @@
       "равный",
       "одинаковый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 93,
@@ -1169,9 +1039,7 @@
     "translations": [
       "серый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 95,
@@ -1180,9 +1048,7 @@
     "translations": [
       "греческий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 96,
@@ -1195,9 +1061,7 @@
     ],
     "comparative": "größer",
     "superlative": "am größten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 97,
@@ -1211,9 +1075,7 @@
       "неопытный",
       "сырой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 98,
@@ -1222,9 +1084,7 @@
     "translations": [
       "действительно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 99,
@@ -1236,9 +1096,7 @@
       "дёшево",
       "недорого"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 100,
@@ -1250,9 +1108,7 @@
     ],
     "comparative": "besser",
     "superlative": "am besten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 101,
@@ -1262,9 +1118,7 @@
       "безобразный",
       "ужасный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 102,
@@ -1276,9 +1130,7 @@
       "половина",
       "полу-"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 103,
@@ -1291,9 +1143,7 @@
       "тяжёлый",
       "чёрствый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 104,
@@ -1305,9 +1155,7 @@
       "жгучий",
       "накалённый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 105,
@@ -1320,9 +1168,7 @@
     ],
     "comparative": "heller",
     "superlative": "am hellsten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 106,
@@ -1331,9 +1177,7 @@
     "translations": [
       "светло-коричневый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 107,
@@ -1361,9 +1205,7 @@
     ],
     "comparative": "höher",
     "superlative": "am höchsten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 109,
@@ -1372,9 +1214,7 @@
     "translations": [
       "голландский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 110,
@@ -1385,9 +1225,7 @@
       "симпатичный",
       "милый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 111,
@@ -1437,9 +1275,7 @@
       "голодная",
       "голодное"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 115,
@@ -1448,9 +1284,7 @@
     "translations": [
       "идеальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 116,
@@ -1459,9 +1293,7 @@
     "translations": [
       "индивидуальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 117,
@@ -1470,9 +1302,7 @@
     "translations": [
       "неофициальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 118,
@@ -1482,9 +1312,7 @@
       "интересный",
       "занимательный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 119,
@@ -1493,9 +1321,7 @@
     "translations": [
       "внутренний"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 120,
@@ -1505,9 +1331,7 @@
       "международный",
       "интернациональный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 121,
@@ -1516,9 +1340,7 @@
     "translations": [
       "итальянский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 122,
@@ -1527,9 +1349,7 @@
     "translations": [
       "ежегодно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 123,
@@ -1538,9 +1358,7 @@
     "translations": [
       "японский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 124,
@@ -1553,9 +1371,7 @@
     ],
     "comparative": "jünger",
     "superlative": "am jüngsten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 125,
@@ -1567,9 +1383,7 @@
     ],
     "comparative": "kälter",
     "superlative": "am kältesten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 126,
@@ -1583,9 +1397,7 @@
       "сломан",
       "усталый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 127,
@@ -1619,9 +1431,7 @@
       "классный",
       "отличный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 130,
@@ -1630,9 +1440,7 @@
     "translations": [
       "классический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 131,
@@ -1643,9 +1451,7 @@
     ],
     "comparative": "kleiner",
     "superlative": "am kleinsten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 132,
@@ -1658,9 +1464,7 @@
       "странный",
       "удивительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 133,
@@ -1670,9 +1474,7 @@
       "коммуникативный",
       "разговорчивый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 134,
@@ -1683,9 +1485,7 @@
       "корректный",
       "верный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 135,
@@ -1695,9 +1495,7 @@
       "бесплатный",
       "даром"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 136,
@@ -1720,9 +1518,7 @@
       "креативный",
       "творческий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 138,
@@ -1745,9 +1541,7 @@
     ],
     "comparative": "kürzer",
     "superlative": "am kürzesten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 140,
@@ -1759,9 +1553,7 @@
     ],
     "comparative": "länger",
     "superlative": "am längsten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 141,
@@ -1774,9 +1566,7 @@
     ],
     "comparative": "langsamer",
     "superlative": "am langsamsten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 142,
@@ -1785,9 +1575,7 @@
     "translations": [
       "скучный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 143,
@@ -1797,9 +1585,7 @@
       "громкий",
       "шумный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 144,
@@ -1808,9 +1594,7 @@
     "translations": [
       "живой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 145,
@@ -1819,9 +1603,7 @@
     "translations": [
       "вкусный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 146,
@@ -1832,9 +1614,7 @@
       "незамужняя",
       "холостой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 147,
@@ -1844,9 +1624,7 @@
       "пустой",
       "безлюдный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 148,
@@ -1858,9 +1636,7 @@
     ],
     "comparative": "leichter",
     "superlative": "am leichtesten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 149,
@@ -1871,9 +1647,7 @@
       "слабый",
       "неслышный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 150,
@@ -1884,9 +1658,7 @@
       "дорогой",
       "родной"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 151,
@@ -1908,9 +1680,7 @@
     "translations": [
       "лиловый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 153,
@@ -1922,9 +1692,7 @@
       "свободен",
       "случатся"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 154,
@@ -1934,9 +1702,7 @@
       "весёлый",
       "смешной"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 155,
@@ -1946,9 +1712,7 @@
       "мужской",
       "мужественный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 156,
@@ -1958,9 +1722,7 @@
       "максимальный",
       "наибольший"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 157,
@@ -1970,9 +1732,7 @@
       "мобильный",
       "подвижный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 158,
@@ -1993,9 +1753,7 @@
     "translations": [
       "возможный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 160,
@@ -2018,9 +1776,7 @@
       "утомлённый",
       "сонный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 162,
@@ -2029,9 +1785,7 @@
     "translations": [
       "мокрый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 163,
@@ -2055,9 +1809,7 @@
       "негативный",
       "отрицательный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 165,
@@ -2066,9 +1818,7 @@
     "translations": [
       "нервный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 166,
@@ -2079,9 +1829,7 @@
       "приятно",
       "славно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 167,
@@ -2090,9 +1838,7 @@
     "translations": [
       "новый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 168,
@@ -2166,9 +1912,7 @@
     "translations": [
       "северногерманский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 174,
@@ -2177,9 +1921,7 @@
     "translations": [
       "нормальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 175,
@@ -2204,9 +1946,7 @@
       "открытый",
       "публичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 177,
@@ -2215,9 +1955,7 @@
     "translations": [
       "официальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 178,
@@ -2226,9 +1964,7 @@
     "translations": [
       "нормально"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 179,
@@ -2241,9 +1977,7 @@
       "оранжево",
       "оранжевое"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 180,
@@ -2268,9 +2002,7 @@
       "личный",
       "персональный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 182,
@@ -2279,9 +2011,7 @@
     "translations": [
       "польский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 183,
@@ -2302,9 +2032,7 @@
     "translations": [
       "португальский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 185,
@@ -2314,9 +2042,7 @@
       "положительный",
       "позитивный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 186,
@@ -2326,9 +2052,7 @@
       "практично",
       "практичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 187,
@@ -2338,9 +2062,7 @@
       "отличный",
       "первоклассный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 188,
@@ -2385,9 +2107,7 @@
       "реальный",
       "действительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 192,
@@ -2397,9 +2117,7 @@
       "регулярный",
       "по правилам"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 193,
@@ -2410,9 +2128,7 @@
       "верный",
       "подходящий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 194,
@@ -2435,9 +2151,7 @@
       "краснокожий",
       "рыжий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 196,
@@ -2447,9 +2161,7 @@
       "спокойный",
       "тихий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 197,
@@ -2464,9 +2176,7 @@
       "кругом",
       "сферический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 198,
@@ -2476,9 +2186,7 @@
       "российский",
       "русский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 199,
@@ -2491,9 +2199,7 @@
       "насыщенный",
       "надоевший"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 200,
@@ -2503,9 +2209,7 @@
       "чистый",
       "аккуратный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 201,
@@ -2517,9 +2221,7 @@
       "злой",
       "кислый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 202,
@@ -2529,9 +2231,7 @@
       "жалко",
       "жаль"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 203,
@@ -2559,9 +2259,7 @@
       "грязный",
       "чумазый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 205,
@@ -2574,9 +2272,7 @@
     ],
     "comparative": "schneller",
     "superlative": "am schnellsten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 206,
@@ -2588,9 +2284,7 @@
     ],
     "comparative": "schöner",
     "superlative": "am schönsten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 207,
@@ -2600,9 +2294,7 @@
       "черный",
       "чёрный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 208,
@@ -2611,9 +2303,7 @@
     "translations": [
       "шведский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 209,
@@ -2626,9 +2316,7 @@
     ],
     "comparative": "schwerer",
     "superlative": "am schwersten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 210,
@@ -2676,9 +2364,7 @@
     "translations": [
       "шестнадцать"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 214,
@@ -2701,9 +2387,7 @@
       "самостоятельный",
       "независимый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 216,
@@ -2751,9 +2435,7 @@
     "translations": [
       "семнадцать"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 220,
@@ -2787,9 +2469,7 @@
       "поздний",
       "поздно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 223,
@@ -2812,9 +2492,7 @@
       "первоклассный",
       "превосходный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 225,
@@ -2824,9 +2502,7 @@
       "спортивный",
       "атлетичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 226,
@@ -2838,9 +2514,7 @@
     ],
     "comparative": "stärker",
     "superlative": "am stärksten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 227,
@@ -2852,9 +2526,7 @@
       "неподвижный",
       "тайный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 228,
@@ -2865,9 +2537,7 @@
       "строгий",
       "суровый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 229,
@@ -2877,9 +2547,7 @@
       "напряженный",
       "стрессовый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 230,
@@ -2889,9 +2557,7 @@
       "сладкий",
       "милый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 231,
@@ -2901,9 +2567,7 @@
       "супер",
       "суперский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 232,
@@ -2912,9 +2576,7 @@
     "translations": [
       "ежедневный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 233,
@@ -2924,9 +2586,7 @@
       "действительно",
       "на самом деле"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 234,
@@ -2948,9 +2608,7 @@
     "translations": [
       "телефонный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 236,
@@ -2962,9 +2620,7 @@
     ],
     "comparative": "teurer",
     "superlative": "am teuersten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 237,
@@ -2977,9 +2633,7 @@
       "прекрасный",
       "сумасшедший"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 238,
@@ -2990,9 +2644,7 @@
       "отличный",
       "первоклассный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 239,
@@ -3014,9 +2666,7 @@
       "мёртвый",
       "умерший"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 241,
@@ -3026,9 +2676,7 @@
       "совершенно",
       "тотальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 242,
@@ -3050,9 +2698,7 @@
       "разделимый",
       "разделяемый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 244,
@@ -3074,9 +2720,7 @@
       "типичный",
       "характерный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 246,
@@ -3087,9 +2731,7 @@
       "ничья",
       "равный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 247,
@@ -3098,9 +2740,7 @@
     "translations": [
       "венгерский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 248,
@@ -3109,9 +2749,7 @@
     "translations": [
       "примерно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 249,
@@ -3132,9 +2770,7 @@
     "translations": [
       "невероятный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 251,
@@ -3155,9 +2791,7 @@
       "впечатляющий",
       "выдающийся"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 253,
@@ -3166,9 +2800,7 @@
     "translations": [
       "запрещённый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 254,
@@ -3181,9 +2813,7 @@
       "помешанный",
       "эксцентричный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 255,
@@ -3208,9 +2838,7 @@
       "часто",
       "гораздо"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 257,
@@ -3288,9 +2916,7 @@
       "бухой",
       "полный чего-либо"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 263,
@@ -3300,9 +2926,7 @@
       "безумный",
       "сумасшедший"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 264,
@@ -3312,9 +2936,7 @@
       "истинный",
       "верный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 265,
@@ -3324,9 +2946,7 @@
       "вероятный",
       "правдоподобный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 266,
@@ -3338,9 +2958,7 @@
     ],
     "comparative": "wärmer",
     "superlative": "am wärmsten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 267,
@@ -3349,9 +2967,7 @@
     "translations": [
       "женский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 268,
@@ -3360,9 +2976,7 @@
     "translations": [
       "мягкий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 269,
@@ -3372,9 +2986,7 @@
       "белый",
       "бледный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 270,
@@ -3386,9 +2998,7 @@
       "далёкий",
       "обширний"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 271,
@@ -3398,9 +3008,7 @@
       "мало",
       "немного"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 272,
@@ -3411,9 +3019,7 @@
     ],
     "comparative": "wichtiger",
     "superlative": "am wichtigsten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 273,
@@ -3422,9 +3028,7 @@
     "translations": [
       "желанный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 274,
@@ -3433,9 +3037,7 @@
     "translations": [
       "ветреный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 275,
@@ -3446,9 +3048,7 @@
       "реальный",
       "настоящий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 276,
@@ -3459,9 +3059,7 @@
       "замечательный",
       "удивительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 277,
@@ -3497,9 +3095,7 @@
       "центральный",
       "центрально"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 280,
@@ -3509,9 +3105,7 @@
       "довольный",
       "удовлетворённый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 281,
@@ -3520,9 +3114,7 @@
     "translations": [
       "надежный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 282,
@@ -3584,9 +3176,7 @@
     "translations": [
       "второй"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 287,
@@ -3608,9 +3198,7 @@
     "translations": [
       "абстрактный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 289,
@@ -3619,9 +3207,7 @@
     "translations": [
       "разнообразный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 290,
@@ -3630,9 +3216,7 @@
     "translations": [
       "восьмой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 291,
@@ -3641,9 +3225,7 @@
     "translations": [
       "восьмая часть"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 292,
@@ -3665,9 +3247,7 @@
     "translations": [
       "восьмисотый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 294,
@@ -3687,9 +3267,7 @@
     "translations": [
       "восьмитысячный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 296,
@@ -3698,9 +3276,7 @@
     "translations": [
       "восемнадцатый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 297,
@@ -3709,9 +3285,7 @@
     "translations": [
       "восмидесятый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 298,
@@ -3720,9 +3294,7 @@
     "translations": [
       "африканский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 299,
@@ -3732,9 +3304,7 @@
       "аккуратный",
       "точный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 300,
@@ -3744,9 +3314,7 @@
       "активный",
       "энергичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 301,
@@ -3771,9 +3339,7 @@
       "всеобъемлющий",
       "универсальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 303,
@@ -3782,9 +3348,7 @@
     "translations": [
       "старомодный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 304,
@@ -3794,9 +3358,7 @@
       "античный",
       "древний"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 305,
@@ -3806,9 +3368,7 @@
       "бедный",
       "нищий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 306,
@@ -3819,9 +3379,7 @@
       "испуганный",
       "тревожный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 307,
@@ -3831,9 +3389,7 @@
       "досадный",
       "раздражающий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 308,
@@ -3843,9 +3399,7 @@
       "барокко",
       "барочный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 309,
@@ -3854,9 +3408,7 @@
     "translations": [
       "баварский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 310,
@@ -3877,9 +3429,7 @@
       "вдохновленный",
       "восторженный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 312,
@@ -3889,9 +3439,7 @@
       "знаменитый",
       "известный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 313,
@@ -3901,9 +3449,7 @@
       "озабоченный",
       "обеспокоенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 314,
@@ -3912,9 +3458,7 @@
     "translations": [
       "пьяный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 315,
@@ -3930,9 +3474,7 @@
       "непрозрачный",
       "пустой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 316,
@@ -3943,9 +3485,7 @@
       "светловолосый",
       "светлый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 317,
@@ -3958,9 +3498,7 @@
       "явный",
       "ясный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 318,
@@ -3969,9 +3507,7 @@
     "translations": [
       "немецкоязычный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 319,
@@ -3983,9 +3519,7 @@
       "опухший",
       "закадычный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 320,
@@ -3995,9 +3529,7 @@
       "двойной",
       "удвоенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 321,
@@ -4007,9 +3539,7 @@
       "тройной",
       "троекратный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 322,
@@ -4018,9 +3548,7 @@
     "translations": [
       "трёхсотый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 323,
@@ -4029,9 +3557,7 @@
     "translations": [
       "трижды"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 324,
@@ -4040,9 +3566,7 @@
     "translations": [
       "тридцатый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 325,
@@ -4052,9 +3576,7 @@
       "трехтысячный",
       "трёхтысячный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 326,
@@ -4063,9 +3585,7 @@
     "translations": [
       "тринадцатый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 327,
@@ -4075,9 +3595,7 @@
       "неотложный",
       "срочный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 328,
@@ -4086,9 +3604,7 @@
     "translations": [
       "треть"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 329,
@@ -4101,9 +3617,7 @@
       "скудный",
       "слабый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 330,
@@ -4114,9 +3628,7 @@
       "средний",
       "заурядный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 331,
@@ -4126,9 +3638,7 @@
       "прозрачный",
       "гласный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 332,
@@ -4137,9 +3647,7 @@
     "translations": [
       "эффективный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 333,
@@ -4151,9 +3659,7 @@
       "одинаковый",
       "равный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 334,
@@ -4162,9 +3668,7 @@
     "translations": [
       "эгоистичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 335,
@@ -4176,9 +3680,7 @@
       "однократный",
       "превосходный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 336,
@@ -4188,9 +3690,7 @@
       "одинокий",
       "пустынный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 337,
@@ -4200,9 +3700,7 @@
       "единственный",
       "только"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 338,
@@ -4211,9 +3709,7 @@
     "translations": [
       "электрический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 339,
@@ -4222,9 +3718,7 @@
     "translations": [
       "электронный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 340,
@@ -4233,9 +3727,7 @@
     "translations": [
       "одиннадцатикратный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 341,
@@ -4244,9 +3736,7 @@
     "translations": [
       "одиннадцатый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 342,
@@ -4256,9 +3746,7 @@
       "одиннадцатая часть",
       "одиннадцатая"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 343,
@@ -4267,9 +3755,7 @@
     "translations": [
       "эмоциональный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 344,
@@ -4278,9 +3764,7 @@
     "translations": [
       "рекомендуемый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 345,
@@ -4290,9 +3774,7 @@
       "тесный",
       "узкий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 346,
@@ -4303,9 +3785,7 @@
       "отдаленный",
       "удаленный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 347,
@@ -4338,9 +3818,7 @@
     "translations": [
       "достижимый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 350,
@@ -4349,9 +3827,7 @@
     "translations": [
       "взрослый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 351,
@@ -4360,9 +3836,7 @@
     "translations": [
       "всегда"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 352,
@@ -4373,9 +3847,7 @@
       "прецизионный",
       "экспактный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 353,
@@ -4385,9 +3857,7 @@
       "высокие требования",
       "особенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 354,
@@ -4421,9 +3891,7 @@
       "фантастический",
       "замечательный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 357,
@@ -4435,9 +3903,7 @@
       "сомнительный",
       "тухлый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 358,
@@ -4447,9 +3913,7 @@
       "далёкий",
       "дальний"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 359,
@@ -4462,9 +3926,7 @@
       "непоколебимый",
       "твёрдый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 360,
@@ -4477,9 +3939,7 @@
       "крутой",
       "тучный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 361,
@@ -4490,9 +3950,7 @@
       "быть в форме",
       "в хорошей форме"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 362,
@@ -4502,9 +3960,7 @@
       "ловко",
       "неизменный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 363,
@@ -4513,9 +3969,7 @@
     "translations": [
       "гибкий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 364,
@@ -4525,9 +3979,7 @@
       "бесперебойный",
       "плавный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 365,
@@ -4549,9 +4001,7 @@
       "добровольный",
       "добровольно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 367,
@@ -4573,9 +4023,7 @@
     "translations": [
       "пятикратный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 369,
@@ -4584,9 +4032,7 @@
     "translations": [
       "пятисотый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 370,
@@ -4595,9 +4041,7 @@
     "translations": [
       "пятикратный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 371,
@@ -4606,9 +4050,7 @@
     "translations": [
       "пятитысячный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 372,
@@ -4617,9 +4059,7 @@
     "translations": [
       "пятый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 373,
@@ -4628,9 +4068,7 @@
     "translations": [
       "одна пятая"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 374,
@@ -4639,9 +4077,7 @@
     "translations": [
       "пятнадцатый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 375,
@@ -4650,9 +4086,7 @@
     "translations": [
       "пятидесятый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 376,
@@ -4662,9 +4096,7 @@
       "страшный",
       "ужасный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 377,
@@ -4673,9 +4105,7 @@
     "translations": [
       "опасный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 378,
@@ -4685,9 +4115,7 @@
       "глухой",
       "неслышащий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 379,
@@ -4699,9 +4127,7 @@
       "вместе",
       "сообща"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 380,
@@ -4712,9 +4138,7 @@
       "в целом",
       "обычно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 381,
@@ -4723,9 +4147,7 @@
     "translations": [
       "гениальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 382,
@@ -4734,9 +4156,7 @@
     "translations": [
       "географически"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 383,
@@ -4756,9 +4176,7 @@
     "translations": [
       "напряженный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 385,
@@ -4768,9 +4186,7 @@
       "алчный",
       "жадный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 386,
@@ -4790,9 +4206,7 @@
     "translations": [
       "под рукой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 388,
@@ -4802,9 +4216,7 @@
       "замечательный",
       "великолепный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 389,
@@ -4814,9 +4226,7 @@
       "частый",
       "часто"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 390,
@@ -4825,9 +4235,7 @@
     "translations": [
       "половина"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 391,
@@ -4837,9 +4245,7 @@
       "главный",
       "основной"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 392,
@@ -4849,9 +4255,7 @@
       "суетливый",
       "торопливый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 393,
@@ -4860,9 +4264,7 @@
     "translations": [
       "светло-голубой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 394,
@@ -4872,9 +4274,7 @@
       "прекрасный",
       "великолепный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 395,
@@ -4883,9 +4283,7 @@
     "translations": [
       "исторический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 396,
@@ -4895,9 +4293,7 @@
       "вежливый",
       "учтивый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 397,
@@ -4906,9 +4302,7 @@
     "translations": [
       "стократный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 398,
@@ -4917,9 +4311,7 @@
     "translations": [
       "сотый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 399,
@@ -4928,9 +4320,7 @@
     "translations": [
       "одна сотая"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 400,
@@ -4939,9 +4329,7 @@
     "translations": [
       "стотысячный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 401,
@@ -4951,9 +4339,7 @@
       "интеллектуальный",
       "умный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 402,
@@ -4962,9 +4348,7 @@
     "translations": [
       "интенсивный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 403,
@@ -4973,9 +4357,7 @@
     "translations": [
       "соответствующий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 404,
@@ -4985,9 +4367,7 @@
       "разумный",
       "умный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 405,
@@ -4996,9 +4376,7 @@
     "translations": [
       "короткий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 406,
@@ -5008,9 +4386,7 @@
       "полный",
       "комплектный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 407,
@@ -5021,9 +4397,7 @@
       "сложный",
       "трудный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 408,
@@ -5032,9 +4406,7 @@
     "translations": [
       "последовательный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 409,
@@ -5044,9 +4416,7 @@
       "крутой",
       "офигенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 410,
@@ -5055,9 +4425,7 @@
     "translations": [
       "критический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 411,
@@ -5069,9 +4437,7 @@
       "сдержанный",
       "замкнутый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 412,
@@ -5080,9 +4446,7 @@
     "translations": [
       "пожизненный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 413,
@@ -5091,9 +4455,7 @@
     "translations": [
       "прямой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 414,
@@ -5104,9 +4466,7 @@
       "легкий",
       "непринужденный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 415,
@@ -5116,9 +4476,7 @@
       "логичный",
       "логический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 416,
@@ -5127,9 +4485,7 @@
     "translations": [
       "люксембургский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 417,
@@ -5149,9 +4505,7 @@
     "translations": [
       "меланхоличный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 419,
@@ -5173,9 +4527,7 @@
       "монотонный",
       "однообразный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 421,
@@ -5184,9 +4536,7 @@
     "translations": [
       "устный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 422,
@@ -5196,9 +4546,7 @@
       "такой же",
       "тот же"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 423,
@@ -5209,9 +4557,7 @@
     ],
     "comparative": "näher",
     "superlative": "am nächsten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 424,
@@ -5220,9 +4566,7 @@
     "translations": [
       "туманный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 425,
@@ -5231,9 +4575,7 @@
     "translations": [
       "неприятный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 426,
@@ -5242,9 +4584,7 @@
     "translations": [
       "любопытный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 427,
@@ -5253,9 +4593,7 @@
     "translations": [
       "девятикратный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 428,
@@ -5264,9 +4602,7 @@
     "translations": [
       "девятисотый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 429,
@@ -5275,9 +4611,7 @@
     "translations": [
       "девять раз"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 430,
@@ -5286,9 +4620,7 @@
     "translations": [
       "девятитысячный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 431,
@@ -5297,9 +4629,7 @@
     "translations": [
       "девятый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 432,
@@ -5309,9 +4639,7 @@
       "девятый",
       "девятая"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 433,
@@ -5320,9 +4648,7 @@
     "translations": [
       "девятнадцатый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 434,
@@ -5331,9 +4657,7 @@
     "translations": [
       "девяностый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 435,
@@ -5342,9 +4666,7 @@
     "translations": [
       "нейтральный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 436,
@@ -5353,9 +4675,7 @@
     "translations": [
       "необходимый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 437,
@@ -5364,9 +4684,7 @@
     "translations": [
       "оптимистический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 438,
@@ -5377,9 +4695,7 @@
       "порядочный",
       "упорядоченный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 439,
@@ -5394,9 +4710,7 @@
       "остроумный",
       "умный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 440,
@@ -5417,9 +4731,7 @@
     "translations": [
       "австрийский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 442,
@@ -5429,9 +4741,7 @@
       "парный",
       "чётный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 443,
@@ -5441,9 +4751,7 @@
       "неприятный",
       "педантичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 444,
@@ -5465,9 +4773,7 @@
     "translations": [
       "пессимистический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 446,
@@ -5477,9 +4783,7 @@
       "легкий в уходе",
       "непривередливый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 447,
@@ -5490,9 +4794,7 @@
       "внезапный",
       "неожиданный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 448,
@@ -5502,9 +4804,7 @@
       "поэтический",
       "поэтичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 449,
@@ -5525,9 +4825,7 @@
       "быстрый",
       "скорый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 451,
@@ -5537,9 +4835,7 @@
       "реалистичный",
       "реалистический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 452,
@@ -5560,9 +4856,7 @@
     "translations": [
       "богатый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 454,
@@ -5571,9 +4865,7 @@
     "translations": [
       "чистый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 455,
@@ -5583,9 +4875,7 @@
       "огромный",
       "гигантский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 456,
@@ -5595,9 +4885,7 @@
       "рок",
       "роковой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 457,
@@ -5607,9 +4895,7 @@
       "розовый",
       "гомосексуальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 458,
@@ -5618,9 +4904,7 @@
     "translations": [
       "саксонский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 459,
@@ -5629,9 +4913,7 @@
     "translations": [
       "солёный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 460,
@@ -5640,9 +4922,7 @@
     "translations": [
       "вредный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 461,
@@ -5654,9 +4934,7 @@
       "в боевой готовности",
       "в боевом состоянии"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 462,
@@ -5666,9 +4944,7 @@
       "отвратительный",
       "ужасный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 463,
@@ -5690,9 +4966,7 @@
     "translations": [
       "ужасный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 465,
@@ -5701,9 +4975,7 @@
     "translations": [
       "письменный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 466,
@@ -5715,9 +4987,7 @@
       "робкий",
       "стеснительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 467,
@@ -5728,9 +4998,7 @@
     ],
     "comparative": "schwächer",
     "superlative": "am schwächsten",
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 468,
@@ -5739,9 +5007,7 @@
     "translations": [
       "беременная"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 469,
@@ -5750,9 +5016,7 @@
     "translations": [
       "швейцарский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 470,
@@ -5762,9 +5026,7 @@
       "сложный",
       "трудно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 471,
@@ -5773,9 +5035,7 @@
     "translations": [
       "шестикратный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 472,
@@ -5784,9 +5044,7 @@
     "translations": [
       "шестьсотый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 473,
@@ -5796,9 +5054,7 @@
       "шестикратный",
       "шестиразовый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 474,
@@ -5807,9 +5063,7 @@
     "translations": [
       "шеститысячный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 475,
@@ -5818,9 +5072,7 @@
     "translations": [
       "шестой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 476,
@@ -5829,9 +5081,7 @@
     "translations": [
       "шестая часть"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 477,
@@ -5840,9 +5090,7 @@
     "translations": [
       "шестнадцатый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 478,
@@ -5851,9 +5099,7 @@
     "translations": [
       "шестидесятый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 479,
@@ -5862,9 +5108,7 @@
     "translations": [
       "слабовидящий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 480,
@@ -5874,9 +5118,7 @@
       "редкий",
       "редко"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 481,
@@ -5899,9 +5141,7 @@
       "самоуверенный",
       "уверенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 483,
@@ -5910,9 +5150,7 @@
     "translations": [
       "семикратный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 484,
@@ -5921,9 +5159,7 @@
     "translations": [
       "семисотый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 485,
@@ -5932,9 +5168,7 @@
     "translations": [
       "семикратный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 486,
@@ -5943,9 +5177,7 @@
     "translations": [
       "семитысячный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 487,
@@ -5954,9 +5186,7 @@
     "translations": [
       "седьмой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 488,
@@ -5965,9 +5195,7 @@
     "translations": [
       "седьмой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 489,
@@ -5977,9 +5205,7 @@
       "седьмой",
       "седьмая"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 490,
@@ -5988,9 +5214,7 @@
     "translations": [
       "семнадцатый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 491,
@@ -5999,9 +5223,7 @@
     "translations": [
       "семидесятый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 492,
@@ -6023,9 +5245,7 @@
     "translations": [
       "скептичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 494,
@@ -6034,9 +5254,7 @@
     "translations": [
       "так называемый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 495,
@@ -6045,9 +5263,7 @@
     "translations": [
       "солнечный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 496,
@@ -6057,9 +5273,7 @@
       "увлекательный",
       "захватывающий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 497,
@@ -6068,9 +5282,7 @@
     "translations": [
       "стабильный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 498,
@@ -6079,9 +5291,7 @@
     "translations": [
       "постоянный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 499,
@@ -6091,9 +5301,7 @@
       "неподвижный",
       "неизменный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 500,
@@ -6102,9 +5310,7 @@
     "translations": [
       "без стресса"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 501,
@@ -6114,9 +5320,7 @@
       "приятный",
       "симпатичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 502,
@@ -6125,9 +5329,7 @@
     "translations": [
       "многократный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 503,
@@ -6136,9 +5338,7 @@
     "translations": [
       "тысячный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 504,
@@ -6147,9 +5347,7 @@
     "translations": [
       "одна тысячная"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 505,
@@ -6158,9 +5356,7 @@
     "translations": [
       "технический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 506,
@@ -6171,9 +5367,7 @@
       "низкий",
       "тёмный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 507,
@@ -6182,9 +5376,7 @@
     "translations": [
       "традиционный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 508,
@@ -6194,9 +5386,7 @@
       "верный",
       "преданный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 509,
@@ -6205,9 +5395,7 @@
     "translations": [
       "сухой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 510,
@@ -6216,9 +5404,7 @@
     "translations": [
       "неприятный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 511,
@@ -6241,9 +5427,7 @@
       "неподходящий",
       "неприемлемый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 513,
@@ -6252,9 +5436,7 @@
     "translations": [
       "невыносимый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 514,
@@ -6276,9 +5458,7 @@
     "translations": [
       "нетерпеливый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 516,
@@ -6298,9 +5478,7 @@
     "translations": [
       "жуткий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 518,
@@ -6309,9 +5487,7 @@
     "translations": [
       "невежливый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 519,
@@ -6321,9 +5497,7 @@
       "безынтересный",
       "незанимательный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 520,
@@ -6333,9 +5507,7 @@
       "неактуальный",
       "устаревший"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 521,
@@ -6348,9 +5520,7 @@
       "невыполнимый",
       "нестерпимый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 522,
@@ -6359,9 +5529,7 @@
     "translations": [
       "неестественный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 523,
@@ -6371,9 +5539,7 @@
       "непрактичный",
       "неудобный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 524,
@@ -6383,9 +5549,7 @@
       "беспокойный",
       "неспокойный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 525,
@@ -6394,9 +5558,7 @@
     "translations": [
       "неуверенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 526,
@@ -6419,9 +5581,7 @@
     "translations": [
       "неразрывный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 528,
@@ -6430,9 +5590,7 @@
     "translations": [
       "нетипичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 529,
@@ -6441,9 +5599,7 @@
     "translations": [
       "недовольный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 530,
@@ -6452,9 +5608,7 @@
     "translations": [
       "четырехкратный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 531,
@@ -6464,9 +5618,7 @@
       "четырехсотый",
       "четыреста"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 532,
@@ -6475,9 +5627,7 @@
     "translations": [
       "четыре раза"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 533,
@@ -6486,9 +5636,7 @@
     "translations": [
       "четырехтысячный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 534,
@@ -6497,9 +5645,7 @@
     "translations": [
       "четвёртый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 535,
@@ -6508,9 +5654,7 @@
     "translations": [
       "четверть"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 536,
@@ -6519,9 +5663,7 @@
     "translations": [
       "четырнадцатый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 537,
@@ -6530,9 +5672,7 @@
     "translations": [
       "сороковой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 538,
@@ -6545,9 +5685,7 @@
       "полный",
       "совершенно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 539,
@@ -6557,9 +5695,7 @@
       "благоразумный",
       "осторожно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 540,
@@ -6569,9 +5705,7 @@
       "бодрый",
       "бодрствующий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 541,
@@ -6592,9 +5726,7 @@
       "дополнительная",
       "дополнительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 543,
@@ -6603,9 +5735,7 @@
     "translations": [
       "всемирный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 544,
@@ -6616,9 +5746,7 @@
       "бешеный",
       "бушующий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 545,
@@ -6629,9 +5757,7 @@
       "смешной",
       "остроумный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 546,
@@ -6641,9 +5767,7 @@
       "свирепый",
       "яростный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 547,
@@ -6652,9 +5776,7 @@
     "translations": [
       "прекрасный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 548,
@@ -6674,9 +5796,7 @@
     "translations": [
       "десятикратный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 550,
@@ -6685,9 +5805,7 @@
     "translations": [
       "десятикратный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 551,
@@ -6696,9 +5814,7 @@
     "translations": [
       "десятитысячный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 552,
@@ -6707,9 +5823,7 @@
     "translations": [
       "десятый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 553,
@@ -6718,9 +5832,7 @@
     "translations": [
       "одна десятая"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 554,
@@ -6729,9 +5841,7 @@
     "translations": [
       "довольно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 555,
@@ -6740,9 +5850,7 @@
     "translations": [
       "случайный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 556,
@@ -6751,9 +5859,7 @@
     "translations": [
       "двадцатый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 557,
@@ -6763,9 +5869,7 @@
       "двукратный",
       "двойной"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 558,
@@ -6774,9 +5878,7 @@
     "translations": [
       "двухсотый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 559,
@@ -6786,9 +5888,7 @@
       "дважды",
       "двукратный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 560,
@@ -6797,9 +5897,7 @@
     "translations": [
       "двухтысячный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 561,
@@ -6808,9 +5906,7 @@
     "translations": [
       "двенадцатикратный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 562,
@@ -6819,9 +5915,7 @@
     "translations": [
       "двенадцатый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 563,
@@ -6831,9 +5925,7 @@
       "двенадцатая часть",
       "двенадцатая"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 564,
@@ -6854,9 +5946,7 @@
     "translations": [
       "зависимый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 566,
@@ -6865,9 +5955,7 @@
     "translations": [
       "абсолютный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 567,
@@ -6888,9 +5976,7 @@
     "translations": [
       "повседневный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 569,
@@ -6899,9 +5985,7 @@
     "translations": [
       "американский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 570,
@@ -6911,9 +5995,7 @@
       "приятный",
       "приятно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 571,
@@ -6922,9 +6004,7 @@
     "translations": [
       "присутствующий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 572,
@@ -6934,9 +6014,7 @@
       "выделяющийся",
       "необычный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 573,
@@ -6945,9 +6023,7 @@
     "translations": [
       "внимательный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 574,
@@ -6956,9 +6032,7 @@
     "translations": [
       "без исключений"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 575,
@@ -6968,9 +6042,7 @@
       "выразительный",
       "информативный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 576,
@@ -6979,9 +6051,7 @@
     "translations": [
       "исключительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 577,
@@ -6991,9 +6061,7 @@
       "необычный",
       "особенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 578,
@@ -7014,9 +6082,7 @@
       "едкий",
       "разъедающий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 580,
@@ -7027,9 +6093,7 @@
       "наружный",
       "поверхностный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 581,
@@ -7038,9 +6102,7 @@
     "translations": [
       "скоро"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 582,
@@ -7049,9 +6111,7 @@
     "translations": [
       "банальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 583,
@@ -7060,9 +6120,7 @@
     "translations": [
       "нуждающийся"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 584,
@@ -7071,9 +6129,7 @@
     "translations": [
       "удовлетворительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 585,
@@ -7082,9 +6138,7 @@
     "translations": [
       "ограниченный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 586,
@@ -7116,9 +6170,7 @@
     "translations": [
       "готовый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 589,
@@ -7139,9 +6191,7 @@
       "беспокойный",
       "тревожный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 591,
@@ -7150,9 +6200,7 @@
     "translations": [
       "биологический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 592,
@@ -7161,9 +6209,7 @@
     "translations": [
       "бледный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 593,
@@ -7172,9 +6218,7 @@
     "translations": [
       "бледный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 594,
@@ -7195,9 +6239,7 @@
     "translations": [
       "федеральный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 596,
@@ -7207,9 +6249,7 @@
       "прошедший",
       "тогдашний"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 597,
@@ -7218,9 +6258,7 @@
     "translations": [
       "благодарный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 598,
@@ -7230,9 +6268,7 @@
       "долговечный",
       "постоянный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 599,
@@ -7242,9 +6278,7 @@
       "постоянный",
       "непрерывный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 600,
@@ -7265,9 +6299,7 @@
     "translations": [
       "диетический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 602,
@@ -7277,9 +6309,7 @@
       "плотный",
       "густой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 603,
@@ -7289,9 +6319,7 @@
       "цифровой",
       "цифровое"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 604,
@@ -7301,9 +6329,7 @@
       "дипломатический",
       "дипломатичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 605,
@@ -7312,9 +6338,7 @@
     "translations": [
       "темноволосый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 606,
@@ -7323,9 +6347,7 @@
     "translations": [
       "дюжина"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 607,
@@ -7337,9 +6359,7 @@
       "плоский",
       "равный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 608,
@@ -7348,9 +6368,7 @@
     "translations": [
       "эффективный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 609,
@@ -7372,9 +6390,7 @@
       "добровольный",
       "волонтерский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 611,
@@ -7383,9 +6399,7 @@
     "translations": [
       "ревнивый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 612,
@@ -7394,9 +6408,7 @@
     "translations": [
       "ясный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 613,
@@ -7405,9 +6417,7 @@
     "translations": [
       "единый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 614,
@@ -7417,9 +6427,7 @@
       "отдельный",
       "индивидуальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 615,
@@ -7430,9 +6438,7 @@
       "неповторимый",
       "уникальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 616,
@@ -7441,9 +6447,7 @@
     "translations": [
       "железный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 617,
@@ -7452,9 +6456,7 @@
     "translations": [
       "отвратительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 618,
@@ -7463,9 +6465,7 @@
     "translations": [
       "окончательный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 619,
@@ -7475,9 +6475,7 @@
       "бесконечный",
       "непрерывный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 620,
@@ -7487,9 +6485,7 @@
       "поломанный",
       "раскрошившийся"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 621,
@@ -7498,9 +6494,7 @@
     "translations": [
       "необходимый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 622,
@@ -7510,9 +6504,7 @@
       "восстанавливающий",
       "релаксирующий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 623,
@@ -7521,9 +6513,7 @@
     "translations": [
       "серьезный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 624,
@@ -7533,9 +6523,7 @@
       "серьёзный",
       "всерьёз"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 625,
@@ -7545,9 +6533,7 @@
       "вероятно",
       "возможный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 626,
@@ -7557,9 +6543,7 @@
       "экзотический",
       "экзотичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 627,
@@ -7570,9 +6554,7 @@
       "крайний",
       "чрезмерный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 628,
@@ -7584,9 +6566,7 @@
       "необходимый",
       "предназначенный для борьбы или уничтожения"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 629,
@@ -7596,9 +6576,7 @@
       "креативный",
       "фантазийный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 630,
@@ -7609,9 +6587,7 @@
       "яркий",
       "образный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 631,
@@ -7621,9 +6597,7 @@
       "праздничный",
       "торжественный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 632,
@@ -7632,9 +6606,7 @@
     "translations": [
       "жирный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 633,
@@ -7643,9 +6615,7 @@
     "translations": [
       "влажный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 634,
@@ -7655,9 +6625,7 @@
       "финансовый",
       "денежный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 635,
@@ -7669,9 +6637,7 @@
       "отсталый",
       "угрюмый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 636,
@@ -7681,9 +6647,7 @@
       "плоский",
       "неглубокий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 637,
@@ -7693,9 +6657,7 @@
       "жидкий",
       "текучий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 638,
@@ -7717,9 +6679,7 @@
       "наглый",
       "нахальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 640,
@@ -7728,9 +6688,7 @@
     "translations": [
       "плодовитый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 641,
@@ -7739,9 +6697,7 @@
     "translations": [
       "терпеливый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 642,
@@ -7751,9 +6707,7 @@
       "подходящий",
       "пригодный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 643,
@@ -7783,9 +6737,7 @@
       "плодородный",
       "страстный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 645,
@@ -7794,9 +6746,7 @@
     "translations": [
       "пронзительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 646,
@@ -7805,9 +6755,7 @@
     "translations": [
       "геометрический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 647,
@@ -7816,9 +6764,7 @@
     "translations": [
       "ухоженный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 648,
@@ -7827,9 +6773,7 @@
     "translations": [
       "упорядоченный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 649,
@@ -7841,9 +6785,7 @@
       "небольшой",
       "низкий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 650,
@@ -7852,9 +6794,7 @@
     "translations": [
       "весь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 651,
@@ -7863,9 +6803,7 @@
     "translations": [
       "безвкусный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 652,
@@ -7876,9 +6814,7 @@
       "обыкновенный",
       "нормальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 653,
@@ -7899,9 +6835,7 @@
       "ядовитый",
       "отравленный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 655,
@@ -7911,9 +6845,7 @@
       "гладкий",
       "ровно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 656,
@@ -7934,9 +6866,7 @@
       "неизменный",
       "постоянный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 658,
@@ -7947,9 +6877,7 @@
       "всеобъемлющий",
       "мировой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 659,
@@ -7958,9 +6886,7 @@
     "translations": [
       "графический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 660,
@@ -7969,9 +6895,7 @@
     "translations": [
       "грандиозный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 661,
@@ -7981,9 +6905,7 @@
       "щедрый",
       "великодушный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 662,
@@ -7994,9 +6916,7 @@
       "тщательный",
       "глубокий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 663,
@@ -8006,9 +6926,7 @@
       "долговечный",
       "прочный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 664,
@@ -8019,9 +6937,7 @@
       "секретный",
       "скрытный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 665,
@@ -8031,9 +6947,7 @@
       "выдающийся",
       "замечательный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 666,
@@ -8058,9 +6972,7 @@
       "с юмором",
       "смешной"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 668,
@@ -8092,9 +7004,7 @@
     "translations": [
       "индейский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 671,
@@ -8104,9 +7014,7 @@
       "по содержанию",
       "содержательный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 672,
@@ -8116,9 +7024,7 @@
       "глубокий",
       "интимный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 673,
@@ -8140,9 +7046,7 @@
       "нынешний",
       "теперешний"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 675,
@@ -8151,9 +7055,7 @@
     "translations": [
       "католический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 676,
@@ -8178,9 +7080,7 @@
       "комфортный",
       "удобный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 678,
@@ -8189,9 +7089,7 @@
     "translations": [
       "коммерческий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 679,
@@ -8200,9 +7098,7 @@
     "translations": [
       "компетентный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 680,
@@ -8211,9 +7107,7 @@
     "translations": [
       "консервативный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 681,
@@ -8222,9 +7116,7 @@
     "translations": [
       "постоянный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 682,
@@ -8233,9 +7125,7 @@
     "translations": [
       "сосредоточенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 683,
@@ -8244,9 +7134,7 @@
     "translations": [
       "драгоценный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 684,
@@ -8256,9 +7144,7 @@
       "сильный",
       "ядрёный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 685,
@@ -8267,9 +7153,7 @@
     "translations": [
       "бессильный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 686,
@@ -8278,9 +7162,7 @@
     "translations": [
       "художественный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 687,
@@ -8301,9 +7183,7 @@
     "translations": [
       "кулинарный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 689,
@@ -8312,9 +7192,7 @@
     "translations": [
       "краткосрочный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 690,
@@ -8323,9 +7201,7 @@
     "translations": [
       "долгосрочный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 691,
@@ -8334,9 +7210,7 @@
     "translations": [
       "чуть тёплый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 692,
@@ -8346,9 +7220,7 @@
       "достойный жизни",
       "жизнеспособный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 693,
@@ -8357,9 +7229,7 @@
     "translations": [
       "легальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 694,
@@ -8370,9 +7240,7 @@
       "худой",
       "постный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 695,
@@ -8381,9 +7249,7 @@
     "translations": [
       "мелодичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 696,
@@ -8394,9 +7260,7 @@
       "человеческий",
       "человечный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 697,
@@ -8406,9 +7270,7 @@
       "умственный",
       "ментальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 698,
@@ -8418,9 +7280,7 @@
       "странный",
       "удивительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 699,
@@ -8429,9 +7289,7 @@
     "translations": [
       "средневековый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 700,
@@ -8441,9 +7299,7 @@
       "в данный момент",
       "сейчас"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 701,
@@ -8452,9 +7308,7 @@
     "translations": [
       "мотивированный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 702,
@@ -8487,9 +7341,7 @@
     "translations": [
       "ночной"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 705,
@@ -8498,9 +7350,7 @@
     "translations": [
       "национальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 706,
@@ -8509,9 +7359,7 @@
     "translations": [
       "завистливый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 707,
@@ -8520,9 +7368,7 @@
     "translations": [
       "без зависти"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 708,
@@ -8532,9 +7378,7 @@
       "низкий",
       "низменный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 709,
@@ -8543,9 +7387,7 @@
     "translations": [
       "северный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 710,
@@ -8555,9 +7397,7 @@
       "необходимый",
       "нужный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 711,
@@ -8567,9 +7407,7 @@
       "очевидный",
       "явный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 712,
@@ -8578,9 +7416,7 @@
     "translations": [
       "олимпийский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 713,
@@ -8590,9 +7426,7 @@
       "оригинальный",
       "первоначальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 714,
@@ -8601,9 +7435,7 @@
     "translations": [
       "экологический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 715,
@@ -8612,9 +7444,7 @@
     "translations": [
       "восточный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 716,
@@ -8623,9 +7453,7 @@
     "translations": [
       "пantomимический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 717,
@@ -8635,9 +7463,7 @@
       "параллельный",
       "параллель"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 718,
@@ -8646,9 +7472,7 @@
     "translations": [
       "пассивный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 719,
@@ -8658,9 +7482,7 @@
       "умный",
       "хитрый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 720,
@@ -8669,9 +7491,7 @@
     "translations": [
       "политический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 721,
@@ -8680,9 +7500,7 @@
     "translations": [
       "принципиальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 722,
@@ -8691,9 +7509,7 @@
     "translations": [
       "проблематичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 723,
@@ -8702,9 +7518,7 @@
     "translations": [
       "чистый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 724,
@@ -8713,9 +7527,7 @@
     "translations": [
       "качественный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 725,
@@ -8725,9 +7537,7 @@
       "диагональный",
       "косой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 726,
@@ -8738,9 +7548,7 @@
       "бешеный",
       "яростный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 727,
@@ -8774,9 +7582,7 @@
     "translations": [
       "региональный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 730,
@@ -8785,9 +7591,7 @@
     "translations": [
       "дождливый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 731,
@@ -8798,9 +7602,7 @@
       "готовый",
       "спелый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 732,
@@ -8823,9 +7625,7 @@
       "относительно",
       "сравнительно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 734,
@@ -8835,9 +7635,7 @@
       "значимый",
       "существенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 735,
@@ -8859,9 +7657,7 @@
       "очевидный",
       "кажущийся"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 737,
@@ -8870,9 +7666,7 @@
     "translations": [
       "элегантный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 738,
@@ -8882,9 +7676,7 @@
       "кривой",
       "косой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 739,
@@ -8894,9 +7686,7 @@
       "стройный",
       "тонкий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 740,
@@ -8907,9 +7697,7 @@
       "хитрый",
       "толковый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 741,
@@ -8920,9 +7708,7 @@
       "бедный",
       "скудный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 742,
@@ -8940,9 +7726,7 @@
       "наклонно",
       "наклонное"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 743,
@@ -8952,9 +7736,7 @@
       "виновный",
       "обязанный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 744,
@@ -8963,9 +7745,7 @@
     "translations": [
       "бешкольный (выходной)"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 745,
@@ -8974,9 +7754,7 @@
     "translations": [
       "помутнение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 746,
@@ -8985,9 +7763,7 @@
     "translations": [
       "душный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 747,
@@ -8997,9 +7773,7 @@
       "домашний",
       "самодельный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 748,
@@ -9009,9 +7783,7 @@
       "очевидный",
       "само собой разумеющийся"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 749,
@@ -9021,9 +7793,7 @@
       "необычный",
       "странный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 750,
@@ -9047,9 +7817,7 @@
       "надежный",
       "солидный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 752,
@@ -9058,9 +7826,7 @@
     "translations": [
       "видимый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 753,
@@ -9085,9 +7851,7 @@
       "хитрый",
       "элегантный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 755,
@@ -9107,9 +7871,7 @@
     "translations": [
       "экономно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 757,
@@ -9118,9 +7880,7 @@
     "translations": [
       "особенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 758,
@@ -9132,9 +7892,7 @@
       "остро",
       "язвительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 759,
@@ -9143,9 +7901,7 @@
     "translations": [
       "спонтанный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 760,
@@ -9154,9 +7910,7 @@
     "translations": [
       "безмолвный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 761,
@@ -9176,9 +7930,7 @@
     "translations": [
       "городской"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 763,
@@ -9187,9 +7939,7 @@
     "translations": [
       "статистический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 764,
@@ -9199,9 +7949,7 @@
       "крутой",
       "дальний"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 765,
@@ -9211,9 +7959,7 @@
       "в бешенстве",
       "в ярости"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 766,
@@ -9223,9 +7969,7 @@
       "гордый",
       "высокомерный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 767,
@@ -9234,9 +7978,7 @@
     "translations": [
       "наказуемый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 768,
@@ -9245,9 +7987,7 @@
     "translations": [
       "стратегический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 769,
@@ -9256,9 +7996,7 @@
     "translations": [
       "ежечасно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 770,
@@ -9267,9 +8005,7 @@
     "translations": [
       "бурный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 771,
@@ -9279,9 +8015,7 @@
       "немой",
       "молчаливый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 772,
@@ -9301,9 +8035,7 @@
     "translations": [
       "зависимый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 774,
@@ -9312,9 +8044,7 @@
     "translations": [
       "южный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 775,
@@ -9324,9 +8054,7 @@
       "очень быстрый",
       "супербыстрый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 776,
@@ -9335,9 +8063,7 @@
     "translations": [
       "символический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 777,
@@ -9361,9 +8087,7 @@
       "долгий",
       "многодневный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 779,
@@ -9390,9 +8114,7 @@
       "тематический",
       "тематически"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 781,
@@ -9401,9 +8123,7 @@
     "translations": [
       "теоретический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 782,
@@ -9435,9 +8155,7 @@
     "translations": [
       "смертельный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 785,
@@ -9446,9 +8164,7 @@
     "translations": [
       "толерантный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 786,
@@ -9457,9 +8173,7 @@
     "translations": [
       "туристический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 787,
@@ -9468,9 +8182,7 @@
     "translations": [
       "трагический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 788,
@@ -9480,9 +8192,7 @@
       "восхитительный",
       "сказочный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 789,
@@ -9502,9 +8212,7 @@
     "translations": [
       "обратный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 791,
@@ -9525,9 +8233,7 @@
     "translations": [
       "независимый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 793,
@@ -9536,9 +8242,7 @@
     "translations": [
       "неизвестный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 794,
@@ -9547,9 +8251,7 @@
     "translations": [
       "неудобный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 795,
@@ -9559,9 +8261,7 @@
       "нечеткий",
       "неясный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 796,
@@ -9571,9 +8271,7 @@
       "бестактный",
       "недипломатичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 797,
@@ -9593,9 +8291,7 @@
     "translations": [
       "несправедливый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 799,
@@ -9604,9 +8300,7 @@
     "translations": [
       "необычный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 800,
@@ -9616,9 +8310,7 @@
       "нерегулярный",
       "неправильный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 801,
@@ -9628,9 +8320,7 @@
       "непобедимый",
       "несокрушимый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 802,
@@ -9639,9 +8329,7 @@
     "translations": [
       "невидимый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 803,
@@ -9650,9 +8338,7 @@
     "translations": [
       "неверный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 804,
@@ -9662,9 +8348,7 @@
       "недостоверный",
       "ненадежный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 805,
@@ -9694,9 +8378,7 @@
       "чрезмерный",
       "избыточный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 807,
@@ -9705,9 +8387,7 @@
     "translations": [
       "убеждённый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 808,
@@ -9717,9 +8397,7 @@
       "обычно",
       "обычный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 809,
@@ -9728,9 +8406,7 @@
     "translations": [
       "оставшийся"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 810,
@@ -9739,9 +8415,7 @@
     "translations": [
       "вегетарианский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 811,
@@ -9762,9 +8436,7 @@
       "неумолимый",
       "упорный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 813,
@@ -9773,9 +8445,7 @@
     "translations": [
       "подозрительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 814,
@@ -9787,9 +8457,7 @@
       "обречённый",
       "очень"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 815,
@@ -9799,9 +8467,7 @@
       "бесполезный",
       "напрасный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 816,
@@ -9813,9 +8479,7 @@
       "сопоставимый",
       "сходный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 817,
@@ -9825,9 +8489,7 @@
       "застенчивый",
       "стыдливый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 818,
@@ -9837,9 +8499,7 @@
       "вероятно",
       "предполагаемый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 819,
@@ -9878,9 +8538,7 @@
     "translations": [
       "понимающий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 822,
@@ -9892,9 +8550,7 @@
       "старомодный",
       "устаревший"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 823,
@@ -9904,9 +8560,7 @@
       "родственный",
       "родственник"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 824,
@@ -9916,9 +8570,7 @@
       "вдова",
       "вдовец"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 825,
@@ -9928,9 +8580,7 @@
       "безнадежный",
       "отчаянный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 826,
@@ -9940,9 +8590,7 @@
       "вероятно",
       "предположительно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 827,
@@ -9951,9 +8599,7 @@
     "translations": [
       "передний"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 828,
@@ -9962,9 +8608,7 @@
     "translations": [
       "наличный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 829,
@@ -9973,9 +8617,7 @@
     "translations": [
       "предварительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 830,
@@ -10007,9 +8649,7 @@
       "мудрый",
       "разумный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 833,
@@ -10019,9 +8659,7 @@
       "достойный",
       "ценный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 834,
@@ -10031,9 +8669,7 @@
       "ценный",
       "полезный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 835,
@@ -10042,9 +8678,7 @@
     "translations": [
       "западный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 836,
@@ -10053,9 +8687,7 @@
     "translations": [
       "совершенно незнакомый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 837,
@@ -10086,9 +8718,7 @@
     "translations": [
       "буквальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 840,
@@ -10097,9 +8727,7 @@
     "translations": [
       "облачный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 841,
@@ -10109,9 +8737,7 @@
       "ароматный",
       "пряный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 842,
@@ -10121,9 +8747,7 @@
       "гневный",
       "сердитый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 843,
@@ -10146,9 +8770,7 @@
     "translations": [
       "дополнительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 845,
@@ -10157,9 +8779,7 @@
     "translations": [
       "ответственный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 846,
@@ -10169,9 +8789,7 @@
       "приключенческий",
       "авантюрный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 847,
@@ -10180,9 +8798,7 @@
     "translations": [
       "агрессивный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 848,
@@ -10193,9 +8809,7 @@
       "звуковой",
       "слуховой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 849,
@@ -10205,9 +8819,7 @@
       "острый",
       "срочный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 850,
@@ -10216,9 +8828,7 @@
     "translations": [
       "приемлемый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 851,
@@ -10227,9 +8837,7 @@
     "translations": [
       "безалкогольный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 852,
@@ -10238,9 +8846,7 @@
     "translations": [
       "альтруистический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 853,
@@ -10261,9 +8867,7 @@
     "translations": [
       "аналитический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 855,
@@ -10272,9 +8876,7 @@
     "translations": [
       "полтора"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 856,
@@ -10283,9 +8885,7 @@
     "translations": [
       "уважаемый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 857,
@@ -10295,9 +8895,7 @@
       "восприимчивый",
       "подверженный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 858,
@@ -10306,9 +8904,7 @@
     "translations": [
       "врожденный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 859,
@@ -10354,9 +8950,7 @@
       "нападающий",
       "агрессивный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 863,
@@ -10365,9 +8959,7 @@
     "translations": [
       "анонимный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 864,
@@ -10376,9 +8968,7 @@
     "translations": [
       "анормальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 865,
@@ -10388,9 +8978,7 @@
       "эфирный",
       "воздушный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 866,
@@ -10399,9 +8987,7 @@
     "translations": [
       "наглядный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 867,
@@ -10410,9 +8996,7 @@
     "translations": [
       "требовательный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 868,
@@ -10424,9 +9008,7 @@
       "инертный",
       "пассивный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 869,
@@ -10463,9 +9045,7 @@
       "плохой",
       "сильный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 872,
@@ -10475,9 +9055,7 @@
       "ароматический",
       "ароматный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 873,
@@ -10487,9 +9065,7 @@
       "захватывающий",
       "потрясающий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 874,
@@ -10498,9 +9074,7 @@
     "translations": [
       "атипичный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 875,
@@ -10522,9 +9096,7 @@
     "translations": [
       "выносливый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 877,
@@ -10534,9 +9106,7 @@
       "определённый",
       "ясный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 878,
@@ -10558,9 +9128,7 @@
       "исключённый",
       "невозможный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 880,
@@ -10569,9 +9137,7 @@
     "translations": [
       "выраженный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 881,
@@ -10580,9 +9146,7 @@
     "translations": [
       "уравновешенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 882,
@@ -10591,9 +9155,7 @@
     "translations": [
       "исключительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 883,
@@ -10602,9 +9164,7 @@
     "translations": [
       "безнадежный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 884,
@@ -10613,9 +9173,7 @@
     "translations": [
       "самодостаточный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 885,
@@ -10636,9 +9194,7 @@
       "внешний",
       "наружный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 887,
@@ -10647,9 +9203,7 @@
     "translations": [
       "богат клетчаткой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 888,
@@ -10658,9 +9212,7 @@
     "translations": [
       "банкрот"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 889,
@@ -10670,9 +9222,7 @@
       "босиком",
       "босы"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 890,
@@ -10694,9 +9244,7 @@
     "translations": [
       "значительно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 892,
@@ -10706,9 +9254,7 @@
       "опасный",
       "угрожающий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 893,
@@ -10718,9 +9264,7 @@
       "настойчивый",
       "упорный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 894,
@@ -10741,9 +9285,7 @@
     "translations": [
       "полезный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 896,
@@ -10756,9 +9298,7 @@
       "незначительный",
       "несущественный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 897,
@@ -10767,9 +9307,7 @@
     "translations": [
       "устойчивый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 898,
@@ -10779,9 +9317,7 @@
       "замечательный",
       "достойный внимания"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 899,
@@ -10790,9 +9326,7 @@
     "translations": [
       "соседний"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 900,
@@ -10801,9 +9335,7 @@
     "translations": [
       "оглушенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 901,
@@ -10824,9 +9356,7 @@
     "translations": [
       "постоянный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 903,
@@ -10836,9 +9366,7 @@
       "максимально хороший",
       "наилучший"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 904,
@@ -10847,9 +9375,7 @@
     "translations": [
       "затронутый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 905,
@@ -10860,9 +9386,7 @@
       "гибкий",
       "мобильный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 906,
@@ -10871,9 +9395,7 @@
     "translations": [
       "осознанный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 907,
@@ -10882,9 +9404,7 @@
     "translations": [
       "двуязычный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 908,
@@ -10893,9 +9413,7 @@
     "translations": [
       "доселе"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 909,
@@ -10904,9 +9422,7 @@
     "translations": [
       "горько-сладкий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 910,
@@ -10915,9 +9431,7 @@
     "translations": [
       "причудливый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 911,
@@ -10926,9 +9440,7 @@
     "translations": [
       "совершенно новый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 912,
@@ -10938,9 +9450,7 @@
       "гражданский",
       "обывательский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 913,
@@ -10950,9 +9460,7 @@
       "германский",
       "федеральный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 914,
@@ -10962,9 +9470,7 @@
       "типичный",
       "характерный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 915,
@@ -10974,9 +9480,7 @@
       "хронический",
       "длительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 916,
@@ -10986,9 +9490,7 @@
       "умный",
       "ловкий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 917,
@@ -10997,9 +9499,7 @@
     "translations": [
       "окончательный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 918,
@@ -11020,9 +9520,7 @@
     "translations": [
       "депрессивный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 920,
@@ -11032,9 +9530,7 @@
       "безразличный",
       "равнодушный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 921,
@@ -11043,9 +9539,7 @@
     "translations": [
       "разрушительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 922,
@@ -11054,9 +9548,7 @@
     "translations": [
       "сдержанный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 923,
@@ -11065,9 +9557,7 @@
     "translations": [
       "поэтический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 924,
@@ -11077,9 +9567,7 @@
       "недоступный",
       "упрямый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 925,
@@ -11089,9 +9577,7 @@
       "дискретный",
       "конфиденциальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 926,
@@ -11101,9 +9587,7 @@
       "недоступный",
       "сдержанный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 927,
@@ -11112,9 +9596,7 @@
     "translations": [
       "драматический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 928,
@@ -11126,9 +9608,7 @@
       "испачканный",
       "низкий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 929,
@@ -11137,9 +9617,7 @@
     "translations": [
       "выполнимый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 930,
@@ -11148,9 +9626,7 @@
     "translations": [
       "динамический"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 931,
@@ -11159,9 +9635,7 @@
     "translations": [
       "угловатый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 932,
@@ -11171,9 +9645,7 @@
       "необычный",
       "странный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 933,
@@ -11182,9 +9654,7 @@
     "translations": [
       "упрямый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 934,
@@ -11194,9 +9664,7 @@
       "независимый",
       "самостоятельный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 935,
@@ -11218,9 +9686,7 @@
       "безидейный",
       "недоуменный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 937,
@@ -11242,9 +9708,7 @@
       "единодушный",
       "сплочённый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 939,
@@ -11254,9 +9718,7 @@
       "односторонний",
       "однобокий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 940,
@@ -11281,9 +9743,7 @@
       "немой",
       "односоставный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 942,
@@ -11292,9 +9752,7 @@
     "translations": [
       "одноязычный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 943,
@@ -11304,9 +9762,7 @@
       "монотонный",
       "однообразный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 944,
@@ -11317,9 +9773,7 @@
       "безупречный",
       "совершенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 945,
@@ -11333,9 +9787,7 @@
       "напрасный",
       "настоящий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 946,
@@ -11372,9 +9824,7 @@
     "translations": [
       "энергосберегающий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 949,
@@ -11383,9 +9833,7 @@
     "translations": [
       "узколобый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 950,
@@ -11395,9 +9843,7 @@
       "огромный",
       "невероятно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 951,
@@ -11407,9 +9853,7 @@
       "встречный",
       "предупредительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 952,
@@ -11419,9 +9863,7 @@
       "истощённый",
       "обессиленный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 953,
@@ -11431,9 +9873,7 @@
       "решающий",
       "важный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 954,
@@ -11443,9 +9883,7 @@
       "подходящий",
       "соответствующий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 955,
@@ -11454,9 +9892,7 @@
     "translations": [
       "землетрясениеустойчивый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 956,
@@ -11466,9 +9902,7 @@
       "изобретательный",
       "находчивый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 957,
@@ -11490,9 +9924,7 @@
       "значительный",
       "существенный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 959,
@@ -11502,9 +9934,7 @@
       "очевидный",
       "явный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 960,
@@ -11513,9 +9943,7 @@
     "translations": [
       "изысканный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 961,
@@ -11524,9 +9952,7 @@
     "translations": [
       "повторный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 962,
@@ -11537,9 +9963,7 @@
       "впечатляющий",
       "удивительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 963,
@@ -11549,9 +9973,7 @@
       "достойный",
       "желанный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 964,
@@ -11560,9 +9982,7 @@
     "translations": [
       "терпимо"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 965,
@@ -11594,9 +10014,7 @@
     "translations": [
       "эксклюзивный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 968,
@@ -11605,9 +10023,7 @@
     "translations": [
       "экспоненциальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 969,
@@ -11616,9 +10032,7 @@
     "translations": [
       "экспрессионистский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 970,
@@ -11649,9 +10063,7 @@
     "translations": [
       "без фантазии"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 973,
@@ -11660,9 +10072,7 @@
     "translations": [
       "яркий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 974,
@@ -11671,9 +10081,7 @@
     "translations": [
       "безошибочный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 975,
@@ -11699,9 +10107,7 @@
       "вражеский",
       "неприятельский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 977,
@@ -11710,9 +10116,7 @@
     "translations": [
       "жаропонижающий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 978,
@@ -11721,9 +10125,7 @@
     "translations": [
       "фиктивно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 979,
@@ -11732,9 +10134,7 @@
     "translations": [
       "финальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 980,
@@ -11743,9 +10143,7 @@
     "translations": [
       "мягкий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 981,
@@ -11754,9 +10152,7 @@
     "translations": [
       "грубый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 982,
@@ -11766,9 +10162,7 @@
       "быстрый",
       "модный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 983,
@@ -11778,9 +10172,7 @@
       "формальный",
       "официальный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 984,
@@ -11789,9 +10181,7 @@
     "translations": [
       "сомнительный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 985,
@@ -11812,9 +10202,7 @@
       "мирный",
       "спокойный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 987,
@@ -11823,9 +10211,7 @@
     "translations": [
       "без уведомления"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 988,
@@ -11835,9 +10221,7 @@
       "в бешенстве",
       "в ярости"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 989,
@@ -11846,9 +10230,7 @@
     "translations": [
       "полный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 990,
@@ -11858,9 +10240,7 @@
       "страшный",
       "ужасный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 991,
@@ -11869,9 +10249,7 @@
     "translations": [
       "заботливый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 992,
@@ -11885,9 +10263,7 @@
       "распространённый",
       "ходовой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 993,
@@ -11896,9 +10272,7 @@
     "translations": [
       "целостный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 994,
@@ -11907,9 +10281,7 @@
     "translations": [
       "образованный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 995,
@@ -11920,9 +10292,7 @@
       "уроженец",
       "уроженка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 996,
@@ -11931,9 +10301,7 @@
     "translations": [
       "перистый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 997,
@@ -11943,9 +10311,7 @@
       "конкретный",
       "предметный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 998,
@@ -11967,9 +10333,7 @@
       "интеллектуальный",
       "духовный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 1000,
@@ -11979,8 +10343,6 @@
       "иногда",
       "по случаю"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   }
 ]

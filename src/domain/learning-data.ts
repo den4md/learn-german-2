@@ -125,6 +125,7 @@ export class LearningData {
     const catalog = normalizeCategoryCatalog(this.data.categoryCatalog)
     return new LearningData({
       ...this.data,
+      preferences: this.preferences.withoutPresetCategory(id).toData(),
       categoryCatalog: { ...catalog, userCategories: catalog.userCategories.filter((item) => item.id !== id), builtinNameOverrides: catalog.builtinNameOverrides.filter((item) => item.id !== id), deletedCategoryIds: [...new Set([...catalog.deletedCategoryIds, id])] },
       userAddedVocabularyItems: this.data.userAddedVocabularyItems.map((item) => ({ ...item, categoryIds: item.categoryIds?.filter((value) => value !== id) })),
       vocabularyLearningRecords: this.data.vocabularyLearningRecords.map((record) => ({ ...record, addedCategoryIds: record.addedCategoryIds?.filter((value) => value !== id), excludedCategoryIds: record.excludedCategoryIds?.filter((value) => value !== id) })),
@@ -200,7 +201,9 @@ export class LearningData {
     if (session.isEnded) {
       throw new Error('An ended Session cannot become the Active session.')
     }
-    return new LearningData({ ...this.data, activeSession: session.toData() })
+    const activeSession = session.toData()
+    const preferences = this.preferences.withSessionPreset(session.type, activeSession.settings)
+    return new LearningData({ ...this.data, preferences: preferences.toData(), activeSession })
   }
 
   showActiveSessionEntry(entryIndex: number, shownAt: string): LearningData {

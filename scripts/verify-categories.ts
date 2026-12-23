@@ -15,7 +15,7 @@ const defaults: CategoryData[] = [
   { id: categoryId(2), names: { de: 'Zahlen', en: 'Numbers', ru: 'Числа' } },
   { id: categoryId(3), names: { de: 'Büro', en: 'Office', ru: 'Офис' } },
 ]
-assert.equal(defaultCategories.length, 16, 'The released corpus supplies stable built-in topics')
+assert.equal(defaultCategories.length, 15, 'The released corpus supplies stable built-in topics')
 for (const value of [0, NaN, Infinity, 0.5, Number.MAX_SAFE_INTEGER + 1]) assert.throws(() => categoryId(value))
 assert.deepEqual(normalizeCategoryIds([0, 1, -7, 1, 0.3, Infinity]), [1, -7])
 assert.equal(categoryLabel({ id: categoryId(4), names: { de: 'Haus' } }, 'ru'), 'Haus')

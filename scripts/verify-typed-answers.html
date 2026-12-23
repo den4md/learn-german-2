@@ -26,18 +26,19 @@ const fill = async (value)=>{const input=container.querySelector('input');await 
 try {
  await act(()=>root.render(h(Harness)))
  assert(container.textContent.includes('дом')&&!container.textContent.includes('das Haus'), 'Answer hidden before check')
- await click('Check answer');assert(submissions===0 && container.querySelector('[role=alert]'), 'Empty answer not assessed')
- await fill('das haus'); await click('Check answer');assert(submissions===1&&container.textContent.includes('Check the spelling')&&next===0, 'Incorrect feedback stays visible')
+ await fill('   ');await click('Check answer');assert(submissions===0 && container.querySelector('[role=alert]'), 'Empty answer not assessed')
+ await fill('das haus'); await click('Check answer');assert(submissions===1&&container.textContent.includes('Incorrect')&&container.querySelector('.bg-red-700')?.textContent==='h'&&next===0, 'Incorrect feedback stays visible')
  await click('Count as correct');assert(data.vocabularyLearningRecords[0].learningStatistics.correctAssessments===1&&data.vocabularyLearningRecords[0].learningStatistics.incorrectAssessments===0,'Override replaces statistics')
- await click('Try again');await fill('das Haus');await click('Check answer');assert(submissions===2&&container.textContent.includes('Correct'),'Retry replaces checked answer')
+ assert(!container.querySelector('input')&&container.textContent.includes('Counted as correct')&&container.querySelector('.bg-red-700')?.textContent==='h','Correction keeps spelling visible and answer locked')
  await click('Next');assert(next===1,'Explicit navigation')
- await act(()=>root.render(h(Harness,{key:'refresh'})));assert(!container.querySelector('input')&&container.textContent.includes('das Haus'),'Checked answer survives remount')
+ await act(()=>root.render(h(Harness,{key:'refresh'})));assert(!container.querySelector('input')&&container.textContent.includes('das haus'),'Checked answer survives remount')
  data=LearningData.createEmpty().startSession(Session.start('typing-knowledge-ui','knowledge-check',SessionSettings.fromData({...SessionSettings.createDefault().toData(),exerciseMode:'typing-german',itemLimit:1}),[-1],now)).showActiveSessionEntry(0,now)
- await act(()=>root.render(h(Harness,{key:'knowledge',type:'knowledge-check'})));await click('Show answer')
+ await act(()=>root.render(h(Harness,{key:'knowledge',type:'knowledge-check'})));await click("Don't know")
  assert(container.textContent.includes('Answer revealed')&&!container.textContent.includes('counted as incorrect')&&data.vocabularyLearningRecords[0].learningStatistics.incorrectAssessments===0,'Revealing New does not claim an incorrect assessment')
- await click('I know it');assert([...container.querySelectorAll('button')].find(button=>button.textContent==='I know it').getAttribute('aria-pressed')==='true','Saved classification is visible on review')
+ assert(!container.textContent.includes('I know it'),'Skipped answer cannot be counted as known')
+ await click("I don't know it");assert(container.querySelector('button[aria-pressed=true]'),'Saved classification is visible on review')
  data=data.manuallySetActiveSessionEntryWordState(0,'excluded',now);await act(()=>root.render(h(Harness,{key:'manual',type:'knowledge-check'})))
  assert(container.textContent.includes('Manual: Excluded')&&!container.querySelector('button[aria-pressed=true]'),'Manual decision replaces the previous classification visibly')
- document.getElementById('result').textContent='PASS: hidden answer, empty guard, feedback, override/retry/Next, remount, unassessed New reveal, visible saved classification and manual decision. No browser Learning data changed.'
+ document.getElementById('result').textContent='PASS: hidden answer, empty guard, feedback, override/lock/Next, remount, unassessed New reveal, visible saved classification and manual decision. No browser Learning data changed.'
 } catch(error) {document.getElementById('result').textContent=`FAIL: ${error.stack}`}
 </script></body></html>

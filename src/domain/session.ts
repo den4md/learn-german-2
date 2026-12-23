@@ -421,6 +421,7 @@ export class Session {
     const entry = this.entryAt(index)
     const question = entry.toData().multipleChoice
     if (entry.shownAt === undefined || question === undefined) throw new Error('Prepare the question before answering.')
+    if (question.verdict !== undefined) throw new Error('This answer is final.')
     if (selectedOptionIndex !== undefined && (!Number.isInteger(selectedOptionIndex) || selectedOptionIndex < 0 || selectedOptionIndex >= question.options.length)) throw new Error('Choose an available answer option.')
     const multipleChoice: MultipleChoiceData = { ...question, selectedOptionIndex, checkedAt, verdict: selectedOptionIndex === undefined ? 'revealed' : selectedOptionIndex === question.correctOptionIndex ? 'correct' : 'incorrect' }
     return new Session({ ...this.data, entries: this.data.entries.map((item, position) => position === index ? { ...entry.withRevealedAt(checkedAt).toData(), multipleChoice } : item), currentEntryIndex: index, lastActionAt: checkedAt })
@@ -431,6 +432,7 @@ export class Session {
     if (this.data.settings.exerciseMode !== exerciseModes.typingGerman) throw new Error('This Session does not use typed German answers.')
     const entry = this.entryAt(index)
     if (entry.shownAt === undefined) throw new Error('Show the Session entry before checking an answer.')
+    if (entry.toData().typedAnswer !== undefined) throw new Error('This answer is final.')
     return new Session({
       ...this.data,
       entries: this.data.entries.map((item, position) => position === index ? { ...entry.withRevealedAt(answer.checkedAt).toData(), typedAnswer: { ...answer } } : item),
@@ -445,6 +447,9 @@ export class Session {
     if (entry.revealedAt === undefined) {
       throw new Error('Reveal the other card side before recording a Self-assessment.')
     }
+    const { typedAnswer, multipleChoice } = entry.toData()
+    const skipped = typedAnswer?.verdict === 'revealed' || (multipleChoice?.verdict === 'revealed' && multipleChoice.options.length >= 2)
+    if (skipped && (selfAssessment === recallSelfAssessments.correct || selfAssessment === wordStates.known)) throw new Error('A skipped answer cannot be counted as correct.')
     assertSelfAssessmentMatchesSessionType(sessionAssessmentType(this.data.type, entry.baseline?.wordState), selfAssessment)
     const entries = this.data.entries.map((candidate, entryIndex) =>
       entryIndex === index ? entry.withSelfAssessment(selfAssessment, assessedAt).toData() : candidate,

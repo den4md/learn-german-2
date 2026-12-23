@@ -32,26 +32,27 @@ const click = async text => { const button=[...container.querySelectorAll('butto
 const choose = async text => { const button=[...container.querySelectorAll('button')].find(el=>el.querySelector('span[lang]')?.textContent===text);assert(button,'Missing option '+text);await act(()=>button.click()) }
 const mount = async (component, props = {}) => { await act(()=>root.render(null));await act(()=>root.render(h(component,props))) }
 const wait = async predicate => { for(let index=0;index<200;index++){if(predicate())return;await act(async()=>{await new Promise(resolve=>setTimeout(resolve,20))})}throw new Error('UI did not reach the expected state: '+container.textContent.slice(0,400)) }
-const store = IndexedDbDataDocumentStore.prototype, originalLoad = store.load, originalSave = store.save
+const store = IndexedDbDataDocumentStore.prototype, originalLoad = store.load, originalSave = store.save, originalConditionalSave = store.saveIfUnchanged
 let memory
 try {
  data=initial();await mount(Harness)
  const question=data.activeSession.toData().entries[0].multipleChoice, wrong=(question.correctOptionIndex+1)%question.options.length
  assert(container.textContent.includes('дом')&&!container.textContent.includes('German grammar after checking'),'Grammar hidden before checking')
- await choose(question.options[wrong]);assert(submissions===1&&container.textContent.includes('Incorrect')&&next===0,'Wrong choice stays visible')
+ await choose(question.options[wrong]);assert(submissions===1&&container.textContent.includes('✓')&&container.textContent.includes('✗')&&next===0,'Wrong choice stays visible')
  await click('Count as correct');assert(data.vocabularyLearningRecords[0].learningStatistics.correctAssessments===1&&data.vocabularyLearningRecords[0].learningStatistics.incorrectAssessments===0,'Correction replaces the wrong result')
- await click('Choose again');await choose(question.options[question.correctOptionIndex]);assert(submissions===2,'Retry uses saved choices')
+ await choose(question.options[question.correctOptionIndex]);assert(submissions===1,'Answer stays locked')
  await click('Next');assert(next===1,'Next is explicit')
- await mount(Harness);assert(container.textContent.includes('Your choice')&&container.querySelectorAll('button[aria-pressed=true]').length===1,'Checked choice survives remount')
- data=initial('knowledge-check');await mount(Harness,{type:'knowledge-check'});await click('Show answer')
+ await mount(Harness);assert(!container.textContent.includes('Your choice')&&container.querySelectorAll('button[aria-pressed=true]').length===1,'Checked choice survives remount')
+ data=initial('knowledge-check');await mount(Harness,{type:'knowledge-check'});await click("Don't know")
  assert(data.activeSession.entries[0].selfAssessment===undefined&&data.vocabularyLearningRecords[0].learningStatistics.incorrectAssessments===0,'Knowledge-check reveal remains unassessed')
- await click('I know it');assert(data.activeSession.entries[0].selfAssessment==='known','Knowledge-check requires classification')
+ await click("I don't know it");assert(data.activeSession.entries[0].selfAssessment==='new','Knowledge-check requires classification')
  data=initial('learning',[item]);await mount(Harness);assert(!container.querySelector('button span[lang]'),'Unavailable question hides its only answer')
- await click('Show answer');assert(data.vocabularyLearningRecords[0].learningStatistics.incorrectAssessments===0,'Fallback reveal has no penalty');await click('Correct')
+ await click('Reveal answer');assert(data.vocabularyLearningRecords[0].learningStatistics.incorrectAssessments===0,'Fallback reveal has no penalty');await click('Correct')
  data=initial();await mount(Harness,{disabled:true});const before=submissions;await choose(data.activeSession.toData().entries[0].multipleChoice.options[0]);assert(submissions===before,'Disabled card blocks choices')
 
  memory={schemaVersion:1,documentId:'choice-app-fixture',updatedAt:now,learningData:LearningData.createEmpty().toData()}
- store.load=async()=>memory;store.save=async document=>{memory=JSON.parse(JSON.stringify(document))}
+ store.saveIfUnchanged = undefined // Use the in-memory load/save pair for this fixture.
+ store.load = async()=>memory;store.save=async document=>{memory=JSON.parse(JSON.stringify(document))}
  const mountApp=async route=>{await act(()=>root.render(null));history.replaceState({},'',new URL('../'+route,originalUrl));await act(()=>root.render(h(AppPopupProvider,null,h(App))))}
  await mountApp('session/new');await wait(()=>container.querySelector('input[value="multiple-choice"]'))
  await act(()=>container.querySelector('input[value="multiple-choice"]').click())
@@ -64,14 +65,16 @@ try {
  assert(saved.promptSide==='ru'&&saved.options.length===10,'Real App prepares ten Russian-to-German choices')
  await wait(()=>container.querySelector('button span[lang]'));await choose(saved.options[saved.correctOptionIndex])
  await wait(()=>memory.learningData.activeSession.entries[0].multipleChoice.verdict==='correct')
+ await act(()=>window.dispatchEvent(new KeyboardEvent('keydown',{bubbles:true,ctrlKey:true,key:'z',code:'KeyZ'})))
+ assert(memory.learningData.activeSession.entries[0].multipleChoice.verdict==='correct'&&container.querySelector('fieldset[disabled]'),'Ctrl+Z cannot unlock a submitted answer')
  const route=location.pathname.split('/learn-german-2/')[1]+location.search
- await mountApp(route);await wait(()=>container.textContent.includes('Your choice'))
+ await mountApp(route);await wait(()=>container.querySelector('button[aria-pressed=true]'))
  assert(JSON.stringify(memory.learningData.activeSession.entries[0].multipleChoice.options)===JSON.stringify(saved.options),'Real App reload keeps option order')
  const activeId=memory.learningData.activeSession.id
  memory.learningData=LearningData.fromData(memory.learningData).endActiveSession(now).toData()
  await mountApp('sessions/'+activeId);await wait(()=>container.textContent.includes('Answer when prepared'))
  assert(container.textContent.includes(saved.options[saved.correctOptionIndex]),'History shows saved answer')
- await act(()=>root.render(null));store.load=originalLoad;store.save=originalSave;history.replaceState({},'',originalUrl)
+ await act(()=>root.render(null));store.load=originalLoad;store.save = originalSave; store.saveIfUnchanged = originalConditionalSave;history.replaceState({},'',originalUrl)
 
  const phrase={id:-11,level:'C2',wordType:'expression',headword:'jemandem einen Strich durch die Rechnung machen',translations:['расстроить чьи-либо планы'],categoryIds:[2]}
  data=initial('learning',[phrase,...pool],phrase,10);await mount(Harness,{target:phrase,count:10})
@@ -79,7 +82,7 @@ try {
  document.getElementById('appearance').hidden=false
  document.getElementById('style').onchange=event=>document.documentElement.dataset.visualStyle=event.target.value
  document.getElementById('scheme').onchange=event=>document.documentElement.dataset.colourScheme=event.target.value
- result.textContent='PASS: choices, correction/retry, reload, explicit New classification, safe fallback, disabled input, real App setup/start/persistence/history. Only in-memory data was used. Interactive preview below.'
+ result.textContent='PASS: choices, correction/lock, reload, explicit New classification, safe fallback, disabled input, real App setup/start/persistence/history. Only in-memory data was used. Interactive preview below.'
 } catch(error) { result.textContent='FAIL: '+error.stack;await act(()=>root.render(null));throw error }
-finally { store.load=originalLoad;store.save=originalSave;history.replaceState({},'',originalUrl) }
+finally { store.load=originalLoad;store.save = originalSave; store.saveIfUnchanged = originalConditionalSave;history.replaceState({},'',originalUrl) }
 </script></body></html>

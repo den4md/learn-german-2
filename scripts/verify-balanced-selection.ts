@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { balancedQuotas, defaultBalancedMix, selectBalancedVocabulary } from '../src/domain/balanced-selection'
 import { selectSessionVocabularyItemIds } from '../src/app/select-session-vocabulary-item-ids'
+import { categoryId } from '../src/domain/categories'
 import { sessionTypes, wordStates } from '../src/domain/constants'
 import { requiredExercisePasses } from '../src/domain/exercise-coverage'
 import type { WordState } from '../src/domain/constants'
@@ -59,6 +60,14 @@ let unlimited = LearningData.createEmpty()
 const defaultSet = DefaultVocabularySet.fromItems(items.map(item => VocabularyItem.fromData(item)))
 for (const item of items) unlimited = unlimited.withVocabularyLearningRecord(VocabularyLearningRecord.fromData({ ...VocabularyLearningRecord.createNew(item.id).toData(), wordState: item.wordState }))
 const unlimitedSettings = SessionSettings.fromData({ ...settings.toData(), itemLimit: undefined, exerciseMode: 'flashcards' })
+// Sorted selection must consume quotas in order, not sort a random sample.
+const ordered = selectSessionVocabularyItemIds(unlimited, defaultSet, sessionTypes.balancedDaily, unlimitedSettings.toData(), { random: () => { throw Error('Random selection in ordered mix') } })
+assert.deepEqual(ordered.slice(0, 10), [1, 2, 31, 32, 33, 34, 35, 36, 61, 62])
+assert.equal(ordered.length, 90)
+const descending = selectSessionVocabularyItemIds(unlimited, defaultSet, sessionTypes.balancedDaily, {
+  ...unlimitedSettings.toData(), orderingSources: [{ source: 'vocabulary-item', direction: 'descending' }],
+})
+assert.deepEqual(descending.slice(0, 10), [10, 90, 89, 9, 60, 59, 58, 57, 56, 55])
 const all = selectSessionVocabularyItemIds(unlimited, defaultSet, sessionTypes.balancedDaily, unlimitedSettings.toData(), { random })
 unlimited = unlimited.startSession(Session.start(sessionId('balanced-unlimited'), sessionTypes.balancedDaily, unlimitedSettings, all, now))
 for (const id of [...unlimited.activeSession!.candidateVocabularyItemIds]) {
@@ -73,4 +82,18 @@ assert(next.every(id => !presented.includes(id)))
 unlimited = unlimited.selectNextActiveSessionCandidatePage(next, now)
 assert.equal(unlimited.activeSession!.toData().totalItemCount, 90)
 assert.equal(unlimited.activeSession!.candidateVocabularyItemIds.length, 10)
+// Only a successful start replaces the corresponding preset. Category deletion
+// must not rewrite the filters recorded in an existing Session.
+assert.equal(LearningData.createEmpty().preferences.lastSessionType, sessionTypes.balancedDaily)
+const category = categoryId(2)
+const custom = SessionSettings.fromData({ ...settings.toData(), categoryIds: [category], balancedMix: undefined })
+data = data.startSession(Session.start(sessionId('second'), sessionTypes.learning, custom, [vocabularyItemId(-1)], now))
+const reloaded = LearningData.fromData(JSON.parse(JSON.stringify(data.toData())))
+assert.equal(reloaded.preferences.lastSessionType, sessionTypes.learning)
+assert.deepEqual(reloaded.preferences.sessionPresets[sessionTypes.balancedDaily], data.preferences.sessionPresets[sessionTypes.balancedDaily])
+assert.deepEqual(reloaded.preferences.sessionPresets.learning, custom.toData())
+const deleted = reloaded.withoutCategory(category)
+assert.deepEqual(deleted.preferences.sessionPresets.learning!.categoryIds, [])
+assert.deepEqual(deleted.activeSession!.toData().settings.categoryIds, [category])
+assert.deepEqual(reloaded.preferences.sessionPresets.learning!.categoryIds, [category])
 console.log('PASS: exact/capacity-aware quotas, disabled groups, weighted sampling (seeded), unique pages, exclusions, per-entry mixed typed assessment, persistence and deferred outcomes')

@@ -27,6 +27,5 @@ export function AppearanceSettings({ preferences, onChange }: { preferences: Pre
       <input checked={preferences.colourScheme === scheme} name="colour-scheme" onChange={() => onChange(preferences.withColourScheme(scheme))} type="radio" value={scheme} />{t(scheme)}
     </label>)}</div>
     <p className="mt-2 text-sm leading-6 text-slate-600">{t('colourSchemeDescription')}</p>
-    <label className="mt-6 flex cursor-pointer items-start gap-3 text-slate-700"><input checked={preferences.showAchievements} className="mt-1 size-4 shrink-0" onChange={(event) => onChange(preferences.withAchievements(event.target.checked))} type="checkbox" /><span><span className="block font-semibold">{t('showAchievements')}</span><span className="mt-1 block text-sm leading-6 text-slate-600">{t('achievementsDescription')}</span></span></label>
   </fieldset>
 }

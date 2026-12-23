@@ -8,7 +8,7 @@ import type { DefaultVocabularySet } from '../domain/vocabulary'
 
 import { compareVocabularyItems } from '../domain/vocabulary-sorting'
 import { matchesCategoryFilter } from '../domain/categories'
-import { defaultBalancedMix, selectBalancedVocabulary } from '../domain/balanced-selection'
+import { defaultBalancedMix, selectBalancedVocabulary, selectOrderedMix } from '../domain/balanced-selection'
 
 export function selectSessionVocabularyItemIds(
   learningData: LearningData,
@@ -42,15 +42,19 @@ export function selectSessionVocabularyItemIds(
       vocabularyItem.isFavourite === (settings.favouriteStatusFilter === favouriteStatusFilters.favourites),
     )
 
-  if (sessionType === sessionTypes.balancedDaily) return selectBalancedVocabulary(matchingVocabularyItems.map((item) => item.toData()), settings.balancedMix ?? defaultBalancedMix, settings.itemLimit ?? 10, options.random)
-
-  if (settings.orderingSources.every((source) => source.direction === orderingDirections.none)) {
-    return shuffle(matchingVocabularyItems.map((vocabularyItem) => vocabularyItem.id))
+  const shuffled = settings.orderingSources.every(source => source.direction === orderingDirections.none)
+  const items = matchingVocabularyItems.map(item => item.toData())
+  if (!shuffled) items.sort((left, right) => compareVocabularyItems(left, right, settings.orderingSources))
+  if (sessionType === sessionTypes.balancedDaily) {
+    const mix = settings.balancedMix ?? defaultBalancedMix
+    const pageSize = settings.itemLimit ?? 10
+    return shuffled
+      ? selectBalancedVocabulary(items, mix, pageSize, options.random)
+      : selectOrderedMix(items, mix, pageSize)
   }
 
-  return [...matchingVocabularyItems]
-    .sort((left, right) => compareVocabularyItems(left.toData(), right.toData(), settings.orderingSources))
-    .map((vocabularyItem) => vocabularyItem.id)
+  const ids = items.map(item => item.id)
+  return shuffled ? shuffle(ids) : ids
 }
 
 function shuffle<T>(items: T[]): T[] {

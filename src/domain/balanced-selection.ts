@@ -37,6 +37,28 @@ export function balancedQuotas(capacity: BalancedMix, mix: BalancedMix, requeste
   return result
 }
 
+// The Session consumes only the first page. Remaining eligible IDs are used
+// to calculate the Unlimited total. The next page is selected from fresh data.
+export function selectOrderedMix(items: ResolvedVocabularyItemData[], mix: BalancedMix, pageSize: number): VocabularyItemId[] {
+  const capacity: BalancedMix = { new: 0, learning: 0, known: 0 }
+  for (const { wordState } of items) {
+    if (wordState !== 'excluded') capacity[wordState]++
+  }
+  const slots = balancedQuotas(capacity, mix, pageSize)
+  const page: VocabularyItemId[] = []
+  const remaining: VocabularyItemId[] = []
+  for (const { id, wordState } of items) {
+    if (wordState === 'excluded' || !mix[wordState]) continue
+    if (slots[wordState] > 0) {
+      page.push(id)
+      slots[wordState]--
+    } else {
+      remaining.push(id)
+    }
+  }
+  return page.concat(remaining)
+}
+
 export function selectBalancedVocabulary(items: ResolvedVocabularyItemData[], mix: BalancedMix, pageSize: number, random: () => number = Math.random): VocabularyItemId[] {
   const pools = Object.fromEntries(balancedStates.map((state) => [state, items.filter((item) => item.wordState === state).map((item) => ({
     id: item.id,

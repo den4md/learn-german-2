@@ -8,9 +8,7 @@
     "translations": [
       "салфетка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3002,
@@ -21,9 +19,7 @@
     "translations": [
       "кресло"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3003,
@@ -34,9 +30,7 @@
     "translations": [
       "шампунь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3004,
@@ -47,9 +41,7 @@
     "translations": [
       "магазин"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3005,
@@ -60,9 +52,7 @@
     "translations": [
       "шопинг"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3006,
@@ -73,9 +63,7 @@
     "translations": [
       "слог"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3007,
@@ -87,9 +75,7 @@
       "новогодний вечер",
       "канун нового года"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3008,
@@ -100,9 +86,7 @@
     "translations": [
       "симфония"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3009,
@@ -115,9 +99,7 @@
       "обстановка",
       "положение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3010,
@@ -129,9 +111,7 @@
       "скейтборд",
       "роликовая доска"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3011,
@@ -142,9 +122,7 @@
     "translations": [
       "лыжа"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3012,
@@ -155,9 +133,7 @@
     "translations": [
       "лыжные очки"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3013,
@@ -183,9 +159,7 @@
       "сноуборд",
       "доска"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3015,
@@ -198,9 +172,7 @@
       "канапе",
       "софа"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3016,
@@ -211,9 +183,7 @@
     "translations": [
       "сын"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3017,
@@ -224,9 +194,7 @@
     "translations": [
       "лето"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3018,
@@ -238,9 +206,7 @@
       "летний праздник",
       "праздник лета"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3019,
@@ -264,9 +230,7 @@
     "translations": [
       "песня"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3021,
@@ -358,9 +322,7 @@
     "translations": [
       "сувенир"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3028,
@@ -371,9 +333,7 @@
     "translations": [
       "спагетти"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3029,
@@ -403,9 +363,7 @@
       "развлечение",
       "удовóльствие"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3031,
@@ -416,9 +374,7 @@
     "translations": [
       "прогулка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3032,
@@ -447,9 +403,7 @@
     "translations": [
       "меню"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3034,
@@ -460,9 +414,7 @@
     "translations": [
       "специалист"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3035,
@@ -477,9 +429,7 @@
       "призвание",
       "фирменное блюдо"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3036,
@@ -491,9 +441,7 @@
       "игра",
       "матч"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3037,
@@ -504,9 +452,7 @@
     "translations": [
       "персонаж"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3038,
@@ -519,9 +465,7 @@
       "игровая площадка",
       "площадка для игр"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3039,
@@ -532,9 +476,7 @@
     "translations": [
       "игрушки"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3040,
@@ -560,9 +502,7 @@
       "спортивный клуб",
       "спортклуб"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3042,
@@ -573,9 +513,7 @@
     "translations": [
       "спортивный зал"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3043,
@@ -587,9 +525,7 @@
       "спортивная одежда",
       "спортивная форма"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3044,
@@ -618,9 +554,7 @@
     "translations": [
       "спортсмен"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3046,
@@ -631,9 +565,7 @@
     "translations": [
       "спортсменка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3047,
@@ -644,9 +576,7 @@
     "translations": [
       "спортивная площадка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3048,
@@ -658,9 +588,7 @@
       "кроссовки",
       "кроссовка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3049,
@@ -731,9 +659,7 @@
       "посудомойка",
       "промывной аппарат"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3054,
@@ -744,9 +670,7 @@
     "translations": [
       "город"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3055,
@@ -757,9 +681,7 @@
     "translations": [
       "городской парк"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3056,
@@ -772,9 +694,7 @@
       "план-карта города",
       "схема города"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3057,
@@ -788,9 +708,7 @@
       "звезда",
       "катаракта"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3058,
@@ -809,9 +727,7 @@
       "стартовая дорожка",
       "стартовая линия"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3059,
@@ -824,9 +740,7 @@
       "статистические данные",
       "учёт"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3060,
@@ -838,9 +752,7 @@
       "информационный лист",
       "краткая справка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3061,
@@ -874,9 +786,7 @@
       "сапог",
       "сапожок"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3063,
@@ -889,9 +799,7 @@
       "штифт",
       "штырь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3064,
@@ -906,9 +814,7 @@
       "ствол",
       "трость"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3065,
@@ -924,9 +830,7 @@
       "штоллен",
       "штольня"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3066,
@@ -940,9 +844,7 @@
       "стрит",
       "шоссе"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3067,
@@ -967,9 +869,7 @@
       "стресс",
       "напряжение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3069,
@@ -981,9 +881,7 @@
       "колготки",
       "чулок"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3070,
@@ -995,9 +893,7 @@
       "студент",
       "учащийся"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3071,
@@ -1009,9 +905,7 @@
       "студентка",
       "учащаяся"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3072,
@@ -1023,9 +917,7 @@
       "студия",
       "ателье"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3073,
@@ -1078,9 +970,7 @@
       "уровень",
       "этап"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3076,
@@ -1092,9 +982,7 @@
       "стул",
       "испражнения"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3077,
@@ -1120,9 +1008,7 @@
     "translations": [
       "юг"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3079,
@@ -1134,9 +1020,7 @@
       "сладость",
       "сласть"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3080,
@@ -1148,9 +1032,7 @@
       "супермаркет",
       "универсам"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3081,
@@ -1162,9 +1044,7 @@
       "суп",
       "похлёбка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3082,
@@ -1176,9 +1056,7 @@
       "курица для варки",
       "суповая курица"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3083,
@@ -1189,9 +1067,7 @@
     "translations": [
       "суши"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3084,
@@ -1207,9 +1083,7 @@
       "футболка",
       "фуфайка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3085,
@@ -1220,9 +1094,7 @@
     "translations": [
       "символ"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3086,
@@ -1233,9 +1105,7 @@
     "translations": [
       "таблица"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3087,
@@ -1246,9 +1116,7 @@
     "translations": [
       "таблетка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3088,
@@ -1259,9 +1127,7 @@
     "translations": [
       "деятельность"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3089,
@@ -1277,9 +1143,7 @@
       "плитка",
       "стол"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3090,
@@ -1305,9 +1169,7 @@
     "translations": [
       "дневник"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3092,
@@ -1333,9 +1195,7 @@
       "талант",
       "дарование"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3094,
@@ -1346,9 +1206,7 @@
     "translations": [
       "тандем"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3095,
@@ -1361,9 +1219,7 @@
       "тетя",
       "тётка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3096,
@@ -1375,9 +1231,7 @@
       "танец",
       "пляска"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3097,
@@ -1391,9 +1245,7 @@
       "мешок",
       "портфель"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3098,
@@ -1417,9 +1269,7 @@
     "translations": [
       "чашка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3100,
@@ -1431,9 +1281,7 @@
       "клавиша",
       "кнопка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3101,
@@ -1444,9 +1292,7 @@
     "translations": [
       "лапа"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3102,
@@ -1457,9 +1303,7 @@
     "translations": [
       "такси"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3103,
@@ -1486,9 +1330,7 @@
       "команда",
       "коллектив"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3105,
@@ -1561,9 +1403,7 @@
       "раздел",
       "серия"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3110,
@@ -1577,9 +1417,7 @@
       "секция",
       "частица"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3111,
@@ -1590,9 +1428,7 @@
     "translations": [
       "телефон"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3112,
@@ -1604,9 +1440,7 @@
       "телефонная система",
       "телефонная станция"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3113,
@@ -1617,9 +1451,7 @@
     "translations": [
       "номер телефона"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3114,
@@ -1630,9 +1462,7 @@
     "translations": [
       "тарелка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3115,
@@ -1643,9 +1473,7 @@
     "translations": [
       "теннис"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3116,
@@ -1656,9 +1484,7 @@
     "translations": [
       "теннисный мяч"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3117,
@@ -1670,9 +1496,7 @@
       "теннисная обувь",
       "теннисные кроссовки"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3118,
@@ -1686,9 +1510,7 @@
       "ковёр",
       "палас"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3119,
@@ -1724,9 +1546,7 @@
       "аэровокзал",
       "перевалочный пункт"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3121,
@@ -1737,9 +1557,7 @@
     "translations": [
       "терминал"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3122,
@@ -1752,9 +1570,7 @@
       "тераасса",
       "террасса"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3123,
@@ -1783,9 +1599,7 @@
     "translations": [
       "текст"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3125,
@@ -1796,9 +1610,7 @@
     "translations": [
       "текстовый блок"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3126,
@@ -1837,9 +1649,7 @@
     "translations": [
       "тема"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3129,
@@ -1850,9 +1660,7 @@
     "translations": [
       "билет"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3130,
@@ -1879,9 +1687,7 @@
       "совет",
       "указание"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3132,
@@ -1894,9 +1700,7 @@
       "столешница",
       "столик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3133,
@@ -1908,9 +1712,7 @@
       "настольный теннис",
       "пинг-понг"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3134,
@@ -1942,9 +1744,7 @@
       "дочерняя компания",
       "дочка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3136,
@@ -1957,9 +1757,7 @@
       "уборная",
       "унитаз"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3137,
@@ -1971,9 +1769,7 @@
       "помидор",
       "томат"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3138,
@@ -1984,9 +1780,7 @@
     "translations": [
       "томатный сок"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3139,
@@ -1997,9 +1791,7 @@
     "translations": [
       "томатный суп"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3140,
@@ -2018,9 +1810,7 @@
       "поведение",
       "ударение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3141,
@@ -2031,9 +1821,7 @@
     "translations": [
       "торт"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3142,
@@ -2064,9 +1852,7 @@
       "коуч",
       "тренажёр"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3144,
@@ -2078,9 +1864,7 @@
       "тренировка",
       "упражнение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3145,
@@ -2091,9 +1875,7 @@
     "translations": [
       "трамвай"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3146,
@@ -2104,9 +1886,7 @@
     "translations": [
       "балка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3147,
@@ -2117,9 +1897,7 @@
     "translations": [
       "трамвай"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3148,
@@ -2131,9 +1909,7 @@
       "встреча",
       "собрание"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3149,
@@ -2145,9 +1921,7 @@
       "место встречи",
       "место сбора"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3150,
@@ -2185,9 +1959,7 @@
     "translations": [
       "труба"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3153,
@@ -2199,9 +1971,7 @@
       "капля",
       "вино"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3154,
@@ -2216,9 +1986,7 @@
       "тряпка",
       "шаль"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3155,
@@ -2230,9 +1998,7 @@
       "дверь",
       "дверца"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3156,
@@ -2243,9 +2009,7 @@
     "translations": [
       "турция"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3157,
@@ -2273,9 +2037,7 @@
       "пакетик",
       "фунтик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3159,
@@ -2289,9 +2051,7 @@
       "колокольня",
       "ладья"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3160,
@@ -2304,9 +2064,7 @@
       "гимнастический зал",
       "спортивный зал"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3161,
@@ -2318,9 +2076,7 @@
       "тип",
       "образец"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3162,
@@ -2363,9 +2119,7 @@
     "translations": [
       "украина"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3165,
@@ -2378,9 +2132,7 @@
       "анкета",
       "анкетирование"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3166,
@@ -2393,9 +2145,7 @@
       "кабинка для раздевания",
       "примерочная"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3167,
@@ -2407,9 +2157,7 @@
       "обмен",
       "замена"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3168,
@@ -2438,9 +2186,7 @@
       "вуз",
       "универ"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3170,
@@ -2451,9 +2197,7 @@
     "translations": [
       "университет"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3171,
@@ -2465,9 +2209,7 @@
       "нижний этаж",
       "полуподвальный этаж"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3172,
@@ -2499,9 +2241,7 @@
       "отличие",
       "расхождение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3174,
@@ -2512,9 +2252,7 @@
     "translations": [
       "подпись"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3175,
@@ -2555,9 +2293,7 @@
       "удивление",
       "внезапность"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3178,
@@ -2585,9 +2321,7 @@
       "семинарские занятия",
       "тренировка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3180,
@@ -2600,9 +2334,7 @@
       "модификация",
       "разновидность"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3181,
@@ -2615,9 +2347,7 @@
       "папа",
       "батя"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3182,
@@ -2643,9 +2373,7 @@
     "translations": [
       "глагол"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3184,
@@ -2695,9 +2423,7 @@
     "translations": [
       "продавец"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3187,
@@ -2708,9 +2434,7 @@
     "translations": [
       "продавщица"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3188,
@@ -2757,9 +2481,7 @@
       "содействие",
       "центральная телефонная станция"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3191,
@@ -2772,9 +2494,7 @@
       "предположение",
       "допущение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3192,
@@ -2785,9 +2505,7 @@
     "translations": [
       "версия"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3193,
@@ -2800,9 +2518,7 @@
       "задержка",
       "запоздание"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3194,
@@ -2818,9 +2534,7 @@
       "поползновение",
       "проба"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3195,
@@ -2848,9 +2562,7 @@
     "translations": [
       "видео"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3197,
@@ -2861,9 +2573,7 @@
     "translations": [
       "видеоклип"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3198,
@@ -2874,9 +2584,7 @@
     "translations": [
       "витамин"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3199,
@@ -2888,9 +2596,7 @@
       "птица",
       "птичка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3200,
@@ -2929,9 +2635,7 @@
     "translations": [
       "имя"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3203,
@@ -2945,9 +2649,7 @@
       "осторожно!",
       "предосторожность"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3204,
@@ -2961,9 +2663,7 @@
       "польза",
       "расчёт"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3205,
@@ -3005,9 +2705,7 @@
     "translations": [
       "ходьба"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3208,
@@ -3018,9 +2716,7 @@
     "translations": [
       "вальс"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3209,
@@ -3031,9 +2727,7 @@
     "translations": [
       "стиральная машина"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3210,
@@ -3061,9 +2755,7 @@
       "мелководное море",
       "мелководье"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3212,
@@ -3077,9 +2769,7 @@
       "интернет-страница",
       "сайт"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3213,
@@ -3090,9 +2780,7 @@
     "translations": [
       "будильник"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3214,
@@ -3108,9 +2796,7 @@
       "стезя",
       "тропа"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3215,
@@ -3125,9 +2811,7 @@
       "выгон",
       "ракита"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3216,
@@ -3140,9 +2824,7 @@
       "рождество",
       "рождественские праздники"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3217,
@@ -3154,9 +2836,7 @@
       "рождественская ярмарка",
       "рождественский базар"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3218,
@@ -3169,9 +2849,7 @@
       "виноград",
       "виноградная лоза"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3219,
@@ -3186,9 +2864,7 @@
       "земной шар",
       "человечество"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3220,
@@ -3200,9 +2876,7 @@
       "мастерская",
       "цех"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3221,
@@ -3214,9 +2888,7 @@
       "запад",
       "западные штаты"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3222,
@@ -3227,9 +2899,7 @@
     "translations": [
       "погода"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3223,
@@ -3240,9 +2910,7 @@
     "translations": [
       "понтёр"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3224,
@@ -3269,9 +2937,7 @@
     "translations": [
       "ветер"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3226,
@@ -3282,9 +2948,7 @@
     "translations": [
       "зима"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3227,
@@ -3295,9 +2959,7 @@
     "translations": [
       "зимняя куртка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3228,
@@ -3326,9 +2988,7 @@
       "остроумие",
       "прикол"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3230,
@@ -3396,9 +3056,7 @@
       "благополучие",
       "благо"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3235,
@@ -3527,9 +3185,7 @@
       "кубик",
       "игральная кость"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3244,
@@ -3542,9 +3198,7 @@
       "колбаска",
       "сарделька"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3245,
@@ -3556,9 +3210,7 @@
       "желание",
       "пожелание"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3246,
@@ -3573,9 +3225,7 @@
       "нарезка",
       "сосиска"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3247,
@@ -3658,9 +3308,7 @@
       "признак",
       "сигнал"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3252,
@@ -3724,9 +3372,7 @@
       "шатёр",
       "тент"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3256,
@@ -3737,9 +3383,7 @@
     "translations": [
       "палатка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3257,
@@ -3750,9 +3394,7 @@
     "translations": [
       "сантиметр"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3258,
@@ -3764,9 +3406,7 @@
       "центр",
       "середина"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3259,
@@ -3783,9 +3423,7 @@
       "чек",
       "этикетка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3260,
@@ -3799,9 +3437,7 @@
       "срок",
       "финиш"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3261,
@@ -3812,9 +3448,7 @@
     "translations": [
       "сигарета"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3262,
@@ -3852,9 +3486,7 @@
     "translations": [
       "цирк"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3265,
@@ -3865,9 +3497,7 @@
     "translations": [
       "лимон"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3266,
@@ -3881,9 +3511,7 @@
       "сбор",
       "дюйм"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3267,
@@ -3895,9 +3523,7 @@
       "сахар",
       "диабет"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3268,
@@ -3968,9 +3594,7 @@
       "функция",
       "чертёж"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3272,
@@ -3982,9 +3606,7 @@
       "вечерние курсы",
       "вечерний курс"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3273,
@@ -3997,9 +3619,7 @@
       "окончание школы",
       "экзамены на аттестат зрелости"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3274,
@@ -4010,9 +3630,7 @@
     "translations": [
       "аттестат зрелости"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3275,
@@ -4043,9 +3661,7 @@
       "отмена",
       "отречение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3277,
@@ -4069,9 +3685,7 @@
       "уступ",
       "часть"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3278,
@@ -4093,9 +3707,7 @@
       "подписание",
       "сделка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3279,
@@ -4109,9 +3721,7 @@
       "окончательная проверка",
       "окончательное испытание"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3280,
@@ -4154,9 +3764,7 @@
       "замысел",
       "преднамеренность"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3282,
@@ -4178,9 +3786,7 @@
       "преграждение",
       "уединение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3283,
@@ -4195,9 +3801,7 @@
       "купе",
       "отделение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3284,
@@ -4258,9 +3862,7 @@
       "аккумулятор",
       "аккумуляторная батарея"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3288,
@@ -4286,9 +3888,7 @@
     "translations": [
       "альбом"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3290,
@@ -4302,9 +3902,7 @@
       "бухло",
       "спиртное"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3291,
@@ -4316,9 +3914,7 @@
       "опекун над пожилыми",
       "сиделка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3292,
@@ -4329,9 +3925,7 @@
     "translations": [
       "альтернатива"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3293,
@@ -4342,9 +3936,7 @@
     "translations": [
       "указание возраста"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3294,
@@ -4357,9 +3949,7 @@
       "подвесной горшок",
       "подвесной светильник"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3295,
@@ -4388,9 +3978,7 @@
       "провайдер",
       "продавец"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3297,
@@ -4408,9 +3996,7 @@
       "подпятный камень",
       "пята свода"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3298,
@@ -4425,9 +4011,7 @@
       "инициатор",
       "новичок"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3299,
@@ -4451,9 +4035,7 @@
       "указание",
       "хвастовство"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3300,
@@ -4468,9 +4050,7 @@
       "доносчик",
       "наушник"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3301,
@@ -4484,9 +4064,7 @@
       "наушница",
       "хвастунья"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3302,
@@ -4497,9 +4075,7 @@
     "translations": [
       "англистика"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3303,
@@ -4541,9 +4117,7 @@
       "учреждение",
       "штат"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3305,
@@ -4554,9 +4128,7 @@
     "translations": [
       "аквариум"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3306,
@@ -4675,9 +4247,7 @@
     "translations": [
       "архитектор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3314,
@@ -4691,9 +4261,7 @@
       "манеж",
       "открытая сцена"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3315,
@@ -4716,9 +4284,7 @@
       "тип",
       "характер"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3316,
@@ -4765,9 +4331,7 @@
       "сторона",
       "точка зрения"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3319,
@@ -4779,9 +4343,7 @@
       "астронавт",
       "космонавт"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3320,
@@ -4793,9 +4355,7 @@
       "астронавтка",
       "космонавтка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3321,
@@ -4813,9 +4373,7 @@
       "нахождение",
       "стоянка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3322,
@@ -4863,9 +4421,7 @@
       "сцена",
       "явление"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3324,
@@ -4962,9 +4518,7 @@
       "изъятие",
       "опорожнение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3328,
@@ -4979,9 +4533,7 @@
       "предлог",
       "увёртка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3329,
@@ -5060,9 +4612,7 @@
       "булочница",
       "пекарь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3335,
@@ -5073,9 +4623,7 @@
     "translations": [
       "шарик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3336,
@@ -5088,9 +4636,7 @@
       "медведица",
       "мишка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3337,
@@ -5102,9 +4648,7 @@
       "баланс",
       "равновесие"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3338,
@@ -5115,9 +4659,7 @@
     "translations": [
       "бальное платье"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3339,
@@ -5128,9 +4670,7 @@
     "translations": [
       "банкир"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3340,
@@ -5141,9 +4681,7 @@
     "translations": [
       "банкир"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3341,
@@ -5169,9 +4707,7 @@
       "бас",
       "контрабас"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3343,
@@ -5188,9 +4724,7 @@
       "хозяйство",
       "хутор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3344,
@@ -5217,9 +4751,7 @@
       "сожаление",
       "прискорбие"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3346,
@@ -5237,9 +4769,7 @@
       "продавщица",
       "управление"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3347,
@@ -5250,9 +4780,7 @@
     "translations": [
       "ягода"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3348,
@@ -5263,9 +4791,7 @@
     "translations": [
       "встреча"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3349,
@@ -5283,9 +4809,7 @@
       "увлечённость",
       "энтузиазм"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3350,
@@ -5309,9 +4833,7 @@
       "ящичек",
       "ёмкость"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3351,
@@ -5322,9 +4844,7 @@
     "translations": [
       "поведение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3352,
@@ -5335,9 +4855,7 @@
     "translations": [
       "бензин"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3353,
@@ -5394,9 +4912,7 @@
       "половая щётка",
       "помело"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3357,
@@ -5410,9 +4926,7 @@
       "собственник",
       "собственница"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3358,
@@ -5424,9 +4938,7 @@
       "особенность",
       "своеобразие"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3359,
@@ -5437,9 +4949,7 @@
     "translations": [
       "список бестселлеров"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3360,
@@ -5454,9 +4964,7 @@
       "слушательница",
       "участница"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3361,
@@ -5473,9 +4981,7 @@
       "пакет",
       "хозяйственная сумка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3362,
@@ -5490,9 +4996,7 @@
       "конкурс",
       "просьба"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3363,
@@ -5503,9 +5007,7 @@
     "translations": [
       "библиотека"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3364,
@@ -5518,9 +5020,7 @@
       "дисплей",
       "телеэкран"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3365,
@@ -5537,9 +5037,7 @@
       "туфта",
       "чушь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3366,
@@ -5551,9 +5049,7 @@
       "букет",
       "букет цветов"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3367,
@@ -5583,9 +5079,7 @@
       "территория",
       "грунт"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3369,
@@ -5598,9 +5092,7 @@
       "кофейное зерно",
       "фасоль"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3370,
@@ -5614,9 +5106,7 @@
       "карамель",
       "леденец"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3371,
@@ -5629,9 +5119,7 @@
       "карамель",
       "леденец"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3372,
@@ -5651,9 +5139,7 @@
       "контейнер",
       "отдел"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3373,
@@ -5666,9 +5152,7 @@
       "жаренье",
       "жаркое"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3374,
@@ -5681,9 +5165,7 @@
       "жаренная",
       "жаренная сосиска"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3375,
@@ -5697,9 +5179,7 @@
       "новобрачные",
       "свадебная пара"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3376,
@@ -5711,9 +5191,7 @@
       "ширина",
       "широта"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3377,
@@ -5725,9 +5203,7 @@
       "брецель",
       "крендель"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3378,
@@ -5739,9 +5215,7 @@
       "брецель",
       "крендель"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3379,
@@ -5752,9 +5226,7 @@
     "translations": [
       "почтовый ящик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3380,
@@ -5765,9 +5237,7 @@
     "translations": [
       "конверт"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3381,
@@ -5792,9 +5262,7 @@
       "браузер",
       "навигатор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3383,
@@ -5806,9 +5274,7 @@
       "мост",
       "ковровая дорожка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3384,
@@ -5819,9 +5285,7 @@
     "translations": [
       "книжное издательство"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3385,
@@ -5832,9 +5296,7 @@
     "translations": [
       "бюджет"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3386,
@@ -5846,9 +5308,7 @@
       "библиотека",
       "книжный магазин"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3387,
@@ -5860,9 +5320,7 @@
       "федеральная земля",
       "федеральная провинция"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3388,
@@ -5875,9 +5333,7 @@
       "за́мок",
       "замок"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3389,
@@ -5916,9 +5372,7 @@
       "кэш-буфер",
       "кэш-память"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3392,
@@ -5930,9 +5384,7 @@
       "кемпинг",
       "отдых в кемпинге"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3393,
@@ -5943,9 +5395,7 @@
     "translations": [
       "каршеринг"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3394,
@@ -5957,9 +5407,7 @@
       "шанс",
       "возможность"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3395,
@@ -5976,9 +5424,7 @@
       "сумбур",
       "сумятица"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3396,
@@ -5991,9 +5437,7 @@
       "перечень",
       "спецификация"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3397,
@@ -6010,9 +5454,7 @@
       "начальница",
       "руководительница"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3398,
@@ -6025,9 +5467,7 @@
       "рождественский кекс",
       "рождественский пирог"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3399,
@@ -6053,9 +5493,7 @@
       "кузен",
       "двоюродный брат"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3401,
@@ -6067,9 +5505,7 @@
       "двоюродная сестра",
       "кузина"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3402,
@@ -6082,9 +5518,7 @@
       "кровля",
       "чердак"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3403,
@@ -6096,9 +5530,7 @@
       "файл",
       "массив данных"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3404,
@@ -6112,9 +5544,7 @@
       "длительность",
       "период"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3405,
@@ -6125,9 +5555,7 @@
     "translations": [
       "сделка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3406,
@@ -6139,9 +5567,7 @@
       "дельфин",
       "баттерфляй"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3407,
@@ -6167,9 +5593,7 @@
       "говор",
       "наречие"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3409,
@@ -6181,9 +5605,7 @@
       "диктант",
       "предписание"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3410,
@@ -6207,9 +5629,7 @@
     "translations": [
       "директор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3412,
@@ -6220,9 +5640,7 @@
     "translations": [
       "дискотека"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3413,
@@ -6234,9 +5652,7 @@
       "расстояние",
       "дистанция"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3414,
@@ -6282,9 +5698,7 @@
       "кафедральный собор",
       "собор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3417,
@@ -6303,9 +5717,7 @@
       "металлическая банка",
       "розетка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3418,
@@ -6316,9 +5728,7 @@
     "translations": [
       "сценарий"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3419,
@@ -6334,9 +5744,7 @@
       "сумрак",
       "темень"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3420,
@@ -6371,9 +5779,7 @@
       "впечатление",
       "результат"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3422,
@@ -6386,9 +5792,7 @@
       "свойство",
       "характеристика"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3423,
@@ -6400,9 +5804,7 @@
       "впечатление",
       "след"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3424,
@@ -6446,9 +5848,7 @@
       "введение",
       "вступление"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3427,
@@ -6467,9 +5867,7 @@
       "вступление",
       "задействование"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3428,
@@ -6480,9 +5878,7 @@
     "translations": [
       "запись"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3429,
@@ -6521,9 +5917,7 @@
     "translations": [
       "слон"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3432,
@@ -6534,9 +5928,7 @@
     "translations": [
       "электрик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3433,
@@ -6561,9 +5953,7 @@
       "эмоция",
       "эмоции мн"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3435,
@@ -6588,9 +5978,7 @@
       "внук",
       "потомок"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3437,
@@ -6601,9 +5989,7 @@
     "translations": [
       "внучка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3438,
@@ -6614,9 +6000,7 @@
     "translations": [
       "утка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3439,
@@ -6627,9 +6011,7 @@
     "translations": [
       "разочарование"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3440,
@@ -6642,9 +6024,7 @@
       "почва",
       "суша"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3441,
@@ -6660,9 +6040,7 @@
       "мероприятие",
       "явление"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3442,
@@ -6676,9 +6054,7 @@
       "возврат",
       "передышка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3443,
@@ -6693,9 +6069,7 @@
       "мемуары",
       "напоминание"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3444,
@@ -6712,9 +6086,7 @@
       "разъяснение",
       "толкование"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3445,
@@ -6726,9 +6098,7 @@
       "разрешение",
       "позволение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3446,
@@ -6745,9 +6115,7 @@
       "происшествие",
       "случай"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3447,
@@ -6762,9 +6130,7 @@
       "понижение",
       "снижение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3448,
@@ -6776,9 +6142,7 @@
       "праздник урожая",
       "обжинки"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3449,
@@ -6791,9 +6155,7 @@
       "запасная часть",
       "запчасть"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3450,
@@ -6805,9 +6167,7 @@
       "ожидание",
       "надежда"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3451,
@@ -6820,9 +6180,7 @@
       "одарённость",
       "умение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3452,
@@ -6894,9 +6252,7 @@
       "случай",
       "падеж"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3457,
@@ -6909,9 +6265,7 @@
       "мышеловка",
       "подвох"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3458,
@@ -6922,9 +6276,7 @@
     "translations": [
       "парашют"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3459,
@@ -6936,9 +6288,7 @@
       "цветной карандаш",
       "карандаш"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3460,
@@ -6950,9 +6300,7 @@
       "заяц-русак",
       "русак"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3461,
@@ -7018,9 +6366,7 @@
     "translations": [
       "телевизор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3466,
@@ -7033,9 +6379,7 @@
       "телеканал",
       "телецентр"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3467,
@@ -7048,9 +6392,7 @@
       "телебашня",
       "телевышка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3468,
@@ -7062,9 +6404,7 @@
       "фестиваль",
       "праздник"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3469,
@@ -7079,9 +6419,7 @@
       "празднество",
       "торжество"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3470,
@@ -7094,9 +6432,7 @@
       "пожарная команда",
       "пожарник"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3471,
@@ -7108,9 +6444,7 @@
       "фейерверк",
       "праздничный салют"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3472,
@@ -7125,9 +6459,7 @@
       "сложение",
       "телосложение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3473,
@@ -7164,9 +6496,7 @@
     "translations": [
       "финал"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3476,
@@ -7177,9 +6507,7 @@
     "translations": [
       "ноготь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3477,
@@ -7196,9 +6524,7 @@
       "равнина",
       "территория"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3478,
@@ -7210,9 +6536,7 @@
       "открывалка",
       "открывашка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3479,
@@ -7233,9 +6557,7 @@
       "рубец",
       "точка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3480,
@@ -7249,9 +6571,7 @@
       "приспособляемость",
       "упругость"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3481,
@@ -7262,9 +6582,7 @@
     "translations": [
       "флейта"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3482,
@@ -7277,9 +6595,7 @@
       "барахолка",
       "толкучка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3483,
@@ -7331,9 +6647,7 @@
       "формулировка",
       "формулирование"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3486,
@@ -7346,9 +6660,7 @@
       "встреча",
       "слёт"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3487,
@@ -7359,9 +6671,7 @@
     "translations": [
       "фотомонтаж"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3488,
@@ -7372,9 +6682,7 @@
     "translations": [
       "фойе"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3489,
@@ -7398,9 +6706,7 @@
     "translations": [
       "женский хор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3491,
@@ -7413,9 +6719,7 @@
       "независимость",
       "раздолье"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3492,
@@ -7456,9 +6760,7 @@
       "парикмахерша",
       "парикмахер"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3495,
@@ -7469,9 +6771,7 @@
     "translations": [
       "причёска"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3496,
@@ -7498,9 +6798,7 @@
       "водительское удостоверение",
       "водительские права"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3498,
@@ -7512,9 +6810,7 @@
       "ручка",
       "авторучка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3499,
@@ -7525,9 +6821,7 @@
     "translations": [
       "футболист"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3500,
@@ -7564,9 +6858,7 @@
     "translations": [
       "пешеходная зона"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3503,
@@ -7594,9 +6886,7 @@
       "гостевой дом",
       "гостиница"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3505,
@@ -7621,9 +6911,7 @@
       "поход",
       "прогулка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3506,
@@ -7635,9 +6923,7 @@
       "банда",
       "шайка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3507,
@@ -7648,9 +6934,7 @@
     "translations": [
       "гараж"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3508,
@@ -7694,9 +6978,7 @@
       "принимающий гостей",
       "хозяин дома"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3511,
@@ -7708,9 +6990,7 @@
       "хозяйка дома",
       "хозяйкадома"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3512,
@@ -7721,9 +7001,7 @@
     "translations": [
       "гостиница"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3513,
@@ -7737,9 +7015,7 @@
       "сооружение",
       "строение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3514,
@@ -7755,9 +7031,7 @@
       "комиссия",
       "пошлина"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3515,
@@ -7770,9 +7044,7 @@
       "происхождение",
       "роды"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3516,
@@ -7783,9 +7055,7 @@
     "translations": [
       "день рождения"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3517,
@@ -7813,9 +7083,7 @@
       "терпение",
       "терпеливость"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3519,
@@ -7844,9 +7112,7 @@
       "одолжение",
       "удовольствие"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3521,
@@ -7857,9 +7123,7 @@
     "translations": [
       "удовольствие"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3522,
@@ -7889,9 +7153,7 @@
       "противоположность",
       "противоречие"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3524,
@@ -7905,9 +7167,7 @@
       "тема",
       "объект"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3525,
@@ -7919,9 +7179,7 @@
       "антоним",
       "противоположность"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3526,
@@ -7933,9 +7191,7 @@
       "встречное предложение",
       "контрпредложение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3527,
@@ -7948,9 +7204,7 @@
       "содержание",
       "оклад"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3528,
@@ -7978,9 +7232,7 @@
     "translations": [
       "козёл"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3530,
@@ -7993,9 +7245,7 @@
       "местность",
       "участок земли"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3531,
@@ -8008,9 +7258,7 @@
       "ограждение",
       "парапет"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3532,
@@ -8048,9 +7296,7 @@
     "translations": [
       "гепард"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3535,
@@ -8063,9 +7309,7 @@
       "дух",
       "обоняние"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3536,
@@ -8093,9 +7337,7 @@
       "посудина",
       "сбруя"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3538,
@@ -8109,9 +7351,7 @@
       "товарищ",
       "парень"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3539,
@@ -8126,9 +7366,7 @@
       "вид",
       "физиономия"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3540,
@@ -8139,9 +7377,7 @@
     "translations": [
       "гроза"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3541,
@@ -8152,9 +7388,7 @@
     "translations": [
       "гигабайт"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3542,
@@ -8165,9 +7399,7 @@
     "translations": [
       "параплан"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3543,
@@ -8185,9 +7417,7 @@
       "разделение",
       "расчленение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3544,
@@ -8198,9 +7428,7 @@
     "translations": [
       "колокольчик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3545,
@@ -8230,9 +7458,7 @@
       "золотые монеты",
       "медаль 1 место"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3547,
@@ -8245,9 +7471,7 @@
       "граффито",
       "сграффито"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3548,
@@ -8258,9 +7482,7 @@
     "translations": [
       "граффити"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3549,
@@ -8272,9 +7494,7 @@
       "график",
       "графический художник"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3550,
@@ -8286,9 +7506,7 @@
       "грипп",
       "эпидемический грипп"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3551,
@@ -8300,9 +7518,7 @@
       "вагон-салон",
       "грузовой вагон"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3552,
@@ -8349,9 +7565,7 @@
     "translations": [
       "мармеладный мишка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3555,
@@ -8362,9 +7576,7 @@
     "translations": [
       "резиновый сапог"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3556,
@@ -8379,9 +7591,7 @@
       "баланс",
       "вклад"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3557,
@@ -8394,9 +7604,7 @@
       "колье",
       "ожерелье"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3558,
@@ -8412,9 +7620,7 @@
       "вшибатель",
       "контактный палец"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3559,
@@ -8426,9 +7632,7 @@
       "движение рукой",
       "жест"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3560,
@@ -8440,9 +7644,7 @@
       "поцелуй руки",
       "целование руки"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3561,
@@ -8455,9 +7657,7 @@
       "поступок",
       "деяние"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3562,
@@ -8472,9 +7672,7 @@
       "мастер",
       "мастеровой"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3563,
@@ -8487,9 +7685,7 @@
       "наладчица",
       "ремесленник"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3564,
@@ -8502,9 +7698,7 @@
       "кролик",
       "зайчик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3565,
@@ -8515,9 +7709,7 @@
     "translations": [
       "ведущий актёр"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3566,
@@ -8530,9 +7722,7 @@
       "ведущий шкив",
       "основной реестр"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3567,
@@ -8545,9 +7735,7 @@
       "главное",
       "сущность"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3568,
@@ -8573,9 +7761,7 @@
       "основная часть",
       "главная часть"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3570,
@@ -8667,9 +7853,7 @@
       "домашний тапочек",
       "тапочка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3576,
@@ -8682,9 +7866,7 @@
       "парадная",
       "парадное"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3577,
@@ -8696,9 +7878,7 @@
       "родной город",
       "родное село"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3578,
@@ -8711,9 +7891,7 @@
       "ностальгия",
       "тоска по дому"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3579,
@@ -8738,9 +7916,7 @@
     "translations": [
       "иерархия"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3581,
@@ -8767,9 +7943,7 @@
     "translations": [
       "малиновый сок"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3583,
@@ -8790,9 +7964,7 @@
       "обивка потолка",
       "плёнка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3584,
@@ -8804,9 +7976,7 @@
       "сторона света",
       "страна света"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3585,
@@ -8877,9 +8047,7 @@
       "учтивость",
       "любезность"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3590,
@@ -8897,9 +8065,7 @@
       "нора",
       "пазуха"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3591,
@@ -8912,9 +8078,7 @@
       "наушник",
       "трубка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3592,
@@ -8925,9 +8089,7 @@
     "translations": [
       "надежда"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3593,
@@ -8938,9 +8100,7 @@
     "translations": [
       "гимн"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3594,
@@ -8952,9 +8112,7 @@
       "идиот",
       "слабоумный"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3595,
@@ -8966,9 +8124,7 @@
       "идиотка",
       "слабоумная"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3596,
@@ -8980,9 +8136,7 @@
       "промышленность",
       "индустрия"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3597,
@@ -8994,9 +8148,7 @@
       "информация",
       "инфа"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3598,
@@ -9024,9 +8176,7 @@
       "оглавление",
       "площадь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3600,
@@ -9038,9 +8188,7 @@
       "инструмент",
       "прибор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3601,
@@ -9059,9 +8207,7 @@
       "теплоизоляционный мат",
       "туристический коврик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3602,
@@ -9116,9 +8262,7 @@
       "юбилей",
       "чествование"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3606,
@@ -9129,9 +8273,7 @@
     "translations": [
       "молодёжный центр"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3607,
@@ -9145,9 +8287,7 @@
       "кабельное телевидение",
       "провод"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3608,
@@ -9163,9 +8303,7 @@
       "примерочная",
       "салон"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3609,
@@ -9178,9 +8316,7 @@
       "серёжка",
       "кошечка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3610,
@@ -9224,9 +8360,7 @@
       "кайзер",
       "царь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3613,
@@ -9238,9 +8372,7 @@
       "императрица",
       "кайзер"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3614,
@@ -9252,9 +8384,7 @@
       "байдарка",
       "каяк"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3615,
@@ -9266,9 +8396,7 @@
       "каяк",
       "байдарка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3616,
@@ -9282,9 +8410,7 @@
       "човен",
       "чёлн"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3617,
@@ -9295,9 +8421,7 @@
     "translations": [
       "куртка с капюшоном"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3618,
@@ -9308,9 +8432,7 @@
     "translations": [
       "карьера"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3619,
@@ -9385,9 +8507,7 @@
       "подпол",
       "подполье"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3624,
@@ -9422,9 +8542,7 @@
       "при свечах",
       "свет от свечи"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3626,
@@ -9445,9 +8563,7 @@
       "ряд",
       "череда"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3627,
@@ -9525,9 +8641,7 @@
     "translations": [
       "билет в кино"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3633,
@@ -9553,9 +8667,7 @@
       "однокашник",
       "одноклассница"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3635,
@@ -9566,9 +8678,7 @@
     "translations": [
       "одноклассница"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3636,
@@ -9580,9 +8690,7 @@
       "встреча одноклассников",
       "встреча выпускников"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3637,
@@ -9595,9 +8703,7 @@
       "платяной шкаф",
       "шкафчик для одежды"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3638,
@@ -9609,9 +8715,7 @@
       "предмет одежды",
       "одежда"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3639,
@@ -9622,9 +8726,7 @@
     "translations": [
       "микроавтобус"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3640,
@@ -9636,9 +8738,7 @@
       "клише",
       "штамп"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3641,
@@ -9649,9 +8749,7 @@
     "translations": [
       "клуб"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3642,
@@ -9692,9 +8790,7 @@
       "кухарка",
       "повар"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3645,
@@ -9708,9 +8804,7 @@
       "пчелиная матка",
       "царица"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3646,
@@ -9724,9 +8818,7 @@
       "комедиантка",
       "комическая актриса"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3647,
@@ -9740,9 +8832,7 @@
       "пояснение",
       "толкование"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3648,
@@ -9754,9 +8844,7 @@
       "коммуникация",
       "общение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3649,
@@ -9767,9 +8855,7 @@
     "translations": [
       "комедия"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3650,
@@ -9780,9 +8866,7 @@
     "translations": [
       "компас"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3651,
@@ -9793,9 +8877,7 @@
     "translations": [
       "комплимент"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3652,
@@ -9827,9 +8909,7 @@
       "собрание",
       "совещание"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3654,
@@ -9841,9 +8921,7 @@
       "конфликт",
       "столкновение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3655,
@@ -9854,9 +8932,7 @@
     "translations": [
       "конфликтная ситуация"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3656,
@@ -9872,9 +8948,7 @@
       "следствие",
       "твёрдость"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3657,
@@ -9886,9 +8960,7 @@
       "контекст",
       "связь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3658,
@@ -9902,9 +8974,7 @@
       "судья-секундометрист",
       "табельщик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3659,
@@ -9935,9 +9005,7 @@
     "translations": [
       "концертный зал"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3661,
@@ -9948,9 +9016,7 @@
     "translations": [
       "концертный зал"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3662,
@@ -9962,9 +9028,7 @@
       "кооперация",
       "сотрудничество"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3663,
@@ -9976,9 +9040,7 @@
       "координата",
       "кордината"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3664,
@@ -10004,9 +9066,7 @@
       "копировальный аппарат",
       "ксерокс"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3666,
@@ -10017,9 +9077,7 @@
     "translations": [
       "ласкательное имя"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3667,
@@ -10077,9 +9135,7 @@
       "вера в кредитоспособность",
       "коммерческое доверие"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3671,
@@ -10090,9 +9146,7 @@
     "translations": [
       "кредит"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3672,
@@ -10106,9 +9160,7 @@
       "гибрид",
       "пересечение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3673,
@@ -10132,9 +9184,7 @@
     "translations": [
       "война"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3675,
@@ -10145,9 +9195,7 @@
     "translations": [
       "детектив"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3676,
@@ -10159,9 +9207,7 @@
       "кризис",
       "перелом"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3677,
@@ -10174,9 +9220,7 @@
       "цыплёнок",
       "цыпленок"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3678,
@@ -10208,9 +9252,7 @@
     "translations": [
       "корова"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3680,
@@ -10249,9 +9291,7 @@
       "слушателькурсов",
       "участник курсов"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3683,
@@ -10269,9 +9309,7 @@
       "разворот",
       "формы"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3684,
@@ -10298,9 +9336,7 @@
       "продолжительность",
       "долгота"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3686,
@@ -10311,9 +9347,7 @@
     "translations": [
       "костёр"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3687,
@@ -10328,9 +9362,7 @@
       "пакгауз",
       "складское помещение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3688,
@@ -10342,9 +9374,7 @@
       "скука",
       "тоска"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3689,
@@ -10432,9 +9462,7 @@
       "матюгальник",
       "репродуктор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3694,
@@ -10445,9 +9473,7 @@
     "translations": [
       "жизненный этап"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3695,
@@ -10495,9 +9521,7 @@
       "азарт",
       "пристрастие"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3698,
@@ -10508,9 +9532,7 @@
     "translations": [
       "любимая книга"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3699,
@@ -10521,9 +9543,7 @@
     "translations": [
       "любимый цвет"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3700,
@@ -10547,9 +9567,7 @@
     "translations": [
       "любимый клуб"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3702,
@@ -10574,9 +9592,7 @@
       "ссылка",
       "связь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3704,
@@ -10588,9 +9604,7 @@
       "список",
       "перечень"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3705,
@@ -10614,9 +9628,7 @@
       "пасть",
       "пизда"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3706,
@@ -10627,9 +9639,7 @@
     "translations": [
       "лох"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3707,
@@ -10641,9 +9651,7 @@
       "вахтенный журнал",
       "судовой журнал"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3708,
@@ -10654,9 +9662,7 @@
     "translations": [
       "логопед"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3709,
@@ -10673,9 +9679,7 @@
       "серия",
       "удел"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3710,
@@ -10692,9 +9696,7 @@
       "пустое место",
       "свободное пространство"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3711,
@@ -10708,9 +9710,7 @@
       "вымысел",
       "неправда"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3712,
@@ -10728,9 +9728,7 @@
       "просвет",
       "свободный ход"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3713,
@@ -10743,9 +9741,7 @@
       "житель люксембурга",
       "жительлюксембурга"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3714,
@@ -10757,9 +9753,7 @@
       "жительница люксембурга",
       "люксембурженка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3715,
@@ -10770,9 +9764,7 @@
     "translations": [
       "мужской хор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3716,
@@ -10790,9 +9782,7 @@
       "мышка-норушка",
       "мышонок"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3717,
@@ -10804,9 +9794,7 @@
       "желудок",
       "живот"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3718,
@@ -10833,9 +9821,7 @@
       "голосовая почта",
       "электронный почтовый ящик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3720,
@@ -10848,9 +9834,7 @@
       "художник",
       "живописец"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3721,
@@ -10862,9 +9846,7 @@
       "живопись",
       "картина"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3722,
@@ -10876,9 +9858,7 @@
       "команда",
       "экипаж"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3723,
@@ -10890,9 +9870,7 @@
       "талисман",
       "амулет"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3724,
@@ -10904,9 +9882,7 @@
       "материал",
       "сырьё"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3725,
@@ -10918,9 +9894,7 @@
       "математика",
       "матеша"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3726,
@@ -10932,9 +9906,7 @@
       "стена",
       "стенка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3727,
@@ -10947,9 +9919,7 @@
       "мышка",
       "мышка-норушка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3728,
@@ -10960,9 +9930,7 @@
     "translations": [
       "механик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3729,
@@ -10973,9 +9941,7 @@
     "translations": [
       "медаль"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3730,
@@ -10993,9 +9959,7 @@
       "средство коммуникации",
       "экстрасенс"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3731,
@@ -11021,9 +9985,7 @@
     "translations": [
       "морская свинка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3733,
@@ -11035,9 +9997,7 @@
       "налог на добавленную стоимость",
       "ндс"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3734,
@@ -11063,9 +10023,7 @@
     "translations": [
       "мастерский экзамен"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3736,
@@ -11081,9 +10039,7 @@
       "куча",
       "масса"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3737,
@@ -11094,9 +10050,7 @@
     "translations": [
       "студенческая столовая"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3738,
@@ -11107,9 +10061,7 @@
     "translations": [
       "меню"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3739,
@@ -11128,9 +10080,7 @@
       "обедня",
       "торговая ярмарка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3740,
@@ -11144,9 +10094,7 @@
       "столица",
       "центр"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3741,
@@ -11158,9 +10106,7 @@
       "микрофон",
       "матюгальник"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3742,
@@ -11174,9 +10120,7 @@
       "микроволновка",
       "микроволны"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3743,
@@ -11191,9 +10135,7 @@
       "помёт",
       "чушь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3744,
@@ -11204,9 +10146,7 @@
     "translations": [
       "членский билет"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3745,
@@ -11220,9 +10160,7 @@
       "товарищ по школе",
       "школьный товарищ"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3746,
@@ -11238,9 +10176,7 @@
       "исполнитель",
       "член команды"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3747,
@@ -11254,9 +10190,7 @@
       "партнёрша",
       "член команды"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3748,
@@ -11269,9 +10203,7 @@
       "обед",
       "перерыв на обед"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3749,
@@ -11282,9 +10214,7 @@
     "translations": [
       "полночь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3750,
@@ -11295,9 +10225,7 @@
     "translations": [
       "модель"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3751,
@@ -11311,9 +10239,7 @@
       "фигурная форма",
       "фотомодель"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3752,
@@ -11325,9 +10251,7 @@
       "демонстрация мод",
       "показ мод"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3753,
@@ -11342,9 +10266,7 @@
       "модератор",
       "телекомментатор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3754,
@@ -11355,9 +10277,7 @@
     "translations": [
       "ведущая"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3755,
@@ -11385,9 +10305,7 @@
       "мопед",
       "мотовелосипед"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3757,
@@ -11413,9 +10331,7 @@
       "двигатель",
       "мотор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3759,
@@ -11426,9 +10342,7 @@
     "translations": [
       "мотороллер"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3760,
@@ -11440,9 +10354,7 @@
       "горный велосипед",
       "маунтинбайк"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3761,
@@ -11458,9 +10370,7 @@
       "мусорный ящик",
       "мусоросборник"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3762,
@@ -11472,9 +10382,7 @@
       "монета",
       "монетный двор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3763,
@@ -11487,9 +10395,7 @@
       "раковина",
       "телефонная трубка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3764,
@@ -11551,9 +10457,7 @@
       "мышца",
       "мускул"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3768,
@@ -11567,9 +10471,7 @@
       "крепатура",
       "мускульная боль"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3769,
@@ -11582,9 +10484,7 @@
       "должен",
       "потребность"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3770,
@@ -11608,9 +10508,7 @@
     "translations": [
       "соседка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3772,
@@ -11624,9 +10522,7 @@
       "добрососедство",
       "соседи"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3773,
@@ -11638,9 +10534,7 @@
       "ведущий новостей",
       "ведущийновостей"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3774,
@@ -11653,9 +10547,7 @@
       "сладкое",
       "третье блюдо"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3775,
@@ -11666,9 +10558,7 @@
     "translations": [
       "лак для ногтей"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3776,
@@ -11696,9 +10586,7 @@
     "translations": [
       "навигационный прибор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3778,
@@ -11710,9 +10598,7 @@
       "навигационная система",
       "система навигации"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3779,
@@ -11729,9 +10615,7 @@
       "сетка",
       "сеточка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3780,
@@ -11768,9 +10652,7 @@
     "translations": [
       "нойверк"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3783,
@@ -11781,9 +10663,7 @@
     "translations": [
       "новичок"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3784,
@@ -11796,9 +10676,7 @@
       "проигрыш",
       "разгром"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3785,
@@ -11813,9 +10691,7 @@
       "бедственное положение",
       "необходимость"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3786,
@@ -11836,9 +10712,7 @@
       "тон",
       "характер"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3787,
@@ -11849,9 +10723,7 @@
     "translations": [
       "записная книжка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3788,
@@ -11862,9 +10734,7 @@
     "translations": [
       "экстренный вызов"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3789,
@@ -11875,9 +10745,7 @@
     "translations": [
       "корелла"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3790,
@@ -11906,9 +10774,7 @@
       "пешта",
       "печка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3792,
@@ -11920,9 +10786,7 @@
       "серьга",
       "серёжка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3793,
@@ -11952,9 +10816,7 @@
       "операция",
       "действие"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3795,
@@ -11966,9 +10828,7 @@
       "операционная",
       "операционный зал"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3796,
@@ -11992,9 +10852,7 @@
     "translations": [
       "комбинезон"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3798,
@@ -12005,9 +10863,7 @@
     "translations": [
       "австриец"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3799,
@@ -12019,9 +10875,7 @@
       "австрийка",
       "австриячка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3800,
@@ -12033,9 +10887,7 @@
       "бандероль",
       "пачка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3801,
@@ -12049,9 +10901,7 @@
       "неполадка",
       "неудача"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3802,
@@ -12062,9 +10912,7 @@
     "translations": [
       "парапланеризм"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3803,
@@ -12075,9 +10923,7 @@
     "translations": [
       "параллель"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3804,
@@ -12088,9 +10934,7 @@
     "translations": [
       "многоярусный гараж-стоянка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3805,
@@ -12102,9 +10946,7 @@
       "парковка",
       "автостоянка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3806,
@@ -12115,9 +10957,7 @@
     "translations": [
       "однотипная одежда для пары"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3807,
@@ -12150,9 +10990,7 @@
       "непруха",
       "облом"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3809,
@@ -12164,9 +11002,7 @@
       "удостоверение личности",
       "паспорт"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3810,
@@ -12181,9 +11017,7 @@
       "противень",
       "ямка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3811,
@@ -12208,9 +11042,7 @@
       "пластырь",
       "мостовая"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3813,
@@ -12221,9 +11053,7 @@
     "translations": [
       "лужа"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3814,
@@ -12249,9 +11079,7 @@
     "translations": [
       "филармония"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3816,
@@ -12263,9 +11091,7 @@
       "пилот",
       "лётчик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3817,
@@ -12279,9 +11105,7 @@
       "лётчик и",
       "пилот"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3818,
@@ -12293,9 +11117,7 @@
       "кисть",
       "кисточка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3819,
@@ -12306,9 +11128,7 @@
     "translations": [
       "планета"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3820,
@@ -12319,9 +11139,7 @@
     "translations": [
       "планирование"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3821,
@@ -12333,9 +11151,7 @@
       "пластик",
       "пластмасса"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3822,
@@ -12346,9 +11162,7 @@
     "translations": [
       "пластиковый контейнер"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3823,
@@ -12371,9 +11185,7 @@
       "плитка",
       "поднос"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3824,
@@ -12385,9 +11197,7 @@
       "проигрыватель",
       "граммофон"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3825,
@@ -12399,9 +11209,7 @@
       "банкрот",
       "стервятник"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3826,
@@ -12428,9 +11236,7 @@
       "милиционер",
       "полисмен"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3828,
@@ -12443,9 +11249,7 @@
       "полисмен",
       "полицейский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3829,
@@ -12476,9 +11280,7 @@
       "микрогели",
       "хрящ"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3831,
@@ -12490,9 +11292,7 @@
       "доля",
       "порция"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3832,
@@ -12503,9 +11303,7 @@
     "translations": [
       "почтовый сбор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3833,
@@ -12516,9 +11314,7 @@
     "translations": [
       "портрет"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3834,
@@ -12553,9 +11349,7 @@
       "входящая корреспонденция",
       "входящая почта"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3836,
@@ -12568,9 +11362,7 @@
       "королевна",
       "царевна"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3837,
@@ -12598,9 +11390,7 @@
       "изделие",
       "товар"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3839,
@@ -12626,9 +11416,7 @@
     "translations": [
       "проектная группа"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3841,
@@ -12649,9 +11437,7 @@
       "тестировщик",
       "экзаменатор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3842,
@@ -12668,9 +11454,7 @@
       "тестировщица",
       "экзаменатор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3843,
@@ -12681,9 +11465,7 @@
     "translations": [
       "психолог"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3844,
@@ -12694,9 +11476,7 @@
     "translations": [
       "психолог"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3845,
@@ -12707,9 +11487,7 @@
     "translations": [
       "пирамида"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3846,
@@ -12723,9 +11501,7 @@
       "свойство",
       "сорт"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3847,
@@ -12738,9 +11514,7 @@
       "ерунда",
       "чепуха"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3848,
@@ -12751,9 +11525,7 @@
     "translations": [
       "кварк"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3849,
@@ -12788,9 +11560,7 @@
     "translations": [
       "квитанция"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3851,
@@ -12801,9 +11571,7 @@
     "translations": [
       "скидка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3852,
@@ -12830,9 +11598,7 @@
       "передающая радиостанция",
       "радиопередатчик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3854,
@@ -12843,9 +11609,7 @@
     "translations": [
       "радиопередача"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3855,
@@ -12885,9 +11649,7 @@
       "раппен",
       "швейцарский сантим"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3858,
@@ -12898,9 +11660,7 @@
     "translations": [
       "рогожа"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3859,
@@ -12913,9 +11673,7 @@
       "дёрн",
       "лужайка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3860,
@@ -12927,9 +11685,7 @@
       "рекомендация",
       "совет"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3861,
@@ -12940,9 +11696,7 @@
     "translations": [
       "крыса"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3862,
@@ -12954,9 +11708,7 @@
       "дым",
       "пар"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3863,
@@ -12968,9 +11720,7 @@
       "реакция",
       "отклик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3864,
@@ -12985,9 +11735,7 @@
       "реальные факты",
       "явь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3865,
@@ -13012,9 +11760,7 @@
     "translations": [
       "ресивер"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3867,
@@ -13026,9 +11772,7 @@
       "редакция",
       "редактирование"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3868,
@@ -13040,9 +11784,7 @@
       "регги",
       "реггей"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3869,
@@ -13054,9 +11796,7 @@
       "режиссёр",
       "постановщик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3870,
@@ -13070,9 +11810,7 @@
       "браслет",
       "покрышка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3871,
@@ -13087,9 +11825,7 @@
       "уборка",
       "химчистка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3872,
@@ -13113,9 +11849,7 @@
     "translations": [
       "рекорд"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3874,
@@ -13131,9 +11865,7 @@
       "пробег",
       "скачки"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3875,
@@ -13144,9 +11876,7 @@
     "translations": [
       "пенсионер"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3876,
@@ -13157,9 +11887,7 @@
     "translations": [
       "пенсионерка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3877,
@@ -13171,9 +11899,7 @@
       "репортаж",
       "очерк"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3878,
@@ -13185,9 +11911,7 @@
       "бронь",
       "резервация"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3879,
@@ -13202,9 +11926,7 @@
       "остальное",
       "сдача"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3880,
@@ -13220,9 +11942,7 @@
       "корова",
       "тёлка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3881,
@@ -13251,9 +11971,7 @@
       "обруч",
       "перстень"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3883,
@@ -13264,9 +11982,7 @@
     "translations": [
       "робот"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3884,
@@ -13290,9 +12006,7 @@
     "translations": [
       "ржаная булочка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3886,
@@ -13314,9 +12028,7 @@
       "свёрток",
       "трубка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3887,
@@ -13341,9 +12053,7 @@
       "роза",
       "шиповник"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3889,
@@ -13355,9 +12065,7 @@
       "маршрутизатор",
       "трассировщик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3890,
@@ -13392,9 +12100,7 @@
       "мир",
       "состояние покоя"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3892,
@@ -13441,9 +12147,7 @@
     "translations": [
       "обход"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3895,
@@ -13454,9 +12158,7 @@
     "translations": [
       "певица"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3896,
@@ -13467,9 +12169,7 @@
     "translations": [
       "седло"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3897,
@@ -13481,9 +12181,7 @@
       "актёр",
       "артист"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3898,
@@ -13495,9 +12193,7 @@
       "актриса",
       "артистка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3899,
@@ -13508,9 +12204,7 @@
     "translations": [
       "черепаха"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3900,
@@ -13524,9 +12218,7 @@
       "зонтик",
       "заслон"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3901,
@@ -13552,9 +12244,7 @@
       "змий",
       "очередь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3903,
@@ -13571,9 +12261,7 @@
       "молния",
       "замок"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3904,
@@ -13613,9 +12301,7 @@
       "драгоценность",
       "жемчужина"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3907,
@@ -13628,9 +12314,7 @@
       "снегоступ",
       "снежный ботинок"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3908,
@@ -13656,9 +12340,7 @@
     "translations": [
       "писатель"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3910,
@@ -13669,9 +12351,7 @@
     "translations": [
       "писательница"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3911,
@@ -13686,9 +12366,7 @@
       "походка",
       "промежность"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3912,
@@ -13702,9 +12380,7 @@
       "школьное образование",
       "школьный аттестат"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3913,
@@ -13743,9 +12419,7 @@
     "translations": [
       "школьная система"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3916,
@@ -13772,9 +12446,7 @@
       "кулёк со сладостями",
       "школьный кулёк"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3918,
@@ -13785,9 +12457,7 @@
     "translations": [
       "школьная форма"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3919,
@@ -13813,9 +12483,7 @@
     "translations": [
       "лебедь"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3921,
@@ -13842,9 +12510,7 @@
       "свинина",
       "поросёнок"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3923,
@@ -13858,9 +12524,7 @@
       "свинка",
       "хрюшка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3924,
@@ -13872,9 +12536,7 @@
       "швейцарец",
       "швейцарский"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3925,
@@ -13898,9 +12560,7 @@
     "translations": [
       "швейцарка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3927,
@@ -13912,9 +12572,7 @@
       "парусная регата",
       "парусные гонки"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3928,
@@ -13926,9 +12584,7 @@
       "парусник",
       "парусное судно"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3929,
@@ -13942,9 +12598,7 @@
       "стремление",
       "томление"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3930,
@@ -13955,9 +12609,7 @@
     "translations": [
       "секретариат"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3931,
@@ -13968,9 +12620,7 @@
     "translations": [
       "автоспуск"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3932,
@@ -13999,9 +12649,7 @@
       "трансляция",
       "эфир"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3934,
@@ -14016,9 +12664,7 @@
       "председатель",
       "престарелый"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3935,
@@ -14036,9 +12682,7 @@
       "старший партнёр",
       "старшина"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3936,
@@ -14049,9 +12693,7 @@
     "translations": [
       "обслуживающий персонал"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3937,
@@ -14066,9 +12708,7 @@
       "эстрадное обозрение",
       "эстрадное представление"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3938,
@@ -14085,9 +12725,7 @@
       "обеспечение",
       "поручительство"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3939,
@@ -14100,9 +12738,7 @@
       "решето",
       "ситечко"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3940,
@@ -14114,9 +12750,7 @@
       "победа",
       "победа над"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3941,
@@ -14146,9 +12780,7 @@
       "место для сидения",
       "сидячее место"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3943,
@@ -14188,9 +12820,7 @@
       "перекус",
       "снек"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3946,
@@ -14201,9 +12831,7 @@
     "translations": [
       "носок"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3947,
@@ -14214,9 +12842,7 @@
     "translations": [
       "солист"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3948,
@@ -14227,9 +12853,7 @@
     "translations": [
       "летние каникулы"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3949,
@@ -14244,9 +12868,7 @@
       "обеспокоенность",
       "тревога"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3950,
@@ -14258,9 +12880,7 @@
       "сорт",
       "род"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3951,
@@ -14274,9 +12894,7 @@
       "подливка",
       "приправа"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3952,
@@ -14288,9 +12906,7 @@
       "бережливый человек",
       "вкладчик"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3953,
@@ -14302,9 +12918,7 @@
       "бережливый человек",
       "вкладчица"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3954,
@@ -14316,9 +12930,7 @@
       "лицевой счёт в сберкассе",
       "сберегательный счёт"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3955,
@@ -14336,9 +12948,7 @@
       "водохранилище",
       "запоминающее устройство"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3956,
@@ -14351,9 +12961,7 @@
       "поверхность",
       "уровень"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3957,
@@ -14366,9 +12974,7 @@
       "зеркальное изображение",
       "зеркальное отражение"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3958,
@@ -14379,9 +12985,7 @@
     "translations": [
       "начало игры"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3959,
@@ -14407,9 +13011,7 @@
     "translations": [
       "вид спорта"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3961,
@@ -14472,9 +13074,7 @@
       "представитель",
       "спикер"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3965,
@@ -14523,9 +13123,7 @@
       "садовый шланг",
       "укол"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3968,
@@ -14539,9 +13137,7 @@
       "решение",
       "сентенция"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3969,
@@ -14555,9 +13151,7 @@
       "гидравлический прыжок",
       "перебежка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3970,
@@ -14568,9 +13162,7 @@
     "translations": [
       "стадион"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3971,
@@ -14583,9 +13175,7 @@
       "окраина города",
       "черта города"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3972,
@@ -14602,9 +13192,7 @@
       "стойло",
       "хлев"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3973,
@@ -14615,9 +13203,7 @@
     "translations": [
       "загс"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3974,
@@ -14634,9 +13220,7 @@
       "стопа",
       "штабель"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3975,
@@ -14651,9 +13235,7 @@
       "база",
       "радиостанция"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3976,
@@ -14666,9 +13248,7 @@
       "застой",
       "затор"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3977,
@@ -14679,9 +13259,7 @@
     "translations": [
       "стоячее место"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3978,
@@ -14698,9 +13276,7 @@
       "шашка",
       "штейн"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3979,
@@ -14712,9 +13288,7 @@
       "звезда",
       "звёздочка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3980,
@@ -14759,9 +13333,7 @@
     "translations": [
       "стиль"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3983,
@@ -14777,9 +13349,7 @@
       "молчание",
       "спокойствие"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3984,
@@ -14791,9 +13361,7 @@
       "голос",
       "глас"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3985,
@@ -14823,9 +13391,7 @@
       "стипендия",
       "грант"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3987,
@@ -14836,9 +13402,7 @@
     "translations": [
       "этаж"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3988,
@@ -14859,9 +13423,7 @@
       "сюжет",
       "тема"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3989,
@@ -14872,9 +13434,7 @@
     "translations": [
       "аист"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3990,
@@ -14888,9 +13448,7 @@
       "морской берег",
       "побережье"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3991,
@@ -14902,9 +13460,7 @@
       "народное гуляние",
       "уличный праздник"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3992,
@@ -14926,9 +13482,7 @@
       "трасса",
       "участок дороги"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3993,
@@ -14941,9 +13495,7 @@
       "перебранка",
       "ссора"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3994,
@@ -14959,9 +13511,7 @@
       "электричество",
       "электроэнергия"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3995,
@@ -14972,9 +13522,7 @@
     "translations": [
       "колготки"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3996,
@@ -15004,9 +13552,7 @@
       "эпизод",
       "явление"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3998,
@@ -15017,9 +13563,7 @@
     "translations": [
       "поднос"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 3999,
@@ -15033,9 +13577,7 @@
       "плясунья",
       "танцорка"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   },
   {
     "id": 4000,
@@ -15048,8 +13590,6 @@
       "исполнитель преступления",
       "преступник"
     ],
-    "categoryIds": [
-      1
-    ]
+    "categoryIds": []
   }
 ]
