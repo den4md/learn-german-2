@@ -151,19 +151,17 @@ export function VocabularyView({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="compact-layout space-y-3">
       {routeState.itemId !== undefined ? <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50 px-6 py-4"><p className="font-semibold text-blue-900">{t('showingAddedWord')}</p><button className="rounded-lg font-semibold text-blue-700 underline underline-offset-4 focus:outline-none focus:ring-4 focus:ring-blue-100" onClick={() => navigateResultState(createEmptyVocabularyResultState())} type="button">{t('allVocabularyItems')}</button></div> : null}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <p className="text-sm font-semibold text-blue-700">{t('navigationVocabulary')}</p>
-        <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-950">{t('vocabularyManagementTitle')}</h2>
-        <p className="mt-3 max-w-2xl leading-7 text-slate-600">{t('vocabularyManagementDescription')}</p>
-        <div className="mt-6 grid grid-cols-1 gap-6">
+      <section>
+        <h2 className="text-2xl font-bold tracking-tight text-slate-950">{t('navigationVocabulary')} <span className="text-base font-normal text-slate-600">{resultCount}</span></h2>
+        <div className="mt-3 grid grid-cols-1">
           <label className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700">
-            {t('searchVocabulary')}
+            <span className="sr-only">{t('searchVocabulary')}</span>
             <input
               className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-normal text-slate-950 outline-none placeholder:text-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
               onChange={(event) => changeQuery(event.target.value)}
-              placeholder={t('searchVocabularyPlaceholder')}
+              placeholder={t('searchVocabulary')}
               disabled={showSelected}
               type="search"
               value={query}
@@ -198,12 +196,9 @@ export function VocabularyView({
       {hasLoadError ? <VocabularyNotice tone="error">{t('couldNotLoadVocabulary')}</VocabularyNotice> : null}
       {(defaultVocabularySet !== undefined && !hasLoadError) || learningData.userAddedVocabularyItems.length > 0 ? (
         <section aria-labelledby="vocabulary-results-title" className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-5 sm:px-8">
-            <h3 className="text-xl font-bold tracking-tight text-slate-950" id="vocabulary-results-title">{t(showSelected ? 'showSelectedWords' : 'vocabularyResults')}</h3>
-            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-sm font-medium text-slate-600">{resultCount}</span>
-          </div>
-          <div className="space-y-4 border-t border-slate-100 px-6 py-4 sm:px-8">
-            <div className="flex flex-wrap gap-3"><button className={categoryButtonClass} onClick={() => selectItems(visibleVocabularyItems)} type="button">{t('selectPage')}</button><button className={categoryButtonClass} disabled={defaultVocabularySet === undefined} onClick={() => selectItems(normalResults)} type="button">{t('selectAllMatches')} ({normalResults.length})</button></div>
+          <h3 className={showSelected ? "px-4 pt-3 font-semibold" : "sr-only"} id="vocabulary-results-title">{t(showSelected ? 'showSelectedWords' : 'vocabularyResults')}</h3>
+          <div className="space-y-3 px-3 py-2 sm:px-5">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-blue-700 [&>button]:min-h-10"><button onClick={() => selectItems(visibleVocabularyItems)} type="button">{t('selectPage')}</button><button disabled={defaultVocabularySet === undefined} onClick={() => selectItems(normalResults)} type="button">{t('selectAllMatches')} ({normalResults.length})</button></div>
             {selection.size > 0 || showSelected ? <>
               <p className="text-sm font-semibold text-slate-700">{t('selectedWords').replace('{count}', String(selection.size))} · {t('hiddenSelectedWords').replace('{count}', String(hiddenSelectedCount))}</p>
               <div className="flex flex-wrap gap-3"><button className={categoryButtonClass} onClick={() => { setSelection(new Set()); setResultPageSnapshot(undefined) }} type="button">{t('clearSelection')}</button><button aria-pressed={showSelected} className={categoryButtonClass} onClick={() => { setResultPageSnapshot(undefined); setSelectedPage(showSelected ? undefined : 1) }} type="button">{t(showSelected ? 'returnToResults' : 'showSelectedWords')}</button></div>

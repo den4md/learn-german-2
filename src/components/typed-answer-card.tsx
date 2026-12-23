@@ -81,15 +81,15 @@ export function TypedAnswerCard({ item, entry, sessionType, firstCardSide = card
     setInput(input.slice(0, start) + character + input.slice(end))
   }
 
-  return <article className="mt-5 rounded-2xl border border-slate-200 bg-white shadow-sm">
-    <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:px-8">
-      <span className="inline-flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-600">{t(isRussianAnswer ? 'typingRussianMode' : 'typingGermanMode')}<VocabularyOriginBadge vocabularyItemId={item.id} />
+  return <article className="compact-layout mt-3 rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <header className="flex flex-wrap items-center justify-between gap-2 px-4 pt-3 sm:px-6">
+      <span className="inline-flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-600">{item.level} / {t(getWordType(item))}<VocabularyOriginBadge vocabularyItemId={item.id} />
         {answer ? <span className="recorded-assessment rounded-md px-2 py-1" data-accent={positive ? 'learning' : 'unknown'} role="status">{positive ? '✓ ' : ''}{t(verdict)}</span> : null}
       </span>
       <div className="flex items-center gap-2"><button aria-label={t(item.isFavourite ? 'removeFavourite' : 'addFavourite')} className={`card-action ${item.isFavourite ? 'text-yellow-500' : 'text-slate-700'}`} onClick={onChangeFavouriteStatus} type="button">{item.isFavourite ? '★' : '☆'}</button>{actionMenu}</div>
     </header>
-    <div className="space-y-6 p-5 sm:p-8">
-      <div><p className="text-sm font-medium text-slate-600">{item.level} / {t(getWordType(item))}</p>{isRussianAnswer ? <div className="mt-3 flex items-start gap-2"><h3 className="min-w-0 flex-1 text-2xl font-bold leading-snug text-slate-950 wrap-anywhere sm:text-3xl" lang="de">{getGermanHeadword(item)}</h3><PronunciationButton text={getGermanHeadword(item)} /></div> : <><h3 className="mt-3 text-2xl font-bold leading-snug text-slate-950 wrap-anywhere sm:text-3xl" lang="ru">{item.translations.slice(0, 3).join(', ')}</h3>{item.translations.length > 3 ? <details className="mt-3 text-slate-700"><summary className="w-fit cursor-pointer rounded text-sm font-semibold text-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-100">{t('showMore')}</summary><p className="mt-2" lang="ru">{item.translations.slice(3).join(', ')}</p></details> : null}</>}</div>
+    <div className="space-y-4 px-4 pb-4 pt-1 sm:px-6 sm:pb-6">
+      <div>{isRussianAnswer ? <div className="flex items-start gap-2"><h3 className="min-w-0 flex-1 text-2xl font-bold leading-snug text-slate-950 wrap-anywhere sm:text-3xl" lang="de">{getGermanHeadword(item)}</h3><PronunciationButton text={getGermanHeadword(item)} /></div> : <><h3 className="text-2xl font-bold leading-snug text-slate-950 wrap-anywhere sm:text-3xl" lang="ru">{item.translations.slice(0, 3).join(', ')}</h3>{item.translations.length > 3 ? <details className="mt-3 text-slate-700"><summary className="w-fit cursor-pointer rounded text-sm font-semibold text-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-100">{t('showMore')}</summary><p className="mt-2" lang="ru">{item.translations.slice(3).join(', ')}</p></details> : null}</>}</div>
       {editing ? <form onSubmit={(event) => { event.preventDefault(); submit(false) }}>
         <label className="block text-sm font-semibold text-slate-700" htmlFor={fieldId}>{t(isRussianAnswer ? 'typingRussianAnswer' : 'typingAnswer')}</label>
         <input aria-describedby={`${fieldId}-hint${emptyError ? ` ${fieldId}-error` : ''}`} aria-invalid={emptyError} autoCapitalize="none" autoComplete="off" autoCorrect="off" className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-xl text-slate-950 outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100" id={fieldId} lang={answerLanguage} onChange={(event) => { setInput(event.target.value); setEmptyError(false) }} onCompositionStart={() => { composing.current = true }} onCompositionEnd={() => { composing.current = false }} onKeyDown={(event) => {
@@ -107,14 +107,14 @@ export function TypedAnswerCard({ item, entry, sessionType, firstCardSide = card
       </form> : <>
         {entry.manualWordState && !knowledgeCheck ? <p className="font-semibold text-slate-700">{t('manualDecision')}: {t(stateLabels[entry.manualWordState])}</p> : null}
         {answer.verdict === 'incorrect' || (correct && answer.input !== (isRussianAnswer ? answer.expected : getGermanHeadword(item))) ? <div>
-          <p className="text-sm font-semibold text-slate-600">{t('typingYourAnswer')}</p>
+          <p className="sr-only">{t('typingYourAnswer')}</p>
           <p className="mt-1 text-lg text-slate-950 wrap-anywhere whitespace-pre-wrap" lang={answerLanguage}>
             {correct ? answer.input : typedAnswerDiff(answer).map((part, index) => part.kind === 'match' ? part.text
               : <span key={index} data-error={part.kind} className={part.kind === 'missing' ? 'font-bold text-red-700' : 'rounded-xs bg-[#b42335] text-white'}>{part.text}</span>)}
           </p>
         </div> : null}
         {isRussianAnswer ? <p className="text-xl font-semibold text-slate-950 wrap-anywhere" lang="ru">{answer.expected}</p> : null}
-        <div className="border-t border-slate-100 pt-5">{answerDetails}</div>
+        <div className="border-t border-slate-100 pt-2 has-[>div:empty]:hidden">{answerDetails}</div>
         <CheckedAnswerActions entry={entry} isNew={knowledgeCheck} threshold={threshold} skipped={skipped} nextRef={continueButton} onContinue={onContinue} onAssess={onAssess} onMarkKnown={onMarkKnown} />
       </>}
     </div>

@@ -53,7 +53,7 @@ export function AppShell({ children, syncIndicator, dailyStreakHistory, hasActiv
           </PopupMenu>
         </div>
       </header>}
-      <main className="mx-auto w-full max-w-6xl px-6 py-8 sm:px-10 sm:py-12" id="main-content">
+      <main className="mx-auto w-full max-w-6xl px-6 py-8 sm:px-10 sm:py-12 has-[.compact-layout]:px-4 has-[.compact-layout]:py-4 sm:has-[.compact-layout]:px-10 sm:has-[.compact-layout]:py-6" id="main-content">
         {children}
       </main>
       <AppFooter />
