@@ -6,7 +6,8 @@ node_modules/
 dist/
 .vite/
 
-# Local vocabulary-maintenance files
+# Local vocabulary maintenance and generated reports
+docs/vocabulary/audit.json
 .words/
 scripts/generate-default-vocabulary-set.mjs
 

@@ -7,9 +7,8 @@ Source-published licence: CC BY-SA 4.0
 https://creativecommons.org/licenses/by-sa/4.0/
 
 The legacy export was transformed into this app's stable numbered records.
-Changes in the October 2026 corpus update include topical assignments, corrected
-word types and selected translations, adjective comparison forms, construction
-notes, editorial CEFR assignments, and an AI-authored A1-C2 expansion.
+Changes include topic assignments, numeral reclassification, a corrected translation,
+adjective comparison forms and verb construction notes.
 
 The source footer and terms were checked on 29 October 2026. Original retrieval
 dates and per-entry source pages are absent from the inherited local export.
@@ -17,5 +16,5 @@ This attribution records the published source notice; it does not certify the
 licence status of every inherited record or any third-party exception.
 
 The app's source code has no selected general licence. Vocabulary attribution
-does not change that. See docs/research/vocabulary-sources.md and
+does not change that. See docs/vocabulary/sources.md and
 docs/vocabulary/README.md in the repository for provenance and audit scope.

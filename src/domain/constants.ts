@@ -23,14 +23,11 @@ export const wordTypes = {
   adjective: 'adjective',
   verb: 'verb',
   adverb: 'adverb',
-  preposition: 'preposition',
-  conjunction: 'conjunction',
-  pronoun: 'pronoun',
   numeral: 'numeral',
   expression: 'expression',
 } as const
 
-export const allWordTypes = [wordTypes.noun, wordTypes.adjective, wordTypes.verb, wordTypes.adverb, wordTypes.preposition, wordTypes.conjunction, wordTypes.pronoun, wordTypes.numeral, wordTypes.expression] as const
+export const allWordTypes = [wordTypes.noun, wordTypes.adjective, wordTypes.verb, wordTypes.adverb, wordTypes.numeral, wordTypes.expression] as const
 
 export type WordType = (typeof wordTypes)[keyof typeof wordTypes]
 

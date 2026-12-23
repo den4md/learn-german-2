@@ -3356,11 +3356,11 @@
   {
     "id": 10140,
     "infinitive": "abwägen",
-    "level": "C2",
+    "level": "B2",
     "helper_verb": "haben",
     "conjugation_type": "Irregular",
     "present": "wägt ab",
-    "preterite": "wog ab",
+    "preterite": "wog ab (wöge ab)",
     "perfect": "hat abgewogen",
     "translations": [
       "взвешивать",
@@ -3992,7 +3992,7 @@
   {
     "id": 10163,
     "infinitive": "antizipieren",
-    "level": "C2",
+    "level": "B2",
     "helper_verb": "haben",
     "conjugation_type": "Regular",
     "present": "antizipiert",
@@ -20139,7 +20139,7 @@
   {
     "id": 10849,
     "infinitive": "differenzieren",
-    "level": "C2",
+    "level": "C1",
     "helper_verb": "haben",
     "conjugation_type": "Regular",
     "present": "differenziert",
@@ -20364,12 +20364,12 @@
   {
     "id": 10859,
     "infinitive": "durchdringen",
-    "level": "C2",
-    "helper_verb": "haben",
+    "level": "C1",
+    "helper_verb": "sein",
     "conjugation_type": "Irregular",
-    "present": "durchdringt",
-    "preterite": "durchdrang",
-    "perfect": "hat durchdrungen",
+    "present": "dringt durch",
+    "preterite": "drang durch (dränge durch)",
+    "perfect": "ist durchgedrungen",
     "translations": [
       "проникать",
       "пронизать",
@@ -21121,7 +21121,7 @@
   {
     "id": 10894,
     "infinitive": "entkräften",
-    "level": "C2",
+    "level": "C1",
     "helper_verb": "haben",
     "conjugation_type": "Regular",
     "present": "entkräftet",

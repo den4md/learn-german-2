@@ -988,7 +988,7 @@
   {
     "id": 1084,
     "positive": "kontraproduktiv",
-    "level": "C2",
+    "level": "B2",
     "translations": [
       "контрпродуктивный"
     ],
@@ -1206,7 +1206,7 @@
   {
     "id": 1102,
     "positive": "latent",
-    "level": "C2",
+    "level": "B2",
     "translations": [
       "латентный"
     ],
@@ -2054,7 +2054,7 @@
   {
     "id": 1175,
     "positive": "prekär",
-    "level": "C2",
+    "level": "B2",
     "translations": [
       "сомнительный",
       "затруднительный",
@@ -2494,7 +2494,7 @@
   {
     "id": 1212,
     "positive": "schlüssig",
-    "level": "C2",
+    "level": "B2",
     "translations": [
       "обоснованный"
     ],
@@ -5994,7 +5994,7 @@
   {
     "id": 1514,
     "positive": "dezidiert",
-    "level": "C2",
+    "level": "C1",
     "translations": [
       "определенно",
       "решительно"
@@ -6031,7 +6031,7 @@
   {
     "id": 1517,
     "positive": "differenziert",
-    "level": "C2",
+    "level": "C1",
     "translations": [
       "дифференцированный",
       "разнообразный"
@@ -10389,7 +10389,7 @@
   {
     "id": 1896,
     "positive": "stichhaltig",
-    "level": "C2",
+    "level": "C1",
     "translations": [
       "убедительный"
     ],
@@ -10820,7 +10820,7 @@
   {
     "id": 1933,
     "positive": "unabdingbar",
-    "level": "C2",
+    "level": "C1",
     "translations": [
       "неотъемлемо"
     ],

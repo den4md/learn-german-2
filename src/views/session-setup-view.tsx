@@ -129,7 +129,7 @@ export function SessionSetupView({ learningData, onBack, onSessionStarted }: Ses
         <CollapsibleControls defaultExpanded title={t('filters')}>
           <div className="grid gap-6 md:grid-cols-2">
             <CheckboxGroup label={t('cefrLevels')} values={allCefrLevels} selectedValues={settings.cefrLevels} onToggle={toggleCefrLevel} />
-            <CheckboxGroup label={t('wordTypes')} labels={{ [wordTypes.noun]: t('noun'), [wordTypes.adjective]: t('adjective'), [wordTypes.verb]: t('verb'), [wordTypes.adverb]: t('adverb'), [wordTypes.preposition]: t('preposition'), [wordTypes.conjunction]: t('conjunction'), [wordTypes.pronoun]: t('pronoun'), [wordTypes.numeral]: t('numeral'), [wordTypes.expression]: t('expression') }} values={allWordTypes} selectedValues={settings.wordTypes} onToggle={toggleWordType} />
+            <CheckboxGroup label={t('wordTypes')} labels={{ [wordTypes.noun]: t('noun'), [wordTypes.adjective]: t('adjective'), [wordTypes.verb]: t('verb'), [wordTypes.adverb]: t('adverb'), [wordTypes.numeral]: t('numeral'), [wordTypes.expression]: t('expression') }} values={allWordTypes} selectedValues={settings.wordTypes} onToggle={toggleWordType} />
           </div>
           <FavouriteFilter selectedValues={favourites} onToggle={toggleFavourite} />
           <VocabularyOriginFilter selectedValues={settings.vocabularyOrigins ?? []} onChange={(vocabularyOrigins) => setSettings({ ...settings, vocabularyOrigins })} />

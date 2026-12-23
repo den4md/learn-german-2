@@ -38,8 +38,7 @@ export function AppShell({ children, syncIndicator, dailyStreakHistory, hasActiv
               <h1 className="app-wordmark text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"><button className="rounded-lg text-left focus:outline-none focus:ring-4 focus:ring-blue-100" onClick={onOpenProgression} type="button">{t('title')}</button></h1>
               <div className="inline-flex shrink-0 items-center gap-[14px]"><DailyStreak dailyStreakHistory={dailyStreakHistory} />{syncIndicator}</div>
             </div>
-            <p className="mt-1 text-sm font-medium text-blue-700">Made by <a className="underline decoration-blue-300 underline-offset-2 focus:outline-none focus:ring-4 focus:ring-blue-100" href="https://github.com/den4md">@den4md</a> and Codex</p>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">{t('appDescription')}</p>
+            <p className="mt-1 text-sm font-medium text-blue-700">Made by @den4md and Codex · <a className="underline decoration-blue-300 underline-offset-2 focus:outline-none focus:ring-4 focus:ring-blue-100" href="https://github.com/den4md/learn-german-2" target="_blank" rel="noreferrer">Source code</a></p>
           </div>
           <PopupMenu menuAriaLabel={t('navigation')} menuClassName="absolute right-0 z-10 mt-2 grid w-60 gap-1 rounded-xl border border-slate-200 bg-white p-2 shadow-lg shadow-slate-300/40" triggerAriaLabel={t('openNavigation')} triggerClassName="flex rounded-lg border border-slate-300 bg-white px-3 py-2 text-xl font-bold leading-none text-slate-700 active:translate-y-px focus:outline-none focus:ring-4 focus:ring-blue-100" triggerContent={<span aria-hidden="true">≣</span>}>
             {(onSelect) => <nav aria-label={t('navigation')}>

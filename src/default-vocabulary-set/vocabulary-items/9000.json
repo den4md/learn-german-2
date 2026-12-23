@@ -5593,9 +5593,9 @@
   {
     "id": 8392,
     "nominative": "die Rechtsprechung",
-    "level": "C2",
+    "level": "C1",
     "gender": "Female",
-    "plural": "",
+    "plural": "Rechtsprechungen",
     "translations": [
       "судебная практика",
       "правосудие",
@@ -6147,9 +6147,9 @@
   {
     "id": 8429,
     "nominative": "die Rhetorik",
-    "level": "C2",
+    "level": "C1",
     "gender": "Female",
-    "plural": "",
+    "plural": "Rhetoriken",
     "translations": [
       "риторика",
       "красноречие",
@@ -8443,7 +8443,7 @@
   {
     "id": 8588,
     "nominative": "die Souveränität",
-    "level": "C2",
+    "level": "C1",
     "gender": "Female",
     "plural": "",
     "translations": [
@@ -10891,7 +10891,7 @@
   {
     "id": 8759,
     "nominative": "der Trugschluss",
-    "level": "C2",
+    "level": "C1",
     "gender": "Male",
     "plural": "Trugschlüsse",
     "translations": [
@@ -11715,7 +11715,7 @@
   {
     "id": 8813,
     "nominative": "die Verflechtung",
-    "level": "C2",
+    "level": "C1",
     "gender": "Female",
     "plural": "Verflechtungen",
     "translations": [
@@ -11803,7 +11803,7 @@
   {
     "id": 8819,
     "nominative": "die Verhärtung",
-    "level": "C2",
+    "level": "C1",
     "gender": "Female",
     "plural": "Verhärtungen",
     "translations": [
@@ -11865,7 +11865,7 @@
   {
     "id": 8823,
     "nominative": "die Verjährung",
-    "level": "C2",
+    "level": "C1",
     "gender": "Female",
     "plural": "Verjährungen",
     "translations": [
@@ -14276,7 +14276,7 @@
   {
     "id": 8989,
     "nominative": "die Zersplitterung",
-    "level": "C2",
+    "level": "C1",
     "gender": "Female",
     "plural": "Zersplitterungen",
     "translations": [

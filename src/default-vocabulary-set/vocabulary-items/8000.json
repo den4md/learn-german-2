@@ -3292,7 +3292,7 @@
   {
     "id": 7202,
     "nominative": "die Befindlichkeit",
-    "level": "C2",
+    "level": "C1",
     "gender": "Female",
     "plural": "Befindlichkeiten",
     "translations": [
@@ -8147,7 +8147,7 @@
   {
     "id": 7534,
     "nominative": "der Fehlschluss",
-    "level": "C2",
+    "level": "C1",
     "gender": "Male",
     "plural": "Fehlschlüsse",
     "translations": [
@@ -14003,9 +14003,9 @@
   {
     "id": 7937,
     "nominative": "die Kohärenz",
-    "level": "C2",
+    "level": "C1",
     "gender": "Female",
-    "plural": "Kohärenzen",
+    "plural": "",
     "translations": [
       "связь",
       "когезия",

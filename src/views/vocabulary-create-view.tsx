@@ -155,9 +155,6 @@ function createGermanDrafts(): Record<WordType, VocabularyItemData> {
   const base = { id: vocabularyItemId(0), level: allCefrLevels[0], translations: [] }
   return {
     [wordTypes.adverb]: { ...base, wordType: wordTypes.adverb, headword: '' },
-    [wordTypes.preposition]: { ...base, wordType: wordTypes.preposition, headword: '' },
-    [wordTypes.conjunction]: { ...base, wordType: wordTypes.conjunction, headword: '' },
-    [wordTypes.pronoun]: { ...base, wordType: wordTypes.pronoun, headword: '' },
     [wordTypes.numeral]: { ...base, wordType: wordTypes.numeral, headword: '' },
     [wordTypes.expression]: { ...base, wordType: wordTypes.expression, headword: '' },
     [wordTypes.noun]: { ...base, nominative: '', gender: nounGenders.male, plural: '' },
@@ -177,5 +174,5 @@ function moveTranslation(items: Array<{ id: number; text: string }>, fromIndex: 
   return nextItems
 }
 
-const wordTypeMessageKeys = { [wordTypes.adjective]: 'adjective', [wordTypes.noun]: 'noun', [wordTypes.verb]: 'verb', [wordTypes.adverb]: 'adverb', [wordTypes.preposition]: 'preposition', [wordTypes.conjunction]: 'conjunction', [wordTypes.pronoun]: 'pronoun', [wordTypes.numeral]: 'numeral', [wordTypes.expression]: 'expression' } as const
+const wordTypeMessageKeys = { [wordTypes.adjective]: 'adjective', [wordTypes.noun]: 'noun', [wordTypes.verb]: 'verb', [wordTypes.adverb]: 'adverb', [wordTypes.numeral]: 'numeral', [wordTypes.expression]: 'expression' } as const
 const wordStateMessageKeys = { [wordStates.new]: 'wordStateNew', [wordStates.learning]: 'wordStateLearning', [wordStates.known]: 'wordStateKnown', [wordStates.excluded]: 'wordStateExcluded' } as const

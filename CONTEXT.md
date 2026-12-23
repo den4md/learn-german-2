@@ -107,7 +107,7 @@ One German word or expression in a vocabulary set. It contains grammatical and t
 _Avoid_: card, question
 
 **CEFR level**:
-The Common European Framework of Reference language-proficiency level assigned to a Vocabulary item. The current Default vocabulary set represents A1, A2, B1, B2, C1, and C2. Levels are editorial learning estimates, including inherited assignments, rather than certification of an individual word.
+The Common European Framework of Reference language-proficiency level assigned to a Vocabulary item. The current Default vocabulary set represents A1 through C1. Users can also add C2 items. Levels are editorial learning estimates, including inherited assignments, rather than certification of an individual word.
 _Avoid_: difficulty score
 
 **German text**:
@@ -123,7 +123,7 @@ A Vocabulary item created and owned by the user, stored in Learning data under i
 _Avoid_: personal word, custom override
 
 **Word type**:
-Noun, adjective, verb, adverb, preposition, conjunction, pronoun, numeral or expression. Correcting the type of an existing Default vocabulary item preserves its ID and progress; supported legacy German-text replacements still apply.
+Noun, adjective, verb, adverb, numeral or expression. Correcting the type of an existing Default vocabulary item preserves its ID and progress; supported legacy German-text replacements still apply.
 _Avoid_: Category, Word state
 
 **Noun gender**:

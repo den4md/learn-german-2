@@ -81,7 +81,7 @@ export function VocabularyItemRow({ item, learningScoreThreshold, showWordState 
   </li>
 }
 
-const wordTypeMessageKeys = { [wordTypes.adjective]: 'adjective', [wordTypes.noun]: 'noun', [wordTypes.verb]: 'verb', [wordTypes.adverb]: 'adverb', [wordTypes.preposition]: 'preposition', [wordTypes.conjunction]: 'conjunction', [wordTypes.pronoun]: 'pronoun', [wordTypes.numeral]: 'numeral', [wordTypes.expression]: 'expression' } as const
+const wordTypeMessageKeys = { [wordTypes.adjective]: 'adjective', [wordTypes.noun]: 'noun', [wordTypes.verb]: 'verb', [wordTypes.adverb]: 'adverb', [wordTypes.numeral]: 'numeral', [wordTypes.expression]: 'expression' } as const
 const wordStateMessageKeys = { [wordStates.new]: 'wordStateNew', [wordStates.learning]: 'wordStateLearning', [wordStates.known]: 'wordStateKnown', [wordStates.excluded]: 'wordStateExcluded' } as const
 
 function recordedChange(before: string | number | undefined, after: string | number | undefined, unknown: string): string {

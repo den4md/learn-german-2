@@ -1,47 +1,25 @@
-# Corpus release 2026-10-stage2
+# Built-in vocabulary
 
-The release contains 11,625 records, including 262 new records and 245 C2 learning
-entries. All 11,363 original IDs and headwords remain present. Matching expansion
-entries update their existing IDs rather than create duplicate cards. No learning
-record, Session, favourite or personal replacement is rewritten by this build.
+The app ships 11,363 German entries with Russian translations, covering A1–C1.
+The set contains 6,934 nouns, 2,343 verbs, 2,037 adjectives and 49 numerals.
+Users can also add adverbs, expressions and C2 entries.
 
-The corpus supports nouns, adjectives, verbs, adverbs, prepositions, conjunctions,
-pronouns, numerals and fixed expressions. Forty-nine inherited numeral records
-now use the numeral type; legacy adjective-shaped personal text remains usable.
-Adjectives can carry comparative/superlative forms. Construction notes belong to
-their specific German use, including reflexive pronouns and governed cases.
-Blank comparison/plural fields mean unrecorded or inapplicable, not invented forms.
+## Edit and check the vocabulary
 
-Sixteen built-in topics use stable positive IDs. The expansion is tagged directly.
-Legacy topic assignments use conservative keyword matches over German/Russian
-text; unmatched items belong to General language. These broad machine-produced
-tags are browsing aids, not a semantic taxonomy verified by a lexicographer.
-Personal category additions, exclusions, names and deletions continue to override
-the built-in catalog without changing learning state.
+1. Edit the [numbered JSON files](../../src/default-vocabulary-set/vocabulary-items/).
+   Each file name is the upper ID boundary of a group of 1,000.
+   Use IDs from the [category list](../../src/default-vocabulary-set/categories.json).
+2. Keep existing IDs attached to the same words. Progress, personal edits and
+   session history refer to them. For a new entry, allocate the next unused ID in
+   [the ID map](../../src/default-vocabulary-set/vocabulary-item-ids.json),
+   record its stable key and advance `nextVocabularyItemId`.
+3. From the repository root, run `node scripts/rebuild-vocabulary-corpus.mjs`.
+   Review the generated index and chunk manifest alongside your edits.
+   The local report in `docs/vocabulary/audit.json` is excluded from Git.
 
-`node scripts/rebuild-vocabulary-corpus.mjs` applies the tracked TSV, focused
-corrections and topic rules, then rebuilds chunks, range indexes and audit data.
-It checks identities before writing. Run it twice; the second run must produce
-no diff. The old ignored generator would discard this expansion and must not
-replace the released corpus.
+The [corpus checks](../../scripts/verify-vocabulary-corpus.ts) cover index ranges
+and compatibility with personal edits, including numerals once stored as adjectives.
+Structural checks cannot verify translations or level estimates.
 
-`audit.json` records the actual totals, level/type/topic coverage, missing recorded
-plurals and repeated headwords. The repeated old headwords are different parts
-of speech and keep their IDs. The build rejects duplicate same-type headwords,
-invalid levels, missing text/translations, article/gender mismatches, unknown
-categories and missing verb forms. `verify-vocabulary-corpus.ts` exercises the
-real model, filters and personal-replacement compatibility.
-
-Review scope is explicit. The whole inherited corpus received structural and
-identity checks. The expansion received an AI editorial review; selected inherited
-items received corrections and grammar enrichment. There has been no independent
-line-by-line linguistic or source-rights certification of all inherited entries.
-CEFR labels and generated topic assignments should be refined through usage and
-future editorial review. This release does not claim an exhaustive C2 dictionary.
-
-The tracked legacy identity list is a compatibility fixture. Add new items through
-stable source keys; never renumber to restore alphabetical or CEFR grouping.
-Retiring or splitting an old meaning requires an explicit migration design.
-
-See [source notes](../research/vocabulary-sources.md) and the shipped
-[attribution file](../../public/vocabulary-sources.txt).
+Read the [source notes](sources.md) and [distributed notice](../../public/vocabulary-sources.txt)
+before changing the data.
